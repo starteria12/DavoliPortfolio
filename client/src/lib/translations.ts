@@ -1,0 +1,101 @@
+export interface Translation {
+  mainHeadline: string;
+  subHeadline: string;
+  robotTooltip: string;
+  ferrariTooltip: string;
+  chessTooltip: string;
+  contactTooltip: string;
+  contactText: string;
+  languageText: string;
+  aiProjectsTitle: string;
+  aiProjectsSubtitle: string;
+  ferrariTitle: string;
+  ferrariSubtitle: string;
+  hobbiesTitle: string;
+  hobbiesSubtitle: string;
+  chineseProgressTitle: string;
+  otherInterestsTitle: string;
+  contactTitle: string;
+  contactSubtitle: string;
+  nameLabel: string;
+  emailLabel: string;
+  messageLabel: string;
+  submitText: string;
+  contactInfo: string;
+  themeText: string;
+  backToHome: string;
+  viewDetails: string;
+  sendingMessage: string;
+  messageSent: string;
+  required: string;
+  invalidEmail: string;
+}
+
+export const translations: Record<'it' | 'en', Translation> = {
+  it: {
+    mainHeadline: "Scopri Mattia Davoli",
+    subHeadline: "Imprenditore che costruisce AI ed esperienze interattive",
+    robotTooltip: "Progetti AI",
+    ferrariTooltip: "Ferrari",
+    chessTooltip: "Hobby",
+    contactTooltip: "Scrivimi",
+    contactText: "Contatti",
+    languageText: "🇮🇹 IT",
+    aiProjectsTitle: "Progetti AI & Blockchain",
+    aiProjectsSubtitle: "Innovazioni tecnologiche e soluzioni intelligenti",
+    ferrariTitle: "Esperienza in Ferrari",
+    ferrariSubtitle: "Specialista in trattamenti termici e innovazione materiali",
+    hobbiesTitle: "Passioni & Interessi",
+    hobbiesSubtitle: "Lingua cinese, fisica quantistica, geopolitica e storia",
+    chineseProgressTitle: "Progresso Cinese",
+    otherInterestsTitle: "Altri Interessi",
+    contactTitle: "Contatti",
+    contactSubtitle: "Collaboriamo insieme per creare qualcosa di straordinario",
+    nameLabel: "Nome",
+    emailLabel: "Email",
+    messageLabel: "Messaggio",
+    submitText: "Invia Messaggio",
+    contactInfo: "Oppure scrivimi direttamente a:",
+    themeText: "🌙",
+    backToHome: "Torna alla home",
+    viewDetails: "Vedi dettagli",
+    sendingMessage: "Invio in corso...",
+    messageSent: "Grazie per il messaggio! Ti risponderò presto.",
+    required: "Questo campo è richiesto",
+    invalidEmail: "Inserisci un'email valida"
+  },
+  en: {
+    mainHeadline: "Discover Mattia Davoli",
+    subHeadline: "Entrepreneur building AI & interactive experiences",
+    robotTooltip: "AI Projects",
+    ferrariTooltip: "Ferrari",
+    chessTooltip: "Hobbies",
+    contactTooltip: "Contact Me",
+    contactText: "Contact",
+    languageText: "🇬🇧 EN",
+    aiProjectsTitle: "AI & Blockchain Projects",
+    aiProjectsSubtitle: "Technological innovations and intelligent solutions",
+    ferrariTitle: "Ferrari Experience",
+    ferrariSubtitle: "Heat treatment specialist and materials innovation",
+    hobbiesTitle: "Passions & Interests",
+    hobbiesSubtitle: "Chinese language, quantum physics, geopolitics and history",
+    chineseProgressTitle: "Chinese Progress",
+    otherInterestsTitle: "Other Interests",
+    contactTitle: "Contact",
+    contactSubtitle: "Let's collaborate to create something extraordinary",
+    nameLabel: "Name",
+    emailLabel: "Email",
+    messageLabel: "Message",
+    submitText: "Send Message",
+    contactInfo: "Or write me directly at:",
+    themeText: "🌙",
+    backToHome: "Back to Home",
+    viewDetails: "View Details",
+    sendingMessage: "Sending...",
+    messageSent: "Thank you for your message! I'll get back to you soon.",
+    required: "This field is required",
+    invalidEmail: "Please enter a valid email"
+  }
+};
+
+export type Language = keyof typeof translations;

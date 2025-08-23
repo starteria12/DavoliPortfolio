@@ -1,0 +1,286 @@
+import { useEffect, useState } from 'react';
+import { Hotspot } from '@/components/hotspot';
+import { SectionContainer } from '@/components/section-container';
+import { ProjectCard } from '@/components/project-card';
+import { ContactForm } from '@/components/contact-form';
+import { ThemeToggle } from '@/components/theme-toggle';
+import { LanguageToggle } from '@/components/language-toggle';
+import { usePortfolioState } from '@/hooks/use-portfolio-state';
+import homePageImage from '@assets/home page_1755967569256.png';
+
+const projects = [
+  {
+    title: 'PlantIA',
+    description: 'App React/TS + PostgreSQL per identificazione piante e consigli di cura tramite chat AI.',
+    tags: ['React', 'TypeScript', 'PostgreSQL', 'AI'],
+    icon: '🌱',
+  },
+  {
+    title: 'HSK Coach',
+    description: 'Esercizi mobile e ripetizione dilazionata per apprendimento cinese (A1–A2).',
+    tags: ['Mobile', 'Education', 'Chinese', 'SRS'],
+    icon: '🇨🇳',
+  },
+  {
+    title: 'Nova Instagram Automation',
+    description: 'Contenuti generati da AI e pubblicazione programmata via Publer/Buffer.',
+    tags: ['AI Content', 'Automation', 'Social Media', 'API'],
+    icon: '📱',
+  },
+  {
+    title: 'AI for Food Challenge',
+    description: 'Ricerca e MVP per ridurre inefficienze nei supermercati con AI.',
+    tags: ['Research', 'MVP', 'Food Tech', 'Optimization'],
+    icon: '🍕',
+  },
+];
+
+export default function Home() {
+  const { currentSection, t } = usePortfolioState();
+  const [isLoading, setIsLoading] = useState(true);
+  const [imageError, setImageError] = useState(false);
+
+  useEffect(() => {
+    // Preload hero image
+    const img = new Image();
+    img.onload = () => {
+      setIsLoading(false);
+    };
+    img.onerror = () => {
+      setImageError(true);
+      setIsLoading(false);
+    };
+    img.src = homePageImage;
+  }, []);
+
+  const heroBackgroundStyle = imageError
+    ? {
+        background: 'linear-gradient(135deg, hsl(20, 67%, 31%) 0%, hsl(25, 75%, 47%) 100%)'
+      }
+    : {
+        backgroundImage: `url(${homePageImage})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
+      };
+
+  return (
+    <>
+      {/* Loading Screen */}
+      {isLoading && (
+        <div className="fixed inset-0 bg-dark-brown dark:bg-bg-dark flex items-center justify-center z-[1000] transition-opacity duration-[350ms]">
+          <div className="text-center text-neutral-wheat dark:text-white">
+            <div className="text-4xl mb-4">🤖</div>
+            <div>Caricamento Portfolio...</div>
+          </div>
+        </div>
+      )}
+
+      {/* Hero Background */}
+      <div 
+        className="hero-background"
+        style={heroBackgroundStyle}
+        aria-hidden="true"
+      />
+      <div className="hero-overlay" aria-hidden="true" />
+
+      {/* Header Controls */}
+      <div className="fixed top-lg right-lg flex gap-sm z-[100]">
+        <LanguageToggle />
+        <ThemeToggle />
+      </div>
+
+      {/* App Container */}
+      <div className="relative w-screen h-screen overflow-hidden">
+        {/* Home Section */}
+        <section
+          id="main-content"
+          className={`absolute top-0 left-0 w-full h-full flex flex-col justify-center items-center transition-all duration-[350ms] z-10 ${
+            currentSection === 'home' ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+          }`}
+          role="main"
+          aria-label="Home page"
+        >
+          <div className="text-center mb-2xl">
+            <h1 className="text-4xl md:text-6xl font-bold mb-md text-neutral-wheat dark:text-white drop-shadow-lg">
+              {t.mainHeadline}
+            </h1>
+            <p className="text-xl md:text-2xl font-normal opacity-90 text-neutral-wheat dark:text-white drop-shadow-md">
+              {t.subHeadline}
+            </p>
+          </div>
+
+          {/* Interactive Hotspots */}
+          <div className="absolute inset-0 pointer-events-none" role="navigation" aria-label="Interactive hotspots">
+            <div className="relative w-full h-full">
+              {/* Robot Hotspot - AI Projects */}
+              <Hotspot
+                section="ai-projects"
+                icon="🤖"
+                tooltip={t.robotTooltip}
+                className="hotspot-robot"
+                data-testid="hotspot-ai-projects"
+              />
+
+              {/* Ferrari Hotspot - Ferrari Work */}
+              <Hotspot
+                section="ferrari-work"
+                icon="🏎️"
+                tooltip={t.ferrariTooltip}
+                className="hotspot-ferrari"
+                data-testid="hotspot-ferrari-work"
+              />
+
+              {/* Chess Hotspot - Hobbies */}
+              <Hotspot
+                section="hobbies"
+                icon="♟️"
+                tooltip={t.chessTooltip}
+                className="hotspot-chess"
+                data-testid="hotspot-hobbies"
+              />
+
+              {/* Contact Hotspot */}
+              <Hotspot
+                section="contact"
+                icon={<span className="text-sm font-medium">{t.contactText}</span>}
+                tooltip={t.contactTooltip}
+                className="hotspot-contact"
+                data-testid="hotspot-contact"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* AI Projects Section */}
+        <SectionContainer
+          id="ai-projects"
+          title={t.aiProjectsTitle}
+          subtitle={t.aiProjectsSubtitle}
+          isActive={currentSection === 'ai-projects'}
+        >
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-xl">
+            {projects.map((project) => (
+              <ProjectCard
+                key={project.title}
+                title={project.title}
+                description={project.description}
+                tags={project.tags}
+                icon={project.icon}
+              />
+            ))}
+          </div>
+        </SectionContainer>
+
+        {/* Ferrari Work Section */}
+        <SectionContainer
+          id="ferrari-work"
+          title={t.ferrariTitle}
+          subtitle={t.ferrariSubtitle}
+          isActive={currentSection === 'ferrari-work'}
+        >
+          <div className="space-y-lg">
+            <div className="glass rounded-lg p-lg">
+              <div className="text-accent-red font-semibold text-sm mb-sm">2022 - Presente</div>
+              <h3 className="text-lg font-semibold mb-sm text-neutral-wheat dark:text-white">Heat Treatment Specialist</h3>
+              <p className="text-neutral-wheat dark:text-white opacity-90">
+                Ottimizzazione processi di trattamento termico per componenti ad alte prestazioni. 
+                Implementazione di soluzioni innovative per migliorare le proprietà meccaniche dei 
+                materiali utilizzati nei motori Ferrari.
+              </p>
+            </div>
+
+            <div className="glass rounded-lg p-lg">
+              <div className="text-accent-red font-semibold text-sm mb-sm">2021 - 2022</div>
+              <h3 className="text-lg font-semibold mb-sm text-neutral-wheat dark:text-white">Materials Research</h3>
+              <p className="text-neutral-wheat dark:text-white opacity-90">
+                Ricerca e sviluppo di nuove leghe metalliche per applicazioni automotive di lusso. 
+                Collaborazione con team internazionali per testing e validazione materiali.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-md mt-xl">
+              {['Trattamenti Termici', 'Metallurgia', 'Controllo Qualità', 'Innovazione', 'Testing', 'R&D'].map((skill) => (
+                <div
+                  key={skill}
+                  className="glass rounded-lg p-md text-center font-medium text-neutral-wheat dark:text-white transition-all duration-150 hover:translate-y-[-4px] hover:bg-opacity-25"
+                >
+                  {skill}
+                </div>
+              ))}
+            </div>
+          </div>
+        </SectionContainer>
+
+        {/* Hobbies Section */}
+        <SectionContainer
+          id="hobbies"
+          title={t.hobbiesTitle}
+          subtitle={t.hobbiesSubtitle}
+          isActive={currentSection === 'hobbies'}
+        >
+          <div className="space-y-2xl">
+            {/* Chinese Studies Progress */}
+            <div>
+              <h3 className="text-xl font-semibold mb-lg text-accent-red">{t.chineseProgressTitle}</h3>
+              <div className="flex flex-wrap gap-md">
+                <div className="glass rounded-lg px-lg py-md text-center font-semibold bg-green-500/20 border-green-500/30 text-green-400">
+                  HSK A1 ✓
+                </div>
+                <div className="glass rounded-lg px-lg py-md text-center font-semibold bg-accent-red/20 border-accent-red/30 text-accent-red">
+                  HSK A2 📚
+                </div>
+                <div className="glass rounded-lg px-lg py-md text-center font-semibold text-neutral-wheat dark:text-white">
+                  HSK B1 🎯
+                </div>
+              </div>
+            </div>
+
+            {/* Other Interests */}
+            <div>
+              <h3 className="text-xl font-semibold mb-lg text-accent-red">{t.otherInterestsTitle}</h3>
+              <div className="space-y-md">
+                <div className="glass rounded-lg p-lg">
+                  <div className="text-accent-red font-semibold text-sm mb-sm">Fisica Quantistica</div>
+                  <h4 className="font-semibold mb-sm text-neutral-wheat dark:text-white">Meccanica Quantistica e Computazione</h4>
+                  <p className="text-neutral-wheat dark:text-white opacity-90">
+                    Studio approfondito dei principi quantistici e delle loro applicazioni nella 
+                    computazione moderna. Particolare interesse per algoritmi quantistici e crittografia.
+                  </p>
+                </div>
+
+                <div className="glass rounded-lg p-lg">
+                  <div className="text-accent-red font-semibold text-sm mb-sm">Geopolitica</div>
+                  <h4 className="font-semibold mb-sm text-neutral-wheat dark:text-white">Analisi Geopolitica Contemporanea</h4>
+                  <p className="text-neutral-wheat dark:text-white opacity-90">
+                    Analisi delle dinamiche globali, relazioni internazionali e impatti economici 
+                    delle decisioni politiche sui mercati tecnologici.
+                  </p>
+                </div>
+
+                <div className="glass rounded-lg p-lg">
+                  <div className="text-accent-red font-semibold text-sm mb-sm">Storia</div>
+                  <h4 className="font-semibold mb-sm text-neutral-wheat dark:text-white">Storia delle Innovazioni Tecnologiche</h4>
+                  <p className="text-neutral-wheat dark:text-white opacity-90">
+                    Studio dell'evoluzione tecnologica dall'antichità ai giorni nostri, con focus 
+                    su come le innovazioni abbiano plasmato la società.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </SectionContainer>
+
+        {/* Contact Section */}
+        <SectionContainer
+          id="contact"
+          title={t.contactTitle}
+          subtitle={t.contactSubtitle}
+          isActive={currentSection === 'contact'}
+        >
+          <ContactForm />
+        </SectionContainer>
+      </div>
+    </>
+  );
+}
