@@ -1,0 +1,150 @@
+You are designing a personal web portfolio for [MY_NAME]=Mattia Davoli, an Italian entrepreneur and maker. The site must feel like a single immersive scene (no scrolling on the home), where clickable hotspots reveal different full-screen sections with smooth slide/crossfade transitions—similar to presentation slides. The goal is to showcase projects, skills, and contact in a clean, modern, highly responsive UI that also exports to production-ready front-end code.
+
+High-level Requirements
+
+Structure: Single-page app with a home “hub” scene and 5 full-screen sections:
+
+Blockchain (i have to recive a certificate for a master)1) /AI  Projects, 2) My work in Ferrari, 3) hobbys: chinese,quantum physics,geopolitic,history, 4) Contact.
+Provide a minimal top bar with “Home, Projects, Chinese, About, Contact” and a compact mobile menu (hamburger).
+
+Navigation model: No scroll on Home. Clicking a hotspot or a top-bar link swaps to the corresponding full-screen scene. Provide a Back/Home control on every scene.
+
+Hotspots on Home: Place three prominent, accessible hotspots over the hero image (use tooltips, focus outlines, ARIA labels):
+
+blockchain--> my certificate
+
+Robot → “AI / Projects”
+
+Ferrari----> my work as heat treatment 
+
+Stone lion → “hobbys”
+Also include a small hotspot or button for Contact.
+
+Transitions: Use smooth transitions (e.g., crossfade/slide-in 300–450ms, easing standard). No scroll-jacking.
+
+Visual Language
+
+Theme: Elegant dark base with subtle glassmorphism (semi-transparent surfaces, light blur) and a light-mode toggle.
+Define CSS variables (colors, radii, spacing, shadows) to theme easily.
+
+Typography: System UI stack or Inter; consistent scale; strong contrast; excellent readability.
+
+Background: Full-viewport hero image with a soft gradient overlay to ensure text legibility. Preload this image.
+
+Iconography: Inline SVG icons for performance (no heavy external icon CDNs unless necessary).
+
+Content & Layout Details
+
+Home / Hub (full screen)
+
+Centered headline: “Discover Mattia Davoli”.
+
+Short sub-headline: “Entrepreneur building AI & interactive experiences.”
+
+Three hotspots (Robot, Temple, Lion) with hover/focus micro-interactions (scale 1.03, subtle shadow) and ARIA labels.
+
+A slim top bar with language toggle (IT/EN) and theme toggle (dark/light).
+
+AI / Projects (full screen)
+
+Grid of project cards with cover image, title, short description, tags, and a “View details” button opening an in-scene panel (no new page).
+
+Include these sample projects with placeholder images and copy:
+
+PlantIA — React/TS + PostgreSQL app for plant identification and chat-based care advice.
+
+HSK Coach — Mobile exercises and spaced repetition for learning Chinese (A1–A2).
+
+Nova Instagram Automation — AI-generated content + scheduled publishing via Publer/Buffer.
+
+AI for Food Challenge — Research & MVP to reduce supermarket inefficiencies with AI.
+
+Provide an easy way to add/edit projects (well-commented HTML/JS blocks).
+
+Chinese Studies (full screen)
+
+Simple progress section (e.g., badges: “HSK A1 done”, “A2 in progress”), a timeline of milestones, and a compact “resources” list.
+
+Optional: a small interactive area with flashcard preview (static sample only).
+
+About / CV (full screen)
+
+Bio (3–4 lines), skills tags (React, TypeScript, Node, PostgreSQL, Firebase, AI/LLMs, Rive/Spline basics).
+
+Experience timeline (3–4 items).
+
+Button “Download CV (PDF)” (use a placeholder link).
+
+Contact (full screen)
+
+Form with Name, Email, Message, client-side validation, accessible labels and error text.
+
+Provide a mailto fallback and a note where to plug a future API endpoint.
+
+Accessibility & UX
+
+Semantic HTML, proper headings order, labels, landmarks (<header>, <main>, <nav>, <footer>), skip-to-content link.
+
+Focusable hotspots with visible focus rings (WCAG 2.1 AA).
+
+Reduced motion respect: if prefers-reduced-motion, simplify animations.
+
+Performance
+
+Preload the main hero background image; use WebP (with JPEG fallback).
+
+Lazy-load non-critical images; avoid blocking fonts; compress SVGs.
+
+Keep dependencies minimal (prefer vanilla HTML/CSS/JS). If a framework is used, ensure the exported bundle is small.
+
+SEO & Meta
+
+<title> and <meta name="description"> optimized for “Mattia Davoli — Portfolio”.
+
+Open Graph / Twitter tags with the hero image.
+
+Favicon + touch icon placeholders.
+
+Internationalization
+
+Provide a language toggle (IT/EN) with sample copy in both languages. Default to IT, but keep content strings in a simple in-memory object so I can translate later.
+
+Deliverables
+
+Output a clean file structure and production-ready code:
+
+/assets/ (hero.webp, project images, icons)
+index.html
+styles.css (with CSS variables)
+app.js (routing state, transitions, event handlers)
+
+
+Include comments in code where to plug:
+
+Real images
+
+Project data array
+
+Contact API endpoint
+
+Generate 3 stylistic variants of the Home (same layout, different color accents/overlays) and show a short summary explaining the differences.
+
+Provide a short README snippet (in comments) with build/deploy tips.
+
+Constraints
+
+No external analytics, no heavy UI libraries; inline small SVGs.
+
+Keep JS under ~20–30KB minified if possible; CSS under ~20KB.
+
+Must work in the latest Chrome/Safari/Firefox; graceful degradation on mobile.
+
+What to show me now
+
+The Home with hero, hotspots, top bar (theme + language toggles).
+
+The four full-screen sections wired to navigation + transitions.
+
+A concise summary describing the structure, components, and how to add a new project card.
+
+Use clear, modern visuals and ensure the design feels premium and consistent.
