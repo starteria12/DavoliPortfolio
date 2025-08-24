@@ -131,12 +131,21 @@ export default function Home() {
                 data-testid="hotspot-ferrari-work"
               />
 
-              {/* Chess Hotspot - Hobbies */}
+              {/* Investments Hotspot - S&P 500 Chart */}
+              <Hotspot
+                section="investments"
+                icon="📈"
+                tooltip={t.investmentsTooltip}
+                className="hotspot-investments"
+                data-testid="hotspot-investments"
+              />
+
+              {/* Books Hotspot - Hobbies */}
               <Hotspot
                 section="hobbies"
-                icon="♟️"
+                icon="📚"
                 tooltip={t.chessTooltip}
-                className="hotspot-chess"
+                className="hotspot-books"
                 data-testid="hotspot-hobbies"
               />
 
@@ -267,6 +276,47 @@ export default function Home() {
                   </p>
                 </div>
               </div>
+            </div>
+          </div>
+        </SectionContainer>
+
+        {/* Investments Section */}
+        <SectionContainer
+          id="investments"
+          title={t.investmentsTitle}
+          subtitle={t.investmentsSubtitle}
+          isActive={currentSection === 'investments'}
+        >
+          <div className="space-y-lg">
+            <div className="glass rounded-lg p-lg">
+              <div className="text-accent-red font-semibold text-sm mb-sm">Strategia di Investimento</div>
+              <h3 className="text-lg font-semibold mb-sm text-neutral-wheat dark:text-white">Portfolio Diversificato</h3>
+              <p className="text-neutral-wheat dark:text-white opacity-90">
+                Approccio sistematico agli investimenti con focus su ETF globali, 
+                tecnologie emergenti e mercati in crescita. Analisi tecnica e fondamentale 
+                per decisioni d'investimento informate.
+              </p>
+            </div>
+
+            <div className="glass rounded-lg p-lg">
+              <div className="text-accent-red font-semibold text-sm mb-sm">Settori di Interesse</div>
+              <h3 className="text-lg font-semibold mb-sm text-neutral-wheat dark:text-white">Technology & AI</h3>
+              <p className="text-neutral-wheat dark:text-white opacity-90">
+                Investimenti mirati in aziende innovative nel settore AI, blockchain, 
+                e tecnologie emergenti. Particolare attenzione a startup con potenziale 
+                di crescita esponenziale.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-md mt-xl">
+              {['ETF Globali', 'Tech Stocks', 'Crypto', 'Green Energy', 'Healthcare', 'Real Estate'].map((sector) => (
+                <div
+                  key={sector}
+                  className="glass rounded-lg p-md text-center font-medium text-neutral-wheat dark:text-white transition-all duration-150 hover:translate-y-[-4px] hover:bg-opacity-25"
+                >
+                  {sector}
+                </div>
+              ))}
             </div>
           </div>
         </SectionContainer>

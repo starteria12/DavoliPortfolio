@@ -265,7 +265,7 @@
   /* Responsive hotspot positioning */
   .hotspot-robot {
     top: 45%;
-    right: 18%;
+    right: 16%;
   }
 
   .hotspot-ferrari {
@@ -273,9 +273,14 @@
     left: 45%;
   }
 
-  .hotspot-chess {
+  .hotspot-investments {
+    top: 15%;
+    left: 25%;
+  }
+
+  .hotspot-books {
     top: 35%;
-    right: 12%;
+    right: 8%;
   }
 
   .hotspot-contact {
@@ -327,9 +332,14 @@
       left: 40%;
     }
     
-    .hotspot-chess {
+    .hotspot-investments {
+      top: 12%;
+      left: 20%;
+    }
+    
+    .hotspot-books {
       top: 30%;
-      right: 8%;
+      right: 6%;
     }
     
     .hotspot-icon {

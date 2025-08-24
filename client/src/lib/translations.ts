@@ -3,6 +3,7 @@ export interface Translation {
   subHeadline: string;
   robotTooltip: string;
   ferrariTooltip: string;
+  investmentsTooltip: string;
   chessTooltip: string;
   contactTooltip: string;
   contactText: string;
@@ -13,6 +14,8 @@ export interface Translation {
   ferrariSubtitle: string;
   hobbiesTitle: string;
   hobbiesSubtitle: string;
+  investmentsTitle: string;
+  investmentsSubtitle: string;
   chineseProgressTitle: string;
   otherInterestsTitle: string;
   contactTitle: string;
@@ -37,6 +40,7 @@ export const translations: Record<'it' | 'en', Translation> = {
     subHeadline: "Imprenditore che costruisce AI ed esperienze interattive",
     robotTooltip: "Progetti AI",
     ferrariTooltip: "Ferrari",
+    investmentsTooltip: "Investimenti",
     chessTooltip: "Hobby",
     contactTooltip: "Scrivimi",
     contactText: "Contatti",
@@ -47,6 +51,8 @@ export const translations: Record<'it' | 'en', Translation> = {
     ferrariSubtitle: "Specialista in trattamenti termici e innovazione materiali",
     hobbiesTitle: "Passioni & Interessi",
     hobbiesSubtitle: "Lingua cinese, fisica quantistica, geopolitica e storia",
+    investmentsTitle: "Investimenti & Trading",
+    investmentsSubtitle: "Analisi di mercato, strategie di investimento e portfolio management",
     chineseProgressTitle: "Progresso Cinese",
     otherInterestsTitle: "Altri Interessi",
     contactTitle: "Contatti",
@@ -69,6 +75,7 @@ export const translations: Record<'it' | 'en', Translation> = {
     subHeadline: "Entrepreneur building AI & interactive experiences",
     robotTooltip: "AI Projects",
     ferrariTooltip: "Ferrari",
+    investmentsTooltip: "Investments",
     chessTooltip: "Hobbies",
     contactTooltip: "Contact Me",
     contactText: "Contact",
@@ -79,6 +86,8 @@ export const translations: Record<'it' | 'en', Translation> = {
     ferrariSubtitle: "Heat treatment specialist and materials innovation",
     hobbiesTitle: "Passions & Interests",
     hobbiesSubtitle: "Chinese language, quantum physics, geopolitics and history",
+    investmentsTitle: "Investments & Trading",
+    investmentsSubtitle: "Market analysis, investment strategies and portfolio management",
     chineseProgressTitle: "Chinese Progress",
     otherInterestsTitle: "Other Interests",
     contactTitle: "Contact",
