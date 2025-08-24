@@ -118,7 +118,7 @@ export default function Home() {
           aria-label="Home"
           data-testid="button-home"
         >
-          🏠
+          🏠 1
         </Button>
         <Button
           variant="ghost"
@@ -128,7 +128,7 @@ export default function Home() {
           aria-label="Contact"
           data-testid="button-contact-quick"
         >
-          📧
+          📧 2
         </Button>
       </div>
       
@@ -163,7 +163,7 @@ export default function Home() {
               {/* Robot Hotspot - AI Projects */}
               <Hotspot
                 section="ai-projects"
-                icon="🤖"
+                icon="🤖 5"
                 tooltip={t.robotTooltip}
                 className="hotspot-robot"
                 data-testid="hotspot-ai-projects"
@@ -172,7 +172,7 @@ export default function Home() {
               {/* Ferrari Hotspot - Ferrari Work */}
               <Hotspot
                 section="ferrari-work"
-                icon="🏎️"
+                icon="🏎️ 6"
                 tooltip={t.ferrariTooltip}
                 className="hotspot-ferrari"
                 data-testid="hotspot-ferrari-work"
@@ -181,7 +181,7 @@ export default function Home() {
               {/* Investments Hotspot - S&P 500 Chart */}
               <Hotspot
                 section="investments"
-                icon="📈"
+                icon="📈 7"
                 tooltip={t.investmentsTooltip}
                 className="hotspot-investments"
                 data-testid="hotspot-investments"
@@ -191,7 +191,7 @@ export default function Home() {
               {currentBackground === 'home' && (
                 <Hotspot
                   background="blockchain"
-                  icon="⛓️"
+                  icon="⛓️ 8"
                   tooltip={t.blockchainTooltip}
                   className="hotspot-blockchain"
                   data-testid="hotspot-blockchain"
@@ -201,7 +201,7 @@ export default function Home() {
               {/* Books Hotspot - Hobbies */}
               <Hotspot
                 section="hobbies"
-                icon="📚"
+                icon="📚 9"
                 tooltip={t.chessTooltip}
                 className="hotspot-books"
                 data-testid="hotspot-hobbies"
@@ -210,7 +210,7 @@ export default function Home() {
               {/* Contact Hotspot */}
               <Hotspot
                 section="contact"
-                icon={<span className="text-sm font-medium">{t.contactText}</span>}
+                icon={<span className="text-sm font-medium">{t.contactText} 10</span>}
                 tooltip={t.contactTooltip}
                 className="hotspot-contact"
                 data-testid="hotspot-contact"

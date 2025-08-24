@@ -15,7 +15,7 @@ export function ThemeToggle() {
       aria-label="Toggle theme"
       data-testid="button-theme-toggle"
     >
-      <span>{themeIcon}</span>
+      <span>{themeIcon} 4</span>
     </Button>
   );
 }

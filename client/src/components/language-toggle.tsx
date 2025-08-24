@@ -13,7 +13,7 @@ export function LanguageToggle() {
       aria-label="Toggle language"
       data-testid="button-language-toggle"
     >
-      <span>{t.languageText}</span>
+      <span>{t.languageText} 3</span>
     </Button>
   );
 }
