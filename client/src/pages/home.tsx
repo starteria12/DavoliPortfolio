@@ -140,6 +140,15 @@ export default function Home() {
                 data-testid="hotspot-investments"
               />
 
+              {/* Blockchain Hotspot - Wooden Blocks */}
+              <Hotspot
+                section="blockchain"
+                icon="⛓️"
+                tooltip={t.blockchainTooltip}
+                className="hotspot-blockchain"
+                data-testid="hotspot-blockchain"
+              />
+
               {/* Books Hotspot - Hobbies */}
               <Hotspot
                 section="hobbies"
@@ -315,6 +324,47 @@ export default function Home() {
                   className="glass rounded-lg p-md text-center font-medium text-neutral-wheat dark:text-white transition-all duration-150 hover:translate-y-[-4px] hover:bg-opacity-25"
                 >
                   {sector}
+                </div>
+              ))}
+            </div>
+          </div>
+        </SectionContainer>
+
+        {/* Blockchain Section */}
+        <SectionContainer
+          id="blockchain"
+          title={t.blockchainTitle}
+          subtitle={t.blockchainSubtitle}
+          isActive={currentSection === 'blockchain'}
+        >
+          <div className="space-y-lg">
+            <div className="glass rounded-lg p-lg">
+              <div className="text-accent-red font-semibold text-sm mb-sm">Master in Blockchain</div>
+              <h3 className="text-lg font-semibold mb-sm text-neutral-wheat dark:text-white">Certificazione in corso</h3>
+              <p className="text-neutral-wheat dark:text-white opacity-90">
+                Attualmente sto completando un master specializzato in tecnologie blockchain, 
+                smart contracts e applicazioni decentralizzate. Focus su Ethereum, Solidity 
+                e architetture DeFi.
+              </p>
+            </div>
+
+            <div className="glass rounded-lg p-lg">
+              <div className="text-accent-red font-semibold text-sm mb-sm">Progetti Blockchain</div>
+              <h3 className="text-lg font-semibold mb-sm text-neutral-wheat dark:text-white">DApps & Smart Contracts</h3>
+              <p className="text-neutral-wheat dark:text-white opacity-90">
+                Sviluppo di applicazioni decentralizzate e smart contracts per diversi casi d'uso: 
+                NFT marketplace, sistemi di votazione digitale, e protocolli DeFi per 
+                gestione automatica di fondi.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-md mt-xl">
+              {['Ethereum', 'Solidity', 'Web3.js', 'DeFi', 'NFTs', 'Smart Contracts'].map((tech) => (
+                <div
+                  key={tech}
+                  className="glass rounded-lg p-md text-center font-medium text-neutral-wheat dark:text-white transition-all duration-150 hover:translate-y-[-4px] hover:bg-opacity-25"
+                >
+                  {tech}
                 </div>
               ))}
             </div>

@@ -278,6 +278,11 @@
     left: 40%;
   }
 
+  .hotspot-blockchain {
+    top: 55%;
+    left: 35%;
+  }
+
   .hotspot-books {
     top: 35%;
     right: 8%;
@@ -335,6 +340,11 @@
     .hotspot-investments {
       top: 12%;
       left: 35%;
+    }
+    
+    .hotspot-blockchain {
+      top: 50%;
+      left: 30%;
     }
     
     .hotspot-books {
