@@ -5,8 +5,10 @@ import { ProjectCard } from '@/components/project-card';
 import { ContactForm } from '@/components/contact-form';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { LanguageToggle } from '@/components/language-toggle';
+import { Button } from '@/components/ui/button';
 import { usePortfolioState } from '@/hooks/use-portfolio-state';
 import homePageImage from '@assets/home page_1755967569256.png';
+import blockchainImage from '@assets/blockchain_1756055500265.png';
 
 const projects = [
   {
@@ -36,29 +38,51 @@ const projects = [
 ];
 
 export default function Home() {
-  const { currentSection, t } = usePortfolioState();
+  const { currentSection, currentBackground, t, navigateToSection, changeBackground } = usePortfolioState();
   const [isLoading, setIsLoading] = useState(true);
   const [imageError, setImageError] = useState(false);
 
   useEffect(() => {
-    // Preload hero image
-    const img = new Image();
-    img.onload = () => {
-      setIsLoading(false);
+    // Preload hero images
+    const homeImg = new Image();
+    const blockchainImg = new Image();
+    let loadedCount = 0;
+    
+    const checkAllLoaded = () => {
+      loadedCount++;
+      if (loadedCount === 2) {
+        setIsLoading(false);
+      }
     };
-    img.onerror = () => {
+    
+    homeImg.onload = checkAllLoaded;
+    blockchainImg.onload = checkAllLoaded;
+    homeImg.onerror = () => {
       setImageError(true);
-      setIsLoading(false);
+      checkAllLoaded();
     };
-    img.src = homePageImage;
+    blockchainImg.onerror = () => {
+      setImageError(true);
+      checkAllLoaded();
+    };
+    
+    homeImg.src = homePageImage;
+    blockchainImg.src = blockchainImage;
   }, []);
+
+  const getCurrentBackgroundImage = () => {
+    if (currentBackground === 'blockchain') {
+      return blockchainImage;
+    }
+    return homePageImage;
+  };
 
   const heroBackgroundStyle = imageError
     ? {
         background: 'linear-gradient(135deg, hsl(20, 67%, 31%) 0%, hsl(25, 75%, 47%) 100%)'
       }
     : {
-        backgroundImage: `url(${homePageImage})`,
+        backgroundImage: `url(${getCurrentBackgroundImage()})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'
@@ -85,6 +109,29 @@ export default function Home() {
       <div className="hero-overlay" aria-hidden="true" />
 
       {/* Header Controls */}
+      <div className="fixed top-lg left-lg flex gap-sm z-[100]">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => changeBackground('home')}
+          className="glass glass-hover text-neutral-wheat dark:text-white border-0 h-auto px-md py-sm"
+          aria-label="Home"
+          data-testid="button-home"
+        >
+          🏠
+        </Button>
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={() => navigateToSection('contact')}
+          className="glass glass-hover text-neutral-wheat dark:text-white border-0 h-auto px-md py-sm"
+          aria-label="Contact"
+          data-testid="button-contact-quick"
+        >
+          📧
+        </Button>
+      </div>
+      
       <div className="fixed top-lg right-lg flex gap-sm z-[100]">
         <LanguageToggle />
         <ThemeToggle />
@@ -141,13 +188,15 @@ export default function Home() {
               />
 
               {/* Blockchain Hotspot - Wooden Blocks */}
-              <Hotspot
-                section="blockchain"
-                icon="⛓️"
-                tooltip={t.blockchainTooltip}
-                className="hotspot-blockchain"
-                data-testid="hotspot-blockchain"
-              />
+              {currentBackground === 'home' && (
+                <Hotspot
+                  background="blockchain"
+                  icon="⛓️"
+                  tooltip={t.blockchainTooltip}
+                  className="hotspot-blockchain"
+                  data-testid="hotspot-blockchain"
+                />
+              )}
 
               {/* Books Hotspot - Hobbies */}
               <Hotspot

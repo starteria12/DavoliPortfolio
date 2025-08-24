@@ -1,20 +1,23 @@
 import { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-import { usePortfolioState, type Section } from '@/hooks/use-portfolio-state';
+import { usePortfolioState, type Section, type BackgroundScene } from '@/hooks/use-portfolio-state';
 
 interface HotspotProps {
-  section: Section;
+  section?: Section;
+  background?: BackgroundScene;
   icon: ReactNode;
   tooltip: string;
   className?: string;
   'data-testid'?: string;
 }
 
-export function Hotspot({ section, icon, tooltip, className, 'data-testid': testId }: HotspotProps) {
-  const { navigateToSection } = usePortfolioState();
+export function Hotspot({ section, background, icon, tooltip, className, 'data-testid': testId }: HotspotProps) {
+  const { navigateToSection, changeBackground } = usePortfolioState();
 
   const handleClick = () => {
-    if (section !== 'home') {
+    if (background) {
+      changeBackground(background);
+    } else if (section && section !== 'home') {
       navigateToSection(section);
     }
   };

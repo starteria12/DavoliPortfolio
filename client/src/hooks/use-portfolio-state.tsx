@@ -3,11 +3,13 @@ import { translations, type Language, type Translation } from '@/lib/translation
 
 export type Section = 'home' | 'ai-projects' | 'ferrari-work' | 'investments' | 'blockchain' | 'hobbies' | 'contact';
 export type Theme = 'light' | 'dark';
+export type BackgroundScene = 'home' | 'blockchain';
 
 interface PortfolioState {
   currentSection: Section;
   currentLanguage: Language;
   currentTheme: Theme;
+  currentBackground: BackgroundScene;
   isTransitioning: boolean;
 }
 
@@ -16,6 +18,7 @@ export function usePortfolioState() {
     currentSection: 'home',
     currentLanguage: 'it',
     currentTheme: 'dark',
+    currentBackground: 'home',
     isTransitioning: false,
   });
 
@@ -60,6 +63,15 @@ export function usePortfolioState() {
     }));
   }, []);
 
+  // Change background scene
+  const changeBackground = useCallback((background: BackgroundScene) => {
+    setState(prev => ({
+      ...prev,
+      currentBackground: background,
+      currentSection: 'home' // Reset to home when changing background
+    }));
+  }, []);
+
   // Apply theme to document
   useEffect(() => {
     const root = document.documentElement;
@@ -101,5 +113,6 @@ export function usePortfolioState() {
     navigateToSection,
     toggleLanguage,
     toggleTheme,
+    changeBackground,
   };
 }
