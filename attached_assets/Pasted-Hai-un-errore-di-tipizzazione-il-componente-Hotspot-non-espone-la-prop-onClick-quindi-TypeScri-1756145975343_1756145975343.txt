@@ -1,0 +1,60 @@
+Hai un errore di tipizzazione: il componente <Hotspot /> non espone la prop onClick, quindi TypeScript rifiuta l’uso che stai facendo in Home.
+
+La soluzione migliore è tipizzare <Hotspot /> in modo che accetti tutti gli attributi nativi di <button> (quindi anche onClick) e poi inoltrarli al <button> interno.
+
+Patch consigliata (robusta)
+
+File: src/components/hotspot.tsx (o dove si trova il componente)
+
+Aggiorna i tipi delle props per estendere gli attributi nativi del bottone:
+
+// In cima al file (import dei tipi)
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
+
+type HotspotProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & {
+  section?: string;          // opzionale: se il tuo Hotspot usa la sezione
+  background?: string;       // opzionale: se vuoi passarci anche un background semantic
+  icon: ReactNode | string;
+  tooltip: string;
+  className?: string;
+  'data-testid'?: string;
+};
+
+
+Inoltra le props al bottone interno (inclusa onClick):
+
+export function Hotspot({
+  icon,
+  tooltip,
+  className,
+  ...buttonProps            // <-- contiene onClick, aria-*, data-*, ecc.
+}: HotspotProps) {
+  return (
+    <button
+      type="button"
+      className={clsx('hotspot', className)}
+      {...buttonProps}      // <-- qui passa onClick e il resto
+    >
+      <span className="tip">{tooltip}</span>
+      {typeof icon === 'string' ? <span aria-hidden>{icon}</span> : icon}
+    </button>
+  );
+}
+
+
+Se usi clsx o un helper simile, lascialo com’è; altrimenti sostituisci con concatenazione classica.
+
+Uso in Home (come volevi)
+
+Ora puoi passare onClick senza errori. Per l’hotspot Blockchain:
+
+<Hotspot
+  icon="⛓️ 8"
+  tooltip={t.blockchainTooltip}
+  className="hotspot-blockchain"
+  data-testid="hotspot-blockchain"
+  onClick={() => changeBackground('blockchain')}
+/>
+
+
+Questo fa esattamente ciò che hai chiesto: chiama changeBackground('blockchain') e sostituisce imagine_home con imagine_blockchain (dato che il tuo getCurrentBackgroundImage() sceglie l’immagine in base a currentBackground).

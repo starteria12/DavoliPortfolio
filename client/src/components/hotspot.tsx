@@ -1,20 +1,35 @@
-import { ReactNode } from 'react';
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { usePortfolioState, type Section, type BackgroundScene } from '@/hooks/use-portfolio-state';
 
-interface HotspotProps {
+type HotspotProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & {
   section?: Section;
   background?: BackgroundScene;
-  icon: ReactNode;
+  icon: ReactNode | string;
   tooltip: string;
   className?: string;
   'data-testid'?: string;
-}
+};
 
-export function Hotspot({ section, background, icon, tooltip, className, 'data-testid': testId }: HotspotProps) {
+export function Hotspot({ 
+  section, 
+  background, 
+  icon, 
+  tooltip, 
+  className, 
+  onClick,
+  ...buttonProps 
+}: HotspotProps) {
   const { navigateToSection, changeBackground } = usePortfolioState();
 
-  const handleClick = () => {
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    // Se c'è un onClick personalizzato, usalo
+    if (onClick) {
+      onClick(event);
+      return;
+    }
+
+    // Altrimenti usa la logica interna
     console.log('Hotspot clicked!', { background, section });
     if (background) {
       console.log('Changing background to:', background);
@@ -25,26 +40,18 @@ export function Hotspot({ section, background, icon, tooltip, className, 'data-t
     }
   };
 
-  const handleKeyDown = (event: React.KeyboardEvent) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      handleClick();
-    }
-  };
-
   return (
     <button
+      type="button"
       onClick={handleClick}
-      onKeyDown={handleKeyDown}
-      className={cn(
-        'hotspot glass',
-        className
-      )}
+      className={cn('hotspot glass', className)}
       aria-label={tooltip}
       tabIndex={0}
-      data-testid={testId}
+      {...buttonProps}
     >
-      <span className="hotspot-icon">{icon}</span>
+      <span className="hotspot-icon">
+        {typeof icon === 'string' ? <span aria-hidden>{icon}</span> : icon}
+      </span>
       <div className="tooltip">{tooltip}</div>
     </button>
   );

@@ -199,11 +199,11 @@ export default function Home() {
               {/* Blockchain Hotspot - Wooden Blocks */}
               {currentBackground === 'home' && (
                 <Hotspot
-                  background="blockchain"
                   icon="⛓️ 8"
                   tooltip={t.blockchainTooltip}
                   className="hotspot-blockchain"
                   data-testid="hotspot-blockchain"
+                  onClick={() => changeBackground('blockchain')}
                 />
               )}
 
