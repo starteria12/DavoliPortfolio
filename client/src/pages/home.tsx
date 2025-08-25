@@ -71,9 +71,12 @@ export default function Home() {
   }, []);
 
   const getCurrentBackgroundImage = () => {
+    console.log('🖼️ getCurrentBackgroundImage - currentBackground:', currentBackground);
     if (currentBackground === 'blockchain') {
+      console.log('🖼️ Returning blockchain image:', imagine_blockchain);
       return imagine_blockchain;
     }
+    console.log('🖼️ Returning home image:', imagine_home);
     return imagine_home;
   };
 
