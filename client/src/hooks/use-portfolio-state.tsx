@@ -71,7 +71,7 @@ export function usePortfolioState() {
       const newState = {
         ...prev,
         currentBackground: background,
-        currentSection: 'home' // Reset to home when changing background
+        currentSection: 'home' as Section // Reset to home when changing background
       };
       console.log('📊 New state:', newState);
       return newState;
