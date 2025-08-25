@@ -161,31 +161,37 @@ export default function Home() {
           <div className="absolute inset-0" role="navigation" aria-label="Interactive hotspots">
             <div className="relative w-full h-full">
               {/* Robot Hotspot - AI Projects */}
-              <Hotspot
-                section="ai-projects"
-                icon="🤖 5"
-                tooltip={t.robotTooltip}
-                className="hotspot-robot"
-                data-testid="hotspot-ai-projects"
-              />
+              {currentBackground === 'home' && (
+                <Hotspot
+                  section="ai-projects"
+                  icon="🤖 5"
+                  tooltip={t.robotTooltip}
+                  className="hotspot-robot"
+                  data-testid="hotspot-ai-projects"
+                />
+              )}
 
               {/* Ferrari Hotspot - Ferrari Work */}
-              <Hotspot
-                section="ferrari-work"
-                icon="🏎️ 6"
-                tooltip={t.ferrariTooltip}
-                className="hotspot-ferrari"
-                data-testid="hotspot-ferrari-work"
-              />
+              {currentBackground === 'home' && (
+                <Hotspot
+                  section="ferrari-work"
+                  icon="🏎️ 6"
+                  tooltip={t.ferrariTooltip}
+                  className="hotspot-ferrari"
+                  data-testid="hotspot-ferrari-work"
+                />
+              )}
 
               {/* Investments Hotspot - S&P 500 Chart */}
-              <Hotspot
-                section="investments"
-                icon="📈 7"
-                tooltip={t.investmentsTooltip}
-                className="hotspot-investments"
-                data-testid="hotspot-investments"
-              />
+              {currentBackground === 'home' && (
+                <Hotspot
+                  section="investments"
+                  icon="📈 7"
+                  tooltip={t.investmentsTooltip}
+                  className="hotspot-investments"
+                  data-testid="hotspot-investments"
+                />
+              )}
 
               {/* Blockchain Hotspot - Wooden Blocks */}
               {currentBackground === 'home' && (
@@ -199,22 +205,26 @@ export default function Home() {
               )}
 
               {/* Books Hotspot - Hobbies */}
-              <Hotspot
-                section="hobbies"
-                icon="📚 9"
-                tooltip={t.chessTooltip}
-                className="hotspot-books"
-                data-testid="hotspot-hobbies"
-              />
+              {currentBackground === 'home' && (
+                <Hotspot
+                  section="hobbies"
+                  icon="📚 9"
+                  tooltip={t.chessTooltip}
+                  className="hotspot-books"
+                  data-testid="hotspot-hobbies"
+                />
+              )}
 
               {/* Contact Hotspot */}
-              <Hotspot
-                section="contact"
-                icon={<span className="text-sm font-medium">{t.contactText} 10</span>}
-                tooltip={t.contactTooltip}
-                className="hotspot-contact"
-                data-testid="hotspot-contact"
-              />
+              {currentBackground === 'home' && (
+                <Hotspot
+                  section="contact"
+                  icon={<span className="text-sm font-medium">{t.contactText} 10</span>}
+                  tooltip={t.contactTooltip}
+                  className="hotspot-contact"
+                  data-testid="hotspot-contact"
+                />
+              )}
             </div>
           </div>
         </section>
