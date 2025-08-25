@@ -38,7 +38,7 @@ const projects = [
 ];
 
 export default function Home() {
-  const { currentSection, currentBackground, t, navigateToSection, changeBackground } = usePortfolioState();
+  const { currentSection, currentBackground, t, navigateToSection, changeBackground, resetToHome } = usePortfolioState();
   const [isLoading, setIsLoading] = useState(true);
   const [imageError, setImageError] = useState(false);
 
@@ -113,7 +113,7 @@ export default function Home() {
         <Button
           variant="ghost"
           size="sm"
-          onClick={() => changeBackground('home')}
+          onClick={() => resetToHome()}
           className="glass glass-hover text-neutral-wheat dark:text-white border-0 h-auto px-md py-sm"
           aria-label="Home"
           data-testid="button-home"

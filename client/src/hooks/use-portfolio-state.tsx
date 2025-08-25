@@ -68,6 +68,7 @@ export function usePortfolioState() {
     console.log('changeBackground called with:', background);
     setState(prev => {
       console.log('Previous state:', prev);
+      // Force change even if it's the same
       const newState = {
         ...prev,
         currentBackground: background,
@@ -75,6 +76,18 @@ export function usePortfolioState() {
       };
       console.log('New state:', newState);
       return newState;
+    });
+  }, []);
+
+  // Force reset to home background
+  const resetToHome = useCallback(() => {
+    console.log('Forcing reset to home background');
+    setState({
+      currentSection: 'home',
+      currentLanguage: 'it',
+      currentTheme: 'dark',
+      currentBackground: 'home',
+      isTransitioning: false,
     });
   }, []);
 
@@ -120,5 +133,6 @@ export function usePortfolioState() {
     toggleLanguage,
     toggleTheme,
     changeBackground,
+    resetToHome,
   };
 }
