@@ -7,7 +7,7 @@ import { ThemeToggle } from '@/components/theme-toggle';
 import { LanguageToggle } from '@/components/language-toggle';
 import { Button } from '@/components/ui/button';
 import { usePortfolioState } from '@/hooks/use-portfolio-state';
-import homePageImage from '@assets/home page_1755967569256.png';
+import imagine_home from '@assets/home page_1756142821440.png';
 import blockchainImage from '@assets/blockchain_1756055500265.png';
 
 const projects = [
@@ -66,7 +66,7 @@ export default function Home() {
       checkAllLoaded();
     };
     
-    homeImg.src = homePageImage;
+    homeImg.src = imagine_home;
     blockchainImg.src = blockchainImage;
   }, []);
 
@@ -74,7 +74,7 @@ export default function Home() {
     if (currentBackground === 'blockchain') {
       return blockchainImage;
     }
-    return homePageImage;
+    return imagine_home;
   };
 
   const heroBackgroundStyle = imageError
