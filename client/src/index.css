@@ -217,6 +217,7 @@
     height: 80px;
     border-radius: 50%;
     cursor: pointer;
+    pointer-events: auto;
     transition: all var(--transition-base);
     display: flex;
     align-items: center;

@@ -158,7 +158,7 @@ export default function Home() {
           </div>
 
           {/* Interactive Hotspots */}
-          <div className="absolute inset-0 pointer-events-none" role="navigation" aria-label="Interactive hotspots">
+          <div className="absolute inset-0" role="navigation" aria-label="Interactive hotspots">
             <div className="relative w-full h-full">
               {/* Robot Hotspot - AI Projects */}
               <Hotspot
