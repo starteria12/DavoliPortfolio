@@ -35,6 +35,8 @@ export interface Translation {
   messageSent: string;
   required: string;
   invalidEmail: string;
+  welcomeMessage: string;
+  okButton: string;
 }
 
 export const translations: Record<'it' | 'en', Translation> = {
@@ -74,7 +76,9 @@ export const translations: Record<'it' | 'en', Translation> = {
     sendingMessage: "Invio in corso...",
     messageSent: "Grazie per il messaggio! Ti risponderò presto.",
     required: "Questo campo è richiesto",
-    invalidEmail: "Inserisci un'email valida"
+    invalidEmail: "Inserisci un'email valida",
+    welcomeMessage: "Welcome, find the button to interact with me, have fun.",
+    okButton: "OK"
   },
   en: {
     mainHeadline: "Discover Mattia Davoli",
@@ -112,7 +116,9 @@ export const translations: Record<'it' | 'en', Translation> = {
     sendingMessage: "Sending...",
     messageSent: "Thank you for your message! I'll get back to you soon.",
     required: "This field is required",
-    invalidEmail: "Please enter a valid email"
+    invalidEmail: "Please enter a valid email",
+    welcomeMessage: "Welcome, find the button to interact with me, have fun.",
+    okButton: "OK"
   }
 };
 

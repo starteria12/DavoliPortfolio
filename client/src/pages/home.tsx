@@ -7,6 +7,7 @@ import { ThemeToggle } from '@/components/theme-toggle';
 import { LanguageToggle } from '@/components/language-toggle';
 import { Button } from '@/components/ui/button';
 import { usePortfolioState } from '@/hooks/use-portfolio-state';
+import { WelcomePopup } from '@/components/welcome-popup';
 import imagine_home from '@assets/home page_1756142821440.png';
 import imagine_blockchain from '@assets/nyg_1756143470922.png';
 
@@ -71,12 +72,9 @@ export default function Home() {
   }, []);
 
   const getCurrentBackgroundImage = () => {
-    console.log('🖼️ getCurrentBackgroundImage - currentBackground:', currentBackground);
     if (currentBackground === 'blockchain') {
-      console.log('🖼️ Returning blockchain image:', imagine_blockchain);
       return imagine_blockchain;
     }
-    console.log('🖼️ Returning home image:', imagine_home);
     return imagine_home;
   };
 
@@ -443,6 +441,9 @@ export default function Home() {
           <ContactForm />
         </SectionContainer>
       </div>
+
+      {/* Welcome Popup - Solo primo accesso */}
+      <WelcomePopup />
     </>
   );
 }

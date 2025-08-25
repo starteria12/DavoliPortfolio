@@ -30,12 +30,9 @@ export function Hotspot({
     }
 
     // Altrimenti usa la logica interna
-    console.log('Hotspot clicked!', { background, section });
     if (background) {
-      console.log('Changing background to:', background);
       changeBackground(background);
     } else if (section && section !== 'home') {
-      console.log('Navigating to section:', section);
       navigateToSection(section);
     }
   };
