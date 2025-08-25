@@ -15,9 +15,12 @@ export function Hotspot({ section, background, icon, tooltip, className, 'data-t
   const { navigateToSection, changeBackground } = usePortfolioState();
 
   const handleClick = () => {
+    console.log('Hotspot clicked!', { background, section });
     if (background) {
+      console.log('Changing background to:', background);
       changeBackground(background);
     } else if (section && section !== 'home') {
+      console.log('Navigating to section:', section);
       navigateToSection(section);
     }
   };
