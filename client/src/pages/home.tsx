@@ -8,7 +8,7 @@ import { LanguageToggle } from '@/components/language-toggle';
 import { Button } from '@/components/ui/button';
 import { usePortfolioState } from '@/hooks/use-portfolio-state';
 import imagine_home from '@assets/home page_1756142821440.png';
-import blockchainImage from '@assets/blockchain_1756055500265.png';
+import image_blockchain from '@assets/blockchain_1756143198960.png';
 
 const projects = [
   {
@@ -67,12 +67,12 @@ export default function Home() {
     };
     
     homeImg.src = imagine_home;
-    blockchainImg.src = blockchainImage;
+    blockchainImg.src = image_blockchain;
   }, []);
 
   const getCurrentBackgroundImage = () => {
     if (currentBackground === 'blockchain') {
-      return blockchainImage;
+      return image_blockchain;
     }
     return imagine_home;
   };
