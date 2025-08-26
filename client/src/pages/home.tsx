@@ -274,7 +274,7 @@ export default function Home() {
                     section="investments"
                     icon="📈 6"
                     tooltip={t.investmentsTooltip}
-                    className="absolute top-1/3 right-[5%] transform translate-x-1/2 -translate-y-1/4"
+                    className="absolute top-2/3 right-[15%] transform translate-x-1/2 -translate-y-1/4"
                     data-testid="hotspot-investments-blockchain"
                   />
 
