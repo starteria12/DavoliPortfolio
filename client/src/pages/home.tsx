@@ -228,7 +228,7 @@ export default function Home() {
               {/* Blockchain Scene Hotspots */}
               {currentBackground === 'blockchain' && (
                 <>
-                  {/* Crypto Billboards Dropdown - Button 4 */}
+                  {/* Crypto Billboards Dropdown - Button 9 */}
                   <div className="absolute bottom-1/4 right-1/3 transform translate-x-1/2 translate-y-1/2">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
@@ -237,7 +237,7 @@ export default function Home() {
                           className="glass glass-hover text-neutral-wheat dark:text-white border-0 h-auto px-md py-sm text-lg font-semibold backdrop-blur-md bg-white/10 hover:bg-white/20"
                           data-testid="crypto-billboards-dropdown"
                         >
-                          📊 4
+                          📊 9
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent className="glass bg-white/10 backdrop-blur-md border-white/20">
@@ -274,7 +274,7 @@ export default function Home() {
                     section="investments"
                     icon="📈 6"
                     tooltip={t.investmentsTooltip}
-                    className="absolute top-1/3 right-1/4 transform translate-x-1/2 -translate-y-1/2"
+                    className="absolute top-1/3 right-1/6 transform translate-x-1/2 -translate-y-1/4"
                     data-testid="hotspot-investments-blockchain"
                   />
 
@@ -292,7 +292,7 @@ export default function Home() {
                     section="hobbies"
                     icon="♟️ 8"
                     tooltip={t.chessTooltip}
-                    className="absolute top-1/4 left-1/4 transform -translate-x-1/2 -translate-y-1/2"
+                    className="absolute top-1/2 left-1/4 transform -translate-x-1/2 -translate-y-1/2"
                     data-testid="hotspot-hobby-blockchain"
                   />
                 </>
