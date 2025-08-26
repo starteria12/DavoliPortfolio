@@ -282,11 +282,11 @@ export default function Home() {
 
                   {/* Ferrari Button - 6 */}
                   <Hotspot
+                    background="ferrari"
                     icon="🏎️ 6"
                     tooltip={t.ferrariTooltip}
                     className="absolute top-1/2 right-[20%] transform translate-x-1/2 -translate-y-1/4"
-                    data-testid="hotspot-ferrari-blockchain"
-                    onClick={() => changeBackground('ferrari')}
+                    data-testid="hotspot-ferrari-background"
                   />
 
                   {/* AI Button - 7 */}
