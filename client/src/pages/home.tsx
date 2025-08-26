@@ -308,6 +308,47 @@ export default function Home() {
                   />
                 </>
               )}
+
+              {/* Ferrari Scene Hotspots */}
+              {currentBackground === 'ferrari' && (
+                <>
+                  {/* Robot Button - 5 */}
+                  <Hotspot
+                    section="ai-projects"
+                    icon="🤖 5"
+                    tooltip={t.robotTooltip}
+                    className="absolute top-1/4 left-1/4 transform -translate-x-1/2 -translate-y-1/2"
+                    data-testid="hotspot-ai-ferrari"
+                  />
+
+                  {/* Investments Button - 7 */}
+                  <Hotspot
+                    section="investments"
+                    icon="📈 7"
+                    tooltip={t.investmentsTooltip}
+                    className="absolute top-1/3 right-1/4 transform translate-x-1/2 -translate-y-1/2"
+                    data-testid="hotspot-investments-ferrari"
+                  />
+
+                  {/* Blockchain Button - 8 */}
+                  <Hotspot
+                    icon="⛓️ 8"
+                    tooltip={t.blockchainTooltip}
+                    className="absolute bottom-1/3 left-1/3 transform -translate-x-1/2 translate-y-1/2"
+                    data-testid="hotspot-blockchain-ferrari"
+                    onClick={() => changeBackground('blockchain')}
+                  />
+
+                  {/* Hobby Button - 9 */}
+                  <Hotspot
+                    section="hobbies"
+                    icon="♟️ 9"
+                    tooltip={t.chessTooltip}
+                    className="absolute bottom-1/4 right-1/3 transform translate-x-1/2 translate-y-1/2"
+                    data-testid="hotspot-hobby-ferrari"
+                  />
+                </>
+              )}
             </div>
           </div>
         </section>
