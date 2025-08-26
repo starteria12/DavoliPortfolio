@@ -284,8 +284,8 @@ export default function Home() {
                   <Hotspot
                     background="ferrari"
                     icon="🏎️ 6"
-                    tooltip={t.ferrariTooltip}
-                    className="absolute top-1/2 right-[20%] transform translate-x-1/2 -translate-y-1/4"
+                    tooltip="Clicca per vedere la scena Ferrari"
+                    className="absolute top-1/2 right-[20%] transform translate-x-1/2 -translate-y-1/4 z-10 bg-red-500/20 border-2 border-red-500"
                     data-testid="hotspot-ferrari-background"
                   />
 
