@@ -312,29 +312,29 @@ export default function Home() {
               {/* Ferrari Scene Hotspots */}
               {currentBackground === 'ferrari' && (
                 <>
-                  {/* Robot Button - 5 */}
-                  <Hotspot
-                    section="ai-projects"
-                    icon="🤖 5"
-                    tooltip={t.robotTooltip}
-                    className="absolute top-1/4 left-1/4 transform -translate-x-1/2 -translate-y-1/2"
-                    data-testid="hotspot-ai-ferrari"
-                  />
-
-                  {/* Investments Button - 7 */}
+                  {/* Investments Button - 5 (was 7, inverted) */}
                   <Hotspot
                     section="investments"
-                    icon="📈 7"
+                    icon="📈 5"
                     tooltip={t.investmentsTooltip}
-                    className="absolute top-1/3 right-1/4 transform translate-x-1/2 -translate-y-1/2"
+                    className="absolute top-1/3 right-[15%] transform translate-x-1/2 -translate-y-1/2"
                     data-testid="hotspot-investments-ferrari"
+                  />
+
+                  {/* Robot Button - 7 (was 5, inverted) */}
+                  <Hotspot
+                    section="ai-projects"
+                    icon="🤖 7"
+                    tooltip={t.robotTooltip}
+                    className="absolute top-1/3 left-1/4 transform -translate-x-1/2 -translate-y-1/4"
+                    data-testid="hotspot-ai-ferrari"
                   />
 
                   {/* Blockchain Button - 8 */}
                   <Hotspot
                     icon="⛓️ 8"
                     tooltip={t.blockchainTooltip}
-                    className="absolute bottom-1/3 left-1/3 transform -translate-x-1/2 translate-y-1/2"
+                    className="absolute bottom-1/3 left-[15%] transform -translate-x-1/2 translate-y-1/2"
                     data-testid="hotspot-blockchain-ferrari"
                     onClick={() => changeBackground('blockchain')}
                   />
@@ -344,7 +344,7 @@ export default function Home() {
                     section="hobbies"
                     icon="♟️ 9"
                     tooltip={t.chessTooltip}
-                    className="absolute bottom-1/4 right-1/3 transform translate-x-1/2 translate-y-1/2"
+                    className="absolute bottom-[5%] right-1/3 transform translate-x-1/2 translate-y-1/2"
                     data-testid="hotspot-hobby-ferrari"
                   />
                 </>
