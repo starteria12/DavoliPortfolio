@@ -17,6 +17,7 @@ import { WelcomePopup } from '@/components/welcome-popup';
 import imagine_home from '@assets/home page_1756142821440.png';
 import imagine_blockchain from '@assets/nyg_1756143470922.png';
 import imagine_ferrari from '@assets/ferrari1_1756239681751.png';
+import imagine_investimenti from '@assets/imagine_investimenti.png';
 
 const projects = [
   {
@@ -55,11 +56,12 @@ export default function Home() {
     const homeImg = new Image();
     const blockchainImg = new Image();
     const ferrariImg = new Image();
+    const investimentiImg = new Image();
     let loadedCount = 0;
     
     const checkAllLoaded = () => {
       loadedCount++;
-      if (loadedCount === 3) {
+      if (loadedCount === 4) {
         setIsLoading(false);
       }
     };
@@ -67,6 +69,7 @@ export default function Home() {
     homeImg.onload = checkAllLoaded;
     blockchainImg.onload = checkAllLoaded;
     ferrariImg.onload = checkAllLoaded;
+    investimentiImg.onload = checkAllLoaded;
     homeImg.onerror = () => {
       setImageError(true);
       checkAllLoaded();
@@ -79,10 +82,15 @@ export default function Home() {
       setImageError(true);
       checkAllLoaded();
     };
+    investimentiImg.onerror = () => {
+      setImageError(true);
+      checkAllLoaded();
+    };
     
     homeImg.src = imagine_home;
     blockchainImg.src = imagine_blockchain;
     ferrariImg.src = imagine_ferrari;
+    investimentiImg.src = imagine_investimenti;
   }, []);
 
   const getCurrentBackgroundImage = () => {
@@ -91,6 +99,9 @@ export default function Home() {
     }
     if (currentBackground === 'ferrari') {
       return imagine_ferrari;
+    }
+    if (currentBackground === 'investimenti') {
+      return imagine_investimenti;
     }
     return imagine_home;
   };
@@ -195,11 +206,11 @@ export default function Home() {
               {/* Investments Hotspot - S&P 500 Chart */}
               {currentBackground === 'home' && (
                 <Hotspot
-                  section="investments"
                   icon="📈 7"
                   tooltip={t.investmentsTooltip}
                   className="hotspot-investments"
                   data-testid="hotspot-investments"
+                  onClick={() => changeBackground('investimenti')}
                 />
               )}
 
@@ -280,13 +291,13 @@ export default function Home() {
                     onClick={() => changeBackground('ferrari')}
                   />
 
-                  {/* Ferrari Button - 6 */}
+                  {/* Investments Button - 6 */}
                   <Hotspot
-                    icon="🏎️ 6"
-                    tooltip={t.ferrariTooltip}
+                    icon="📈 6"
+                    tooltip={t.investmentsTooltip}
                     className="absolute top-1/2 right-[20%] transform translate-x-1/2 -translate-y-1/4"
-                    data-testid="hotspot-ferrari-blockchain"
-                    onClick={() => changeBackground('ferrari')}
+                    data-testid="hotspot-investments-blockchain"
+                    onClick={() => changeBackground('investimenti')}
                   />
 
                   {/* AI Button - 7 */}
@@ -314,11 +325,11 @@ export default function Home() {
                 <>
                   {/* Investments Button - 5 (was 7, inverted) */}
                   <Hotspot
-                    section="investments"
                     icon="📈 5"
                     tooltip={t.investmentsTooltip}
                     className="absolute top-1/3 right-[15%] transform translate-x-1/2 -translate-y-1/2"
                     data-testid="hotspot-investments-ferrari"
+                    onClick={() => changeBackground('investimenti')}
                   />
 
                   {/* Robot Button - 7 (was 5, inverted) */}
@@ -334,7 +345,7 @@ export default function Home() {
                   <Hotspot
                     icon="⛓️ 8"
                     tooltip={t.blockchainTooltip}
-                    className="absolute bottom-1/4 right-[20%] transform translate-x-1/2 translate-y-1/2"
+                    className="absolute bottom-1/4 right-[25%] transform translate-x-1/2 translate-y-1/2"
                     data-testid="hotspot-blockchain-ferrari"
                     onClick={() => changeBackground('blockchain')}
                   />
@@ -346,6 +357,47 @@ export default function Home() {
                     tooltip={t.chessTooltip}
                     className="absolute bottom-[5%] right-1/3 transform translate-x-1/2 translate-y-1/2"
                     data-testid="hotspot-hobby-ferrari"
+                  />
+                </>
+              )}
+
+              {/* Investimenti Scene Hotspots */}
+              {currentBackground === 'investimenti' && (
+                <>
+                  {/* Home Button - 6 */}
+                  <Hotspot
+                    icon="🏠 6"
+                    tooltip="Torna alla homepage"
+                    className="absolute top-1/4 left-1/4 transform -translate-x-1/2 -translate-y-1/2"
+                    data-testid="hotspot-home-investimenti"
+                    onClick={() => changeBackground('home')}
+                  />
+
+                  {/* Robot Button - 7 */}
+                  <Hotspot
+                    section="ai-projects"
+                    icon="🤖 7"
+                    tooltip={t.robotTooltip}
+                    className="absolute top-1/3 right-1/4 transform translate-x-1/2 -translate-y-1/2"
+                    data-testid="hotspot-ai-investimenti"
+                  />
+
+                  {/* Blockchain Button - 8 */}
+                  <Hotspot
+                    icon="⛓️ 8"
+                    tooltip={t.blockchainTooltip}
+                    className="absolute bottom-1/3 left-1/3 transform -translate-x-1/2 translate-y-1/2"
+                    data-testid="hotspot-blockchain-investimenti"
+                    onClick={() => changeBackground('blockchain')}
+                  />
+
+                  {/* Ferrari Button - 5 */}
+                  <Hotspot
+                    icon="🏎️ 5"
+                    tooltip={t.ferrariTooltip}
+                    className="absolute bottom-1/4 right-1/3 transform translate-x-1/2 translate-y-1/2"
+                    data-testid="hotspot-ferrari-investimenti"
+                    onClick={() => changeBackground('ferrari')}
                   />
                 </>
               )}
