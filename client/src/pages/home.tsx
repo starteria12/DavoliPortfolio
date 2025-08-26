@@ -16,6 +16,7 @@ import { usePortfolioState } from '@/hooks/use-portfolio-state';
 import { WelcomePopup } from '@/components/welcome-popup';
 import imagine_home from '@assets/home page_1756142821440.png';
 import imagine_blockchain from '@assets/nyg_1756143470922.png';
+import imagine_ferrari from '@assets/ferrari1_1756237582820.png';
 
 const projects = [
   {
@@ -53,17 +54,19 @@ export default function Home() {
     // Preload hero images
     const homeImg = new Image();
     const blockchainImg = new Image();
+    const ferrariImg = new Image();
     let loadedCount = 0;
     
     const checkAllLoaded = () => {
       loadedCount++;
-      if (loadedCount === 2) {
+      if (loadedCount === 3) {
         setIsLoading(false);
       }
     };
     
     homeImg.onload = checkAllLoaded;
     blockchainImg.onload = checkAllLoaded;
+    ferrariImg.onload = checkAllLoaded;
     homeImg.onerror = () => {
       setImageError(true);
       checkAllLoaded();
@@ -72,14 +75,22 @@ export default function Home() {
       setImageError(true);
       checkAllLoaded();
     };
+    ferrariImg.onerror = () => {
+      setImageError(true);
+      checkAllLoaded();
+    };
     
     homeImg.src = imagine_home;
     blockchainImg.src = imagine_blockchain;
+    ferrariImg.src = imagine_ferrari;
   }, []);
 
   const getCurrentBackgroundImage = () => {
     if (currentBackground === 'blockchain') {
       return imagine_blockchain;
+    }
+    if (currentBackground === 'ferrari') {
+      return imagine_ferrari;
     }
     return imagine_home;
   };
@@ -269,13 +280,13 @@ export default function Home() {
                     data-testid="hotspot-ferrari-blockchain"
                   />
 
-                  {/* Investments Button - 6 */}
+                  {/* Ferrari Button - 6 */}
                   <Hotspot
-                    section="investments"
-                    icon="📈 6"
-                    tooltip={t.investmentsTooltip}
+                    icon="🏎️ 6"
+                    tooltip={t.ferrariTooltip}
                     className="absolute top-1/2 right-[20%] transform translate-x-1/2 -translate-y-1/4"
-                    data-testid="hotspot-investments-blockchain"
+                    data-testid="hotspot-ferrari-blockchain"
+                    onClick={() => changeBackground('ferrari')}
                   />
 
                   {/* AI Button - 7 */}
