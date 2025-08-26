@@ -18,6 +18,7 @@ import imagine_home from '@assets/home page_1756142821440.png';
 import imagine_blockchain from '@assets/nyg_1756143470922.png';
 import imagine_ferrari from '@assets/ferrari1_1756239681751.png';
 import imagine_investimenti from '@assets/imagine_investimenti.png';
+import imagine_ia from '@assets/imagine_ia.png';
 
 const projects = [
   {
@@ -57,11 +58,12 @@ export default function Home() {
     const blockchainImg = new Image();
     const ferrariImg = new Image();
     const investimentiImg = new Image();
+    const iaImg = new Image();
     let loadedCount = 0;
     
     const checkAllLoaded = () => {
       loadedCount++;
-      if (loadedCount === 4) {
+      if (loadedCount === 5) {
         setIsLoading(false);
       }
     };
@@ -70,6 +72,7 @@ export default function Home() {
     blockchainImg.onload = checkAllLoaded;
     ferrariImg.onload = checkAllLoaded;
     investimentiImg.onload = checkAllLoaded;
+    iaImg.onload = checkAllLoaded;
     homeImg.onerror = () => {
       setImageError(true);
       checkAllLoaded();
@@ -86,11 +89,16 @@ export default function Home() {
       setImageError(true);
       checkAllLoaded();
     };
+    iaImg.onerror = () => {
+      setImageError(true);
+      checkAllLoaded();
+    };
     
     homeImg.src = imagine_home;
     blockchainImg.src = imagine_blockchain;
     ferrariImg.src = imagine_ferrari;
     investimentiImg.src = imagine_investimenti;
+    iaImg.src = imagine_ia;
   }, []);
 
   const getCurrentBackgroundImage = () => {
@@ -102,6 +110,9 @@ export default function Home() {
     }
     if (currentBackground === 'investimenti') {
       return imagine_investimenti;
+    }
+    if (currentBackground === 'ia') {
+      return imagine_ia;
     }
     return imagine_home;
   };
@@ -184,11 +195,11 @@ export default function Home() {
               {/* Robot Hotspot - AI Projects */}
               {currentBackground === 'home' && (
                 <Hotspot
-                  section="ai-projects"
                   icon="🤖 5"
                   tooltip={t.robotTooltip}
                   className="hotspot-robot"
                   data-testid="hotspot-ai-projects"
+                  onClick={() => changeBackground('ia')}
                 />
               )}
 
@@ -302,11 +313,11 @@ export default function Home() {
 
                   {/* AI Button - 7 */}
                   <Hotspot
-                    section="ai-projects"
                     icon="🤖 7"
                     tooltip={t.robotTooltip}
                     className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
                     data-testid="hotspot-ai-blockchain"
+                    onClick={() => changeBackground('ia')}
                   />
 
                   {/* Hobby Button - 8 */}
@@ -334,11 +345,11 @@ export default function Home() {
 
                   {/* Robot Button - 7 (moved to right position) */}
                   <Hotspot
-                    section="ai-projects"
                     icon="🤖 7"
                     tooltip={t.robotTooltip}
                     className="absolute top-1/3 right-[15%] transform translate-x-1/2 -translate-y-1/2"
                     data-testid="hotspot-ai-ferrari"
+                    onClick={() => changeBackground('ia')}
                   />
 
                   {/* Blockchain Button - 8 */}
@@ -375,11 +386,11 @@ export default function Home() {
 
                   {/* Robot Button - 7 */}
                   <Hotspot
-                    section="ai-projects"
                     icon="🤖 7"
                     tooltip={t.robotTooltip}
                     className="absolute top-1/3 right-1/4 transform translate-x-1/2 -translate-y-1/2"
                     data-testid="hotspot-ai-investimenti"
+                    onClick={() => changeBackground('ia')}
                   />
 
                   {/* Blockchain Button - 8 */}
@@ -398,6 +409,56 @@ export default function Home() {
                     className="absolute bottom-1/4 right-1/3 transform translate-x-1/2 translate-y-1/2"
                     data-testid="hotspot-ferrari-investimenti"
                     onClick={() => changeBackground('ferrari')}
+                  />
+                </>
+              )}
+
+              {/* IA Scene Hotspots */}
+              {currentBackground === 'ia' && (
+                <>
+                  {/* Home Button - 6 */}
+                  <Hotspot
+                    icon="🏠 6"
+                    tooltip="Torna alla homepage"
+                    className="absolute top-1/4 left-1/4 transform -translate-x-1/2 -translate-y-1/2"
+                    data-testid="hotspot-home-ia"
+                    onClick={() => changeBackground('home')}
+                  />
+
+                  {/* Ferrari Button - 5 */}
+                  <Hotspot
+                    icon="🏎️ 5"
+                    tooltip={t.ferrariTooltip}
+                    className="absolute top-1/3 right-1/4 transform translate-x-1/2 -translate-y-1/2"
+                    data-testid="hotspot-ferrari-ia"
+                    onClick={() => changeBackground('ferrari')}
+                  />
+
+                  {/* Blockchain Button - 8 */}
+                  <Hotspot
+                    icon="⛓️ 8"
+                    tooltip={t.blockchainTooltip}
+                    className="absolute bottom-1/3 left-1/3 transform -translate-x-1/2 translate-y-1/2"
+                    data-testid="hotspot-blockchain-ia"
+                    onClick={() => changeBackground('blockchain')}
+                  />
+
+                  {/* Investimenti Button - 7 */}
+                  <Hotspot
+                    icon="📈 7"
+                    tooltip={t.investmentsTooltip}
+                    className="absolute bottom-1/4 right-1/3 transform translate-x-1/2 translate-y-1/2"
+                    data-testid="hotspot-investimenti-ia"
+                    onClick={() => changeBackground('investimenti')}
+                  />
+
+                  {/* AI Projects Section Button - 9 */}
+                  <Hotspot
+                    section="ai-projects"
+                    icon="🤖 9"
+                    tooltip="Vai alla sezione Progetti AI"
+                    className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+                    data-testid="hotspot-ai-section-ia"
                   />
                 </>
               )}
