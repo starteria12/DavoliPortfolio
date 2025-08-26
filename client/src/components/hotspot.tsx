@@ -23,16 +23,20 @@ export function Hotspot({
   const { navigateToSection, changeBackground } = usePortfolioState();
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    console.log('🔘 Hotspot clicked!', { background, section });
     // Se c'è un onClick personalizzato, usalo
     if (onClick) {
+      console.log('🔘 Using custom onClick');
       onClick(event);
       return;
     }
 
     // Altrimenti usa la logica interna
     if (background) {
+      console.log('🔘 Changing background to:', background);
       changeBackground(background);
     } else if (section && section !== 'home') {
+      console.log('🔘 Navigating to section:', section);
       navigateToSection(section);
     }
   };
