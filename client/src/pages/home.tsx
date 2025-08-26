@@ -6,6 +6,12 @@ import { ContactForm } from '@/components/contact-form';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { LanguageToggle } from '@/components/language-toggle';
 import { Button } from '@/components/ui/button';
+import { 
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { usePortfolioState } from '@/hooks/use-portfolio-state';
 import { WelcomePopup } from '@/components/welcome-popup';
 import imagine_home from '@assets/home page_1756142821440.png';
@@ -149,14 +155,6 @@ export default function Home() {
           role="main"
           aria-label="Home page"
         >
-          <div className="text-center mb-2xl">
-            <h1 className="text-4xl md:text-6xl font-bold mb-md text-neutral-wheat dark:text-white drop-shadow-lg">
-              {t.mainHeadline}
-            </h1>
-            <p className="text-xl md:text-2xl font-normal opacity-90 text-neutral-wheat dark:text-white drop-shadow-md">
-              {t.subHeadline}
-            </p>
-          </div>
 
           {/* Interactive Hotspots */}
           <div className="absolute inset-0" role="navigation" aria-label="Interactive hotspots">
@@ -225,6 +223,79 @@ export default function Home() {
                   className="hotspot-contact"
                   data-testid="hotspot-contact"
                 />
+              )}
+
+              {/* Blockchain Scene Hotspots */}
+              {currentBackground === 'blockchain' && (
+                <>
+                  {/* Crypto Billboards Dropdown - Button 4 */}
+                  <div className="absolute top-1/4 left-1/4 transform -translate-x-1/2 -translate-y-1/2">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          variant="ghost"
+                          className="glass glass-hover text-neutral-wheat dark:text-white border-0 h-auto px-md py-sm text-lg font-semibold backdrop-blur-md bg-white/10 hover:bg-white/20"
+                          data-testid="crypto-billboards-dropdown"
+                        >
+                          📊 4
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent className="glass bg-white/10 backdrop-blur-md border-white/20">
+                        <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                          Bitcoin Billboard
+                        </DropdownMenuItem>
+                        <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                          Ethereum Billboard
+                        </DropdownMenuItem>
+                        <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                          Cardano Billboard
+                        </DropdownMenuItem>
+                        <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                          Solana Billboard
+                        </DropdownMenuItem>
+                        <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                          Polkadot Billboard
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </div>
+
+                  {/* Ferrari Button - 5 */}
+                  <Hotspot
+                    section="ferrari-work"
+                    icon="🏎️ 5"
+                    tooltip={t.ferrariTooltip}
+                    className="absolute top-1/3 right-1/4 transform translate-x-1/2 -translate-y-1/2"
+                    data-testid="hotspot-ferrari-blockchain"
+                  />
+
+                  {/* Investments Button - 6 */}
+                  <Hotspot
+                    section="investments"
+                    icon="📈 6"
+                    tooltip={t.investmentsTooltip}
+                    className="absolute bottom-1/3 left-1/3 transform -translate-x-1/2 translate-y-1/2"
+                    data-testid="hotspot-investments-blockchain"
+                  />
+
+                  {/* AI Button - 7 */}
+                  <Hotspot
+                    section="ai-projects"
+                    icon="🤖 7"
+                    tooltip={t.robotTooltip}
+                    className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+                    data-testid="hotspot-ai-blockchain"
+                  />
+
+                  {/* Hobby Button - 8 */}
+                  <Hotspot
+                    section="hobbies"
+                    icon="♟️ 8"
+                    tooltip={t.chessTooltip}
+                    className="absolute bottom-1/4 right-1/3 transform translate-x-1/2 translate-y-1/2"
+                    data-testid="hotspot-hobby-blockchain"
+                  />
+                </>
               )}
             </div>
           </div>
