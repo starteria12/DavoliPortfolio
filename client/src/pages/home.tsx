@@ -229,7 +229,7 @@ export default function Home() {
               {currentBackground === 'blockchain' && (
                 <>
                   {/* Crypto Billboards Dropdown - Button 9 */}
-                  <div className="absolute bottom-1/4 right-1/3 transform translate-x-1/2 translate-y-1/2">
+                  <div className="absolute top-1/4 left-1/4 transform -translate-x-1/2 -translate-y-1/2">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button
@@ -274,7 +274,7 @@ export default function Home() {
                     section="investments"
                     icon="📈 6"
                     tooltip={t.investmentsTooltip}
-                    className="absolute top-2/3 right-[15%] transform translate-x-1/2 -translate-y-1/4"
+                    className="absolute top-1/2 right-[20%] transform translate-x-1/2 -translate-y-1/4"
                     data-testid="hotspot-investments-blockchain"
                   />
 
