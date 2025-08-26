@@ -323,19 +323,19 @@ export default function Home() {
               {/* Ferrari Scene Hotspots */}
               {currentBackground === 'ferrari' && (
                 <>
-                  {/* Investments Button - 5 (was 7, inverted) */}
+                  {/* Investments Button - 7 (now 7) */}
                   <Hotspot
-                    icon="📈 5"
+                    icon="📈 7"
                     tooltip={t.investmentsTooltip}
                     className="absolute top-1/3 right-[15%] transform translate-x-1/2 -translate-y-1/2"
                     data-testid="hotspot-investments-ferrari"
                     onClick={() => changeBackground('investimenti')}
                   />
 
-                  {/* Robot Button - 7 (was 5, inverted) */}
+                  {/* Robot Button - 5 (now 5) */}
                   <Hotspot
                     section="ai-projects"
-                    icon="🤖 7"
+                    icon="🤖 5"
                     tooltip={t.robotTooltip}
                     className="absolute top-1/3 left-1/4 transform -translate-x-1/2 -translate-y-1/4"
                     data-testid="hotspot-ai-ferrari"
