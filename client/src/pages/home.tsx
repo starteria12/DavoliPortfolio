@@ -229,7 +229,7 @@ export default function Home() {
               {currentBackground === 'blockchain' && (
                 <>
                   {/* Crypto Billboards Dropdown - Button 4 */}
-                  <div className="absolute top-1/4 left-1/4 transform -translate-x-1/2 -translate-y-1/2">
+                  <div className="absolute bottom-1/4 right-1/3 transform translate-x-1/2 translate-y-1/2">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button
@@ -265,7 +265,7 @@ export default function Home() {
                     section="ferrari-work"
                     icon="🏎️ 5"
                     tooltip={t.ferrariTooltip}
-                    className="absolute top-1/3 right-1/4 transform translate-x-1/2 -translate-y-1/2"
+                    className="absolute bottom-1/3 left-1/3 transform -translate-x-1/2 translate-y-1/2"
                     data-testid="hotspot-ferrari-blockchain"
                   />
 
@@ -274,7 +274,7 @@ export default function Home() {
                     section="investments"
                     icon="📈 6"
                     tooltip={t.investmentsTooltip}
-                    className="absolute bottom-1/3 left-1/3 transform -translate-x-1/2 translate-y-1/2"
+                    className="absolute top-1/3 right-1/4 transform translate-x-1/2 -translate-y-1/2"
                     data-testid="hotspot-investments-blockchain"
                   />
 
@@ -292,7 +292,7 @@ export default function Home() {
                     section="hobbies"
                     icon="♟️ 8"
                     tooltip={t.chessTooltip}
-                    className="absolute bottom-1/4 right-1/3 transform translate-x-1/2 translate-y-1/2"
+                    className="absolute top-1/4 left-1/4 transform -translate-x-1/2 -translate-y-1/2"
                     data-testid="hotspot-hobby-blockchain"
                   />
                 </>
