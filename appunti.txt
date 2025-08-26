@@ -2,4 +2,4 @@ name: immagine home imagine_background
 name: immagine blockchain imagine_blockchian
 name: immagine ferrari image_ferrari
 name: immagine borsa imagine_investimenti
-name: immagin
+name: immagine ia imagine_ia

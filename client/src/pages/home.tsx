@@ -375,13 +375,13 @@ export default function Home() {
               {/* Investimenti Scene Hotspots */}
               {currentBackground === 'investimenti' && (
                 <>
-                  {/* Home Button - 6 */}
+                  {/* Hobby Button - 6 */}
                   <Hotspot
-                    icon="🏠 6"
-                    tooltip="Torna alla homepage"
+                    section="hobbies"
+                    icon="♟️ 6"
+                    tooltip={t.chessTooltip}
                     className="absolute top-1/4 left-1/4 transform -translate-x-1/2 -translate-y-1/2"
-                    data-testid="hotspot-home-investimenti"
-                    onClick={() => changeBackground('home')}
+                    data-testid="hotspot-hobby-investimenti"
                   />
 
                   {/* Robot Button - 7 */}
