@@ -275,8 +275,8 @@ export default function Home() {
                   <Hotspot
                     section="ferrari-work"
                     icon="🏎️ 5"
-                    tooltip={t.ferrariTooltip}
-                    className="absolute bottom-1/3 left-1/3 transform -translate-x-1/2 translate-y-1/2"
+                    tooltip="Vai alla sezione Ferrari"
+                    className="absolute bottom-1/3 left-1/3 transform -translate-x-1/2 translate-y-1/2 bg-blue-500/20 border-2 border-blue-500"
                     data-testid="hotspot-ferrari-blockchain"
                   />
 
