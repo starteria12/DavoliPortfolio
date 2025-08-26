@@ -16,7 +16,7 @@ import { usePortfolioState } from '@/hooks/use-portfolio-state';
 import { WelcomePopup } from '@/components/welcome-popup';
 import imagine_home from '@assets/home page_1756142821440.png';
 import imagine_blockchain from '@assets/nyg_1756143470922.png';
-import imagine_ferrari from '@assets/ferrari1_1756237582820.png';
+import imagine_ferrari from '@assets/ferrari1_1756239681751.png';
 
 const projects = [
   {
@@ -184,11 +184,11 @@ export default function Home() {
               {/* Ferrari Hotspot - Ferrari Work */}
               {currentBackground === 'home' && (
                 <Hotspot
-                  section="ferrari-work"
                   icon="🏎️ 6"
                   tooltip={t.ferrariTooltip}
                   className="hotspot-ferrari"
                   data-testid="hotspot-ferrari-work"
+                  onClick={() => changeBackground('ferrari')}
                 />
               )}
 
