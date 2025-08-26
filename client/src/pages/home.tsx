@@ -19,6 +19,7 @@ import imagine_blockchain from '@assets/nyg_1756143470922.png';
 import imagine_ferrari from '@assets/ferrari1_1756239681751.png';
 import imagine_investimenti from '@assets/imagine_investimenti.png';
 import imagine_ia from '@assets/imagine_ia.png';
+import imagine_hobby from '@assets/imagine_hobby.png';
 
 const projects = [
   {
@@ -59,11 +60,12 @@ export default function Home() {
     const ferrariImg = new Image();
     const investimentiImg = new Image();
     const iaImg = new Image();
+    const hobbyImg = new Image();
     let loadedCount = 0;
     
     const checkAllLoaded = () => {
       loadedCount++;
-      if (loadedCount === 5) {
+      if (loadedCount === 6) {
         setIsLoading(false);
       }
     };
@@ -73,6 +75,7 @@ export default function Home() {
     ferrariImg.onload = checkAllLoaded;
     investimentiImg.onload = checkAllLoaded;
     iaImg.onload = checkAllLoaded;
+    hobbyImg.onload = checkAllLoaded;
     homeImg.onerror = () => {
       setImageError(true);
       checkAllLoaded();
@@ -93,12 +96,17 @@ export default function Home() {
       setImageError(true);
       checkAllLoaded();
     };
+    hobbyImg.onerror = () => {
+      setImageError(true);
+      checkAllLoaded();
+    };
     
     homeImg.src = imagine_home;
     blockchainImg.src = imagine_blockchain;
     ferrariImg.src = imagine_ferrari;
     investimentiImg.src = imagine_investimenti;
     iaImg.src = imagine_ia;
+    hobbyImg.src = imagine_hobby;
   }, []);
 
   const getCurrentBackgroundImage = () => {
@@ -113,6 +121,9 @@ export default function Home() {
     }
     if (currentBackground === 'ia') {
       return imagine_ia;
+    }
+    if (currentBackground === 'hobby') {
+      return imagine_hobby;
     }
     return imagine_home;
   };
@@ -239,11 +250,11 @@ export default function Home() {
               {/* Books Hotspot - Hobbies */}
               {currentBackground === 'home' && (
                 <Hotspot
-                  section="hobbies"
                   icon="📚 9"
                   tooltip={t.chessTooltip}
                   className="hotspot-books"
                   data-testid="hotspot-hobbies"
+                  onClick={() => changeBackground('hobby')}
                 />
               )}
 
@@ -322,16 +333,16 @@ export default function Home() {
 
                   {/* Hobby Button - 8 */}
                   <Hotspot
-                    section="hobbies"
                     icon="♟️ 8"
                     tooltip={t.chessTooltip}
                     className="absolute top-1/2 left-1/4 transform -translate-x-1/2 -translate-y-1/2"
                     data-testid="hotspot-hobby-blockchain"
+                    onClick={() => changeBackground('hobby')}
                   />
                 </>
               )}
 
-              {/* Ferrari Scene Hotspots */}
+              {/* Ferrari Scene Hotspots */} 
               {currentBackground === 'ferrari' && (
                 <>
                   {/* Investments Button - 5 (moved to left position) */}
@@ -363,25 +374,25 @@ export default function Home() {
 
                   {/* Hobby Button - 9 */}
                   <Hotspot
-                    section="hobbies"
                     icon="♟️ 9"
                     tooltip={t.chessTooltip}
                     className="absolute bottom-[5%] right-1/3 transform translate-x-1/2 translate-y-1/2"
                     data-testid="hotspot-hobby-ferrari"
+                    onClick={() => changeBackground('hobby')}
                   />
                 </>
               )}
 
-              {/* Investimenti Scene Hotspots */}
+              {/* Investimenti Scene Hotspots */} 
               {currentBackground === 'investimenti' && (
                 <>
                   {/* Hobby Button - 6 */}
                   <Hotspot
-                    section="hobbies"
                     icon="♟️ 6"
                     tooltip={t.chessTooltip}
                     className="absolute top-1/4 left-1/4 transform -translate-x-1/2 -translate-y-1/2"
                     data-testid="hotspot-hobby-investimenti"
+                    onClick={() => changeBackground('hobby')}
                   />
 
                   {/* Robot Button - 7 */}
@@ -413,7 +424,7 @@ export default function Home() {
                 </>
               )}
 
-              {/* IA Scene Hotspots */}
+              {/* IA Scene Hotspots */} 
               {currentBackground === 'ia' && (
                 <>
                   {/* Home Button - 6 */}
@@ -459,6 +470,56 @@ export default function Home() {
                     tooltip="Vai alla sezione Progetti AI"
                     className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
                     data-testid="hotspot-ai-section-ia"
+                  />
+                </>
+              )}
+
+              {/* Hobby Scene Hotspots */}
+              {currentBackground === 'hobby' && (
+                <>
+                  {/* Home Button - 6 */}
+                  <Hotspot
+                    icon="🏠 6"
+                    tooltip="Torna alla homepage"
+                    className="absolute top-1/4 left-1/4 transform -translate-x-1/2 -translate-y-1/2"
+                    data-testid="hotspot-home-hobby"
+                    onClick={() => changeBackground('home')}
+                  />
+
+                  {/* Ferrari Button - 5 */}
+                  <Hotspot
+                    icon="🏎️ 5"
+                    tooltip={t.ferrariTooltip}
+                    className="absolute top-1/3 right-1/4 transform translate-x-1/2 -translate-y-1/2"
+                    data-testid="hotspot-ferrari-hobby"
+                    onClick={() => changeBackground('ferrari')}
+                  />
+
+                  {/* Blockchain Button - 8 */}
+                  <Hotspot
+                    icon="⛓️ 8"
+                    tooltip={t.blockchainTooltip}
+                    className="absolute bottom-1/3 left-1/3 transform -translate-x-1/2 translate-y-1/2"
+                    data-testid="hotspot-blockchain-hobby"
+                    onClick={() => changeBackground('blockchain')}
+                  />
+
+                  {/* Investimenti Button - 7 */}
+                  <Hotspot
+                    icon="📈 7"
+                    tooltip={t.investmentsTooltip}
+                    className="absolute bottom-1/4 right-1/3 transform translate-x-1/2 translate-y-1/2"
+                    data-testid="hotspot-investimenti-hobby"
+                    onClick={() => changeBackground('investimenti')}
+                  />
+
+                  {/* Hobbies Section Button - 9 */}
+                  <Hotspot
+                    section="hobbies"
+                    icon="♟️ 9"
+                    tooltip="Vai alla sezione Hobby"
+                    className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+                    data-testid="hotspot-hobby-section-hobby"
                   />
                 </>
               )}
