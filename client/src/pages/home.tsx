@@ -334,7 +334,7 @@ export default function Home() {
                   <Hotspot
                     icon="⛓️ 8"
                     tooltip={t.blockchainTooltip}
-                    className="absolute bottom-1/3 right-[5%] transform translate-x-1/2 translate-y-1/2"
+                    className="absolute bottom-1/4 right-[20%] transform translate-x-1/2 translate-y-1/2"
                     data-testid="hotspot-blockchain-ferrari"
                     onClick={() => changeBackground('blockchain')}
                   />
