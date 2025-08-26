@@ -65,17 +65,11 @@ export function usePortfolioState() {
 
   // Change background scene
   const changeBackground = useCallback((background: BackgroundScene) => {
-    console.log('🔄 changeBackground called with:', background);
-    setState(prev => {
-      console.log('📊 Previous state:', prev);
-      const newState = {
-        ...prev,
-        currentBackground: background,
-        currentSection: 'home' as Section // Reset to home when changing background
-      };
-      console.log('📊 New state:', newState);
-      return newState;
-    });
+    setState(prev => ({
+      ...prev,
+      currentBackground: background,
+      currentSection: 'home' as Section // Reset to home when changing background
+    }));
   }, []);
 
   // Force reset to home background

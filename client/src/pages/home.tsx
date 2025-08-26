@@ -86,16 +86,12 @@ export default function Home() {
   }, []);
 
   const getCurrentBackgroundImage = () => {
-    console.log('🖼️ getCurrentBackgroundImage - currentBackground:', currentBackground);
     if (currentBackground === 'blockchain') {
-      console.log('🖼️ Returning blockchain image:', imagine_blockchain);
       return imagine_blockchain;
     }
     if (currentBackground === 'ferrari') {
-      console.log('🖼️ Returning ferrari image:', imagine_ferrari);
       return imagine_ferrari;
     }
-    console.log('🖼️ Returning home image:', imagine_home);
     return imagine_home;
   };
 
@@ -275,22 +271,22 @@ export default function Home() {
                     </DropdownMenu>
                   </div>
 
-                  {/* Ferrari Button - 5 - Vai alla sezione curriculum */}
+                  {/* Ferrari Button - 5 */}
                   <Hotspot
                     section="ferrari-work"
-                    icon="👔 5"
-                    tooltip="Vai alla sezione Ferrari (curriculum)"
-                    className="absolute bottom-1/3 left-1/3 transform -translate-x-1/2 translate-y-1/2 bg-blue-500/20 border-2 border-blue-500"
+                    icon="🏎️ 5"
+                    tooltip={t.ferrariTooltip}
+                    className="absolute bottom-1/3 left-1/3 transform -translate-x-1/2 translate-y-1/2"
                     data-testid="hotspot-ferrari-blockchain"
                   />
 
-                  {/* Ferrari Button - 6 - Cambia scena */}
+                  {/* Ferrari Button - 6 */}
                   <Hotspot
-                    background="ferrari"
                     icon="🏎️ 6"
-                    tooltip="Cambia scena Ferrari (immagine fabbrica)"
-                    className="absolute top-1/4 right-[10%] transform translate-x-1/2 -translate-y-1/2 z-20 bg-red-500/40 border-4 border-red-500"
-                    data-testid="hotspot-ferrari-background"
+                    tooltip={t.ferrariTooltip}
+                    className="absolute top-1/2 right-[20%] transform translate-x-1/2 -translate-y-1/4"
+                    data-testid="hotspot-ferrari-blockchain"
+                    onClick={() => changeBackground('ferrari')}
                   />
 
                   {/* AI Button - 7 */}
