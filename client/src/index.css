@@ -430,6 +430,52 @@
     }
   }
 
+  /* Hero Background Component */
+  /* Layer contenitore del background */
+  .hero-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -2;         /* resta dietro ai contenuti */
+    overflow: hidden;
+    pointer-events: none;
+    background: #0b1220; /* fallback */
+  }
+
+  /* Riempimento: copre tutto, ma è sfocato ⇒ niente bande visibili */
+  .hero-bg__fill {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;            /* riempie senza preoccuparsi dei tagli */
+    filter: blur(22px) brightness(0.95);
+    transform: scale(1.08);       /* evita di vedere i bordi dopo il blur */
+    will-change: transform, filter;
+  }
+
+  /* Immagine principale: SEMPRE interamente visibile, senza tagli */
+  .hero-bg__image {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 100%;
+    height: 100%;
+    max-width: 100vw;
+    max-height: 100vh;
+    object-fit: contain;          /* ← chiave: nessun taglio mai */
+    image-rendering: auto;
+  }
+
+  /* Opzionale: meno costo grafico su mobile */
+  @media (max-width: 640px) {
+    .hero-bg__fill { filter: blur(18px) brightness(0.95); }
+  }
+
+  /* Workaround Safari iOS per aliasing immagini ridotte */
+  @supports (-webkit-touch-callout: none) {
+    .hero-bg__image { image-rendering: -webkit-optimize-contrast; }
+  }
+
   /* Reduced Motion */
   @media (prefers-reduced-motion: reduce) {
     * {

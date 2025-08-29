@@ -14,6 +14,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { usePortfolioState } from '@/hooks/use-portfolio-state';
 import { WelcomePopup } from '@/components/welcome-popup';
+import HeroBackground from '@/components/HeroBackground';
 import imagine_home from '@assets/home page_1756142821440.png';
 import imagine_blockchain from '@assets/nyg_1756143470922.png';
 import imagine_ferrari from '@assets/ferrari1_1756239681751.png';
@@ -128,16 +129,13 @@ export default function Home() {
     return imagine_home;
   };
 
-  const heroBackgroundStyle = imageError
-    ? {
-        background: 'linear-gradient(135deg, hsl(20, 67%, 31%) 0%, hsl(25, 75%, 47%) 100%)'
-      }
-    : {
-        backgroundImage: `url(${getCurrentBackgroundImage()})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat'
-      };
+  const getCurrentBackgroundImageSrc = () => {
+    if (imageError) {
+      // Return a transparent image or placeholder when there's an error
+      return 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iaHNsKDIwLCA2NyUsIDMxJSkiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9ImhzbCgyNSwgNzUlLCA0NyUpIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNnKSIvPjwvc3ZnPg==';
+    }
+    return getCurrentBackgroundImage();
+  };
 
   return (
     <>
@@ -152,11 +150,7 @@ export default function Home() {
       )}
 
       {/* Hero Background */}
-      <div 
-        className="hero-background"
-        style={heroBackgroundStyle}
-        aria-hidden="true"
-      />
+      <HeroBackground src={getCurrentBackgroundImageSrc()} withBlurFill />
       <div className="hero-overlay" aria-hidden="true" />
 
       {/* Header Controls */}
