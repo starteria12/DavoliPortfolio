@@ -23,25 +23,16 @@ export function SVGHotspots({ backgroundImage, imageWidth, imageHeight }: SVGHot
   };
 
   return (
-    <div className="absolute inset-0 w-full h-full">
+    <div className="absolute inset-0 w-full h-full pointer-events-none">
       <svg 
         viewBox={`0 0 ${imageWidth} ${imageHeight}`} 
         width="100%" 
         height="100%"
-        className="absolute inset-0"
+        className="absolute inset-0 pointer-events-none"
         role="img"
         aria-label="Soggiorno con oggetti interattivi"
         preserveAspectRatio="xMidYMid meet"
       >
-        {/* Immagine di sfondo */}
-        <image 
-          href={backgroundImage}
-          x="0" 
-          y="0" 
-          width={imageWidth} 
-          height={imageHeight}
-          preserveAspectRatio="xMidYMid meet" 
-        />
 
         {/* Ferrari Hotspot - Macchinina rossa */}
         <a 
@@ -49,6 +40,7 @@ export function SVGHotspots({ backgroundImage, imageWidth, imageHeight }: SVGHot
           role="button" 
           tabIndex={0} 
           aria-label="Apri sezione Ferrari"
+          className="pointer-events-auto cursor-pointer"
           onClick={(e) => handleNavigation(e, 'ferrari')}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
@@ -83,6 +75,7 @@ export function SVGHotspots({ backgroundImage, imageWidth, imageHeight }: SVGHot
           role="button" 
           tabIndex={0} 
           aria-label="Apri sezione Investimenti"
+          className="pointer-events-auto cursor-pointer"
           onClick={(e) => handleNavigation(e, '#investments')}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
@@ -117,6 +110,7 @@ export function SVGHotspots({ backgroundImage, imageWidth, imageHeight }: SVGHot
           role="button" 
           tabIndex={0} 
           aria-label="Apri sezione AI"
+          className="pointer-events-auto cursor-pointer"
           onClick={(e) => handleNavigation(e, '#ai-projects')}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
@@ -151,10 +145,11 @@ export function SVGHotspots({ backgroundImage, imageWidth, imageHeight }: SVGHot
           role="button" 
           tabIndex={0} 
           aria-label="Apri sezione Blockchain"
-          onClick={(e) => handleNavigation(e, 'blockchain')}
+          className="pointer-events-auto cursor-pointer"
+          onClick={(e) => handleNavigation(e, '#blockchain')}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
-              handleNavigation(e, 'blockchain');
+              handleNavigation(e, '#blockchain');
             }
           }}
         >
@@ -185,6 +180,7 @@ export function SVGHotspots({ backgroundImage, imageWidth, imageHeight }: SVGHot
           role="button" 
           tabIndex={0} 
           aria-label="Apri sezione Hobby"
+          className="pointer-events-auto cursor-pointer"
           onClick={(e) => handleNavigation(e, '#hobbies')}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
