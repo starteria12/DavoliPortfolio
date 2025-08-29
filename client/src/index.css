@@ -206,6 +206,22 @@
     max-width: 100vw;
     max-height: 100vh;
     overflow: hidden;
+    
+    /* Bordo quadro elegante */
+    border: 8px solid var(--neutral-wheat);
+    box-shadow: 
+      inset 0 0 0 4px var(--dark-brown),
+      0 0 20px rgba(0, 0, 0, 0.3),
+      0 0 40px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+  }
+  
+  .dark .hero-background {
+    border-color: var(--text-dark);
+    box-shadow: 
+      inset 0 0 0 4px var(--bg-dark),
+      0 0 20px rgba(255, 255, 255, 0.1),
+      0 0 40px rgba(255, 255, 255, 0.05);
   }
 
   .hero-overlay {
