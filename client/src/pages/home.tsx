@@ -202,7 +202,7 @@ export default function Home() {
                 <Hotspot
                   icon="🤖 5"
                   tooltip={t.robotTooltip}
-                  className="hotspot-robot"
+                  className="hotspot glass hotspot-robot ml-[238px] mr-[238px] pl-[55px] pr-[55px] pt-[112px] pb-[112px] mt-[54px] mb-[54px]"
                   data-testid="hotspot-ai-projects"
                   onClick={() => changeBackground('ia')}
                 />
@@ -224,7 +224,7 @@ export default function Home() {
                 <Hotspot
                   icon="📈 7"
                   tooltip={t.investmentsTooltip}
-                  className="hotspot-investments"
+                  className="hotspot glass hotspot-investments pl-[170px] pr-[170px] pt-[126px] pb-[126px] mt-[-59px] mb-[-59px] ml-[-144px] mr-[-144px]"
                   data-testid="hotspot-investments"
                   onClick={() => changeBackground('investimenti')}
                 />
