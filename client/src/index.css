@@ -480,6 +480,12 @@
   .hotspot-area {
     cursor: pointer;
     transition: all 0.2s ease-in-out;
+    /* Rendi visibili gli hotspot temporaneamente */
+    stroke: rgba(134, 239, 172, 0.6);
+    stroke-width: 2;
+    fill: rgba(255, 255, 255, 0.05);
+    rx: 12;
+    ry: 12;
   }
 
   svg a:hover .hotspot-area,
