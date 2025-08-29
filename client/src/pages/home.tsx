@@ -150,7 +150,13 @@ export default function Home() {
       )}
 
       {/* Hero Background */}
-      <HeroBackground src={getCurrentBackgroundImageSrc()} withBlurFill />
+      <HeroBackground 
+        src={getCurrentBackgroundImageSrc()} 
+        withBlurFill 
+        withHotspots={currentBackground === 'home'}
+        imageWidth={1536}
+        imageHeight={1024}
+      />
       <div className="hero-overlay" aria-hidden="true" />
 
       {/* Header Controls */}
@@ -194,75 +200,10 @@ export default function Home() {
           aria-label="Home page"
         >
 
-          {/* Interactive Hotspots */}
+          {/* Interactive Hotspots - per le altre scene (non home) */}
           <div className="absolute inset-0" role="navigation" aria-label="Interactive hotspots">
             <div className="relative w-full h-full">
-              {/* Robot Hotspot - AI Projects */}
-              {currentBackground === 'home' && (
-                <Hotspot
-                  icon="🤖 5"
-                  tooltip={t.robotTooltip}
-                  className="hotspot glass hotspot-robot ml-[238px] mr-[238px] pl-[55px] pr-[55px] pt-[112px] pb-[112px] mt-[54px] mb-[54px]"
-                  data-testid="hotspot-ai-projects"
-                  onClick={() => changeBackground('ia')}
-                />
-              )}
-
-              {/* Ferrari Hotspot - Ferrari Work */}
-              {currentBackground === 'home' && (
-                <Hotspot
-                  icon="🏎️ 6"
-                  tooltip={t.ferrariTooltip}
-                  className="hotspot glass hotspot-ferrari ml-[216px] mr-[216px] mt-[114px] mb-[114px] pl-[119px] pr-[119px] pt-[76px] pb-[76px]"
-                  data-testid="hotspot-ferrari-work"
-                  onClick={() => changeBackground('ferrari')}
-                />
-              )}
-
-              {/* Investments Hotspot - S&P 500 Chart */}
-              {currentBackground === 'home' && (
-                <Hotspot
-                  icon="📈 7"
-                  tooltip={t.investmentsTooltip}
-                  className="hotspot glass hotspot-investments pl-[170px] pr-[170px] pt-[126px] pb-[126px] mt-[-59px] mb-[-59px] ml-[-144px] mr-[-144px]"
-                  data-testid="hotspot-investments"
-                  onClick={() => changeBackground('investimenti')}
-                />
-              )}
-
-              {/* Blockchain Hotspot - Wooden Blocks */}
-              {currentBackground === 'home' && (
-                <Hotspot
-                  icon="⛓️ 8"
-                  tooltip={t.blockchainTooltip}
-                  className="hotspot glass hotspot-blockchain text-[18px] pl-[107px] pr-[107px] mt-[-127px] mb-[-127px] pt-[69px] pb-[69px] ml-[-81px] mr-[-81px]"
-                  data-testid="hotspot-blockchain"
-                  onClick={() => changeBackground('blockchain')}
-                />
-              )}
-
-              {/* Books Hotspot - Hobbies */}
-              {currentBackground === 'home' && (
-                <Hotspot
-                  icon="📚 9"
-                  tooltip={t.chessTooltip}
-                  className="hotspot glass hotspot-books ml-[141px] mr-[141px] mt-[41px] mb-[41px] pt-[82px] pb-[82px] pl-[78px] pr-[78px] text-[#1d1e17] bg-[#42473a]"
-                  data-testid="hotspot-hobbies"
-                  onClick={() => changeBackground('hobby')}
-                />
-              )}
-
-              {/* Contact Hotspot */}
-              {currentBackground === 'home' && (
-                <Hotspot
-                  section="contact"
-                  icon={<span className="text-sm font-medium">{t.contactText} 10</span>}
-                  tooltip={t.contactTooltip}
-                  className="hotspot-contact"
-                  data-testid="hotspot-contact"
-                />
-              )}
-
+              
               {/* Blockchain Scene Hotspots */}
               {currentBackground === 'blockchain' && (
                 <>

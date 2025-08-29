@@ -1,8 +1,16 @@
+import { SVGHotspots } from './SVGHotspots';
+
 type Props = {
   src: string;
   alt?: string;
   /** Se true, usa un layer sfocato di riempimento dietro per evitare bande. */
   withBlurFill?: boolean;
+  /** Se true, mostra gli hotspot SVG interattivi. */
+  withHotspots?: boolean;
+  /** Larghezza dell'immagine per il viewBox SVG. */
+  imageWidth?: number;
+  /** Altezza dell'immagine per il viewBox SVG. */
+  imageHeight?: number;
   className?: string;
 };
 
@@ -10,6 +18,9 @@ export default function HeroBackground({
   src,
   alt = "Background",
   withBlurFill = true,
+  withHotspots = false,
+  imageWidth = 1536,
+  imageHeight = 1024,
   className = "",
 }: Props) {
   return (
@@ -31,6 +42,14 @@ export default function HeroBackground({
         decoding="async"
         loading="eager"
       />
+      
+      {withHotspots && (
+        <SVGHotspots 
+          backgroundImage={src}
+          imageWidth={imageWidth}
+          imageHeight={imageHeight}
+        />
+      )}
     </div>
   );
 }

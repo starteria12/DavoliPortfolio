@@ -476,6 +476,32 @@
     .hero-bg__image { image-rendering: -webkit-optimize-contrast; }
   }
 
+  /* SVG Hotspot styles */
+  .hotspot-area {
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+  }
+
+  svg a:hover .hotspot-area,
+  svg a:focus .hotspot-area {
+    stroke: rgba(134, 239, 172, 0.95);
+    stroke-width: 3;
+    rx: 12;
+    ry: 12;
+    fill: rgba(255, 255, 255, 0.1);
+    filter: drop-shadow(0 0 10px rgba(134, 239, 172, 0.3));
+  }
+
+  svg a:focus {
+    outline: none;
+  }
+
+  svg a:active .hotspot-area {
+    stroke: rgba(134, 239, 172, 1);
+    stroke-width: 4;
+    fill: rgba(255, 255, 255, 0.2);
+  }
+
   /* Reduced Motion */
   @media (prefers-reduced-motion: reduce) {
     * {
