@@ -65,6 +65,15 @@ export function SVGHotspots({ backgroundImage, imageWidth, imageHeight }: SVGHot
             stroke="transparent"
             className="hotspot-area"
           />
+          <text 
+            x="1140" 
+            y="825" 
+            textAnchor="middle" 
+            className="fill-white text-2xl font-bold pointer-events-none"
+            style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}
+          >
+            🏎️ Ferrari
+          </text>
           <title>Ferrari</title>
         </a>
 
@@ -90,6 +99,15 @@ export function SVGHotspots({ backgroundImage, imageWidth, imageHeight }: SVGHot
             stroke="transparent"
             className="hotspot-area"
           />
+          <text 
+            x="730" 
+            y="250" 
+            textAnchor="middle" 
+            className="fill-white text-2xl font-bold pointer-events-none"
+            style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}
+          >
+            📈 Investimenti
+          </text>
           <title>Investimenti</title>
         </a>
 
@@ -115,6 +133,15 @@ export function SVGHotspots({ backgroundImage, imageWidth, imageHeight }: SVGHot
             stroke="transparent"
             className="hotspot-area"
           />
+          <text 
+            x="1110" 
+            y="705" 
+            textAnchor="middle" 
+            className="fill-white text-2xl font-bold pointer-events-none"
+            style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}
+          >
+            🤖 AI
+          </text>
           <title>Progetti AI</title>
         </a>
 
@@ -140,6 +167,15 @@ export function SVGHotspots({ backgroundImage, imageWidth, imageHeight }: SVGHot
             stroke="transparent"
             className="hotspot-area"
           />
+          <text 
+            x="830" 
+            y="735" 
+            textAnchor="middle" 
+            className="fill-white text-2xl font-bold pointer-events-none"
+            style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}
+          >
+            ⛓️ Blockchain
+          </text>
           <title>Blockchain</title>
         </a>
 
@@ -165,6 +201,15 @@ export function SVGHotspots({ backgroundImage, imageWidth, imageHeight }: SVGHot
             stroke="transparent"
             className="hotspot-area"
           />
+          <text 
+            x="325" 
+            y="500" 
+            textAnchor="middle" 
+            className="fill-white text-2xl font-bold pointer-events-none"
+            style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}
+          >
+            📚 Hobby
+          </text>
           <title>Hobby e Interessi</title>
         </a>
 
@@ -190,6 +235,15 @@ export function SVGHotspots({ backgroundImage, imageWidth, imageHeight }: SVGHot
             stroke="transparent"
             className="hotspot-area"
           />
+          <text 
+            x="200" 
+            y="875" 
+            textAnchor="middle" 
+            className="fill-white text-2xl font-bold pointer-events-none"
+            style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}
+          >
+            📧 Contatti
+          </text>
           <title>Contatti</title>
         </a>
       </svg>
