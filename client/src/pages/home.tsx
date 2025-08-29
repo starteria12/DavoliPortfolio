@@ -246,7 +246,7 @@ export default function Home() {
                 <Hotspot
                   icon="📚 9"
                   tooltip={t.chessTooltip}
-                  className="hotspot-books"
+                  className="hotspot glass hotspot-books ml-[141px] mr-[141px] mt-[41px] mb-[41px] pt-[82px] pb-[82px] pl-[78px] pr-[78px] text-[#1d1e17] bg-[#42473a]"
                   data-testid="hotspot-hobbies"
                   onClick={() => changeBackground('hobby')}
                 />
