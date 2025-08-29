@@ -213,7 +213,7 @@ export default function Home() {
                 <Hotspot
                   icon="🏎️ 6"
                   tooltip={t.ferrariTooltip}
-                  className="hotspot-ferrari"
+                  className="hotspot glass hotspot-ferrari ml-[216px] mr-[216px] mt-[114px] mb-[114px] pl-[119px] pr-[119px] pt-[76px] pb-[76px]"
                   data-testid="hotspot-ferrari-work"
                   onClick={() => changeBackground('ferrari')}
                 />
