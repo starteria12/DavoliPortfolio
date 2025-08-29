@@ -79,14 +79,14 @@ export function SVGHotspots({ backgroundImage, imageWidth, imageHeight }: SVGHot
 
         {/* Investments Hotspot - Quadro a parete */}
         <a 
-          href="#investimenti" 
+          href="#investments" 
           role="button" 
           tabIndex={0} 
           aria-label="Apri sezione Investimenti"
-          onClick={(e) => handleNavigation(e, 'investimenti')}
+          onClick={(e) => handleNavigation(e, '#investments')}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
-              handleNavigation(e, 'investimenti');
+              handleNavigation(e, '#investments');
             }
           }}
         >
@@ -213,39 +213,6 @@ export function SVGHotspots({ backgroundImage, imageWidth, imageHeight }: SVGHot
           <title>Hobby e Interessi</title>
         </a>
 
-        {/* Contact Hotspot */}
-        <a 
-          href="#contact" 
-          role="button" 
-          tabIndex={0} 
-          aria-label="Apri sezione Contatti"
-          onClick={(e) => handleNavigation(e, '#contact')}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              handleNavigation(e, '#contact');
-            }
-          }}
-        >
-          <rect 
-            x="100" 
-            y="800" 
-            width="200" 
-            height="150"
-            fill="transparent" 
-            stroke="transparent"
-            className="hotspot-area"
-          />
-          <text 
-            x="200" 
-            y="875" 
-            textAnchor="middle" 
-            className="fill-white text-2xl font-bold pointer-events-none"
-            style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}
-          >
-            📧 Contatti
-          </text>
-          <title>Contatti</title>
-        </a>
       </svg>
     </div>
   );
