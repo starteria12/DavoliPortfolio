@@ -223,7 +223,6 @@ export default function Home() {
             { id: "blockchain", label: "Vai alla scena Blockchain", x: 1280, y: 480, w: 250, h: 180, onClick: () => changeBackground("blockchain") },
             { id: "investments", label: "Vai alla scena Investimenti", x: 1170, y: 150, w: 350, h: 250, onClick: () => changeBackground("investimenti") },
             { id: "hobbies", label: "Vai alla scena Hobby", x: 300, y: 600, w: 200, h: 150, onClick: () => changeBackground("hobby") },
-            { id: "ai-section", label: "Vai alla sezione AI", x: 700, y: 400, w: 200, h: 150, onClick: () => navigateToSection("ai-projects") },
           ]}
         />
       )}
