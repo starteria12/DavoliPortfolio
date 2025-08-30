@@ -4,7 +4,6 @@ export interface Translation {
   robotTooltip: string;
   ferrariTooltip: string;
   investmentsTooltip: string;
-  blockchainTooltip: string;
   chessTooltip: string;
   contactTooltip: string;
   contactText: string;
@@ -17,8 +16,6 @@ export interface Translation {
   hobbiesSubtitle: string;
   investmentsTitle: string;
   investmentsSubtitle: string;
-  blockchainTitle: string;
-  blockchainSubtitle: string;
   chineseProgressTitle: string;
   otherInterestsTitle: string;
   contactTitle: string;
@@ -46,12 +43,12 @@ export const translations: Record<'it' | 'en', Translation> = {
     robotTooltip: "Progetti AI",
     ferrariTooltip: "Ferrari",
     investmentsTooltip: "Investimenti",
-    blockchainTooltip: "Blockchain",
+
     chessTooltip: "Hobby",
     contactTooltip: "Scrivimi",
     contactText: "Contatti",
     languageText: "🇮🇹 IT",
-    aiProjectsTitle: "Progetti AI & Blockchain",
+    aiProjectsTitle: "Progetti AI",
     aiProjectsSubtitle: "Innovazioni tecnologiche e soluzioni intelligenti",
     ferrariTitle: "Esperienza in Ferrari",
     ferrariSubtitle: "Specialista in trattamenti termici e innovazione materiali",
@@ -59,8 +56,6 @@ export const translations: Record<'it' | 'en', Translation> = {
     hobbiesSubtitle: "Lingua cinese, fisica quantistica, geopolitica e storia",
     investmentsTitle: "Investimenti & Trading",
     investmentsSubtitle: "Analisi di mercato, strategie di investimento e portfolio management",
-    blockchainTitle: "Blockchain & Crypto",
-    blockchainSubtitle: "Tecnologie distribuite, smart contracts e certificazioni digitali",
     chineseProgressTitle: "Progresso Cinese",
     otherInterestsTitle: "Altri Interessi",
     contactTitle: "Contatti",
@@ -86,12 +81,12 @@ export const translations: Record<'it' | 'en', Translation> = {
     robotTooltip: "AI Projects",
     ferrariTooltip: "Ferrari",
     investmentsTooltip: "Investments",
-    blockchainTooltip: "Blockchain",
+
     chessTooltip: "Hobbies",
     contactTooltip: "Contact Me",
     contactText: "Contact",
     languageText: "🇬🇧 EN",
-    aiProjectsTitle: "AI & Blockchain Projects",
+    aiProjectsTitle: "AI Projects",
     aiProjectsSubtitle: "Technological innovations and intelligent solutions",
     ferrariTitle: "Ferrari Experience",
     ferrariSubtitle: "Heat treatment specialist and materials innovation",
@@ -99,8 +94,6 @@ export const translations: Record<'it' | 'en', Translation> = {
     hobbiesSubtitle: "Chinese language, quantum physics, geopolitics and history",
     investmentsTitle: "Investments & Trading",
     investmentsSubtitle: "Market analysis, investment strategies and portfolio management",
-    blockchainTitle: "Blockchain & Crypto",
-    blockchainSubtitle: "Distributed technologies, smart contracts and digital certifications",
     chineseProgressTitle: "Chinese Progress",
     otherInterestsTitle: "Other Interests",
     contactTitle: "Contact",
