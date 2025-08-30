@@ -228,20 +228,7 @@ export default function Home() {
         />
       )}
 
-      {/* Hobby Scene SVG Hotspots */}
-      {currentBackground === 'hobby' && (
-        <SVGHotspots
-          src={getCurrentBackgroundImageSrc()}
-          viewBox="0 0 1536 1024"
-          zones={[
-            { id: "home", label: "Torna alla homepage", x: 300, y: 200, w: 200, h: 150, onClick: () => changeBackground("home") },
-            { id: "ferrari", label: "Vai alla scena Ferrari", x: 1000, y: 200, w: 200, h: 150, onClick: () => changeBackground("ferrari") },
-            { id: "blockchain", label: "Vai alla scena Blockchain", x: 400, y: 700, w: 200, h: 150, onClick: () => changeBackground("blockchain") },
-            { id: "investments", label: "Vai alla scena Investimenti", x: 900, y: 600, w: 200, h: 150, onClick: () => changeBackground("investimenti") },
-            { id: "hobby-section", label: "Vai alla sezione Hobby", x: 700, y: 400, w: 200, h: 150, onClick: () => navigateToSection("hobbies") },
-          ]}
-        />
-      )}
+      {/* Hobby Scene - No navigation hotspots, only dropdown menus */}
       <div className="hero-overlay" aria-hidden="true" />
 
       {/* Header Controls */}
