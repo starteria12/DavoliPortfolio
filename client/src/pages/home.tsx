@@ -162,11 +162,11 @@ export default function Home() {
           src={getCurrentBackgroundImageSrc()}
           viewBox="0 0 1536 1024"
           zones={[
-            { id: "ferrari", label: "Apri sezione Ferrari", x: 915, y: 720, w: 380, h: 210, onClick: () => changeBackground("ferrari") },
-            { id: "investments", label: "Apri sezione Investimenti", x: 520, y: 120, w: 420, h: 260, onClick: () => navigateToSection("investments") },
-            { id: "ai", label: "Apri sezione AI", x: 1020, y: 560, w: 180, h: 290, onClick: () => navigateToSection("ai-projects") },
-            { id: "blockchain", label: "Apri sezione Blockchain", x: 680, y: 650, w: 300, h: 170, onClick: () => navigateToSection("blockchain") },
-            { id: "hobbies", label: "Apri sezione Hobby", x: 200, y: 400, w: 250, h: 200, onClick: () => navigateToSection("hobbies") },
+            { id: "ferrari", label: "Apri sezione Ferrari", x: 800, y: 770, w: 400, h: 210, onClick: () => changeBackground("ferrari") },
+            { id: "investments", label: "Apri sezione Investimenti", x: 470, y: 60, w: 320, h: 260, onClick: () => changeBackground("investimenti") },
+            { id: "ai", label: "Apri sezione AI", x: 950, y: 500, w: 130, h: 250, onClick: () => changeBackground("ia") },
+            { id: "blockchain", label: "Apri sezione Blockchain", x: 510, y: 750, w: 270, h: 170, onClick: () => changeBackground("blockchain") },
+            { id: "hobbies", label: "Apri sezione Hobby", x: 1130, y: 370, w: 180, h: 180, onClick: () => changeBackground("hobby") },
           ]}
         />
       )}
