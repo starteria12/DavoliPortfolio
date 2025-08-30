@@ -17,7 +17,7 @@ import { WelcomePopup } from '@/components/welcome-popup';
 import HeroBackground from '@/components/HeroBackground';
 import SVGHotspots from '@/components/SVGHotspots';
 import imagine_home from '@assets/home page_1756142821440.png';
-import imagine_blockchain from '@assets/imagine_blockchain_I_new.png';
+import imagine_blockchain from '@assets/nyg_1756143470922.png';
 import imagine_ferrari from '@assets/ferrari1_1756239681751.png';
 import imagine_investimenti from '@assets/imagine_investimenti.png';
 import imagine_ia from '@assets/imagine_ia.png';
