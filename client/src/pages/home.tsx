@@ -177,10 +177,10 @@ export default function Home() {
           src={getCurrentBackgroundImageSrc()}
           viewBox="0 0 1536 1024"
           zones={[
-            { id: "ferrari", label: "Vai alla scena Ferrari", x: 300, y: 600, w: 200, h: 150, onClick: () => changeBackground("ferrari") },
-            { id: "investments", label: "Vai alla scena Investimenti", x: 800, y: 200, w: 200, h: 150, onClick: () => changeBackground("investimenti") },
-            { id: "ai", label: "Vai alla scena AI", x: 700, y: 400, w: 200, h: 150, onClick: () => changeBackground("ia") },
-            { id: "hobbies", label: "Vai alla scena Hobby", x: 300, y: 400, w: 200, h: 150, onClick: () => changeBackground("hobby") },
+            { id: "ferrari", label: "Vai alla scena Ferrari", x: 250, y: 670, w: 200, h: 120, onClick: () => changeBackground("ferrari") },
+            { id: "investments", label: "Vai alla scena Investimenti", x: 1170, y: 150, w: 110, h: 330, onClick: () => changeBackground("investimenti") },
+            { id: "ai", label: "Vai alla scena AI", x: 1050, y: 620, w: 100, h: 150, onClick: () => changeBackground("ia") },
+            { id: "hobbies", label: "Vai alla scena Hobby", x: 1150, y: 600, w: 120, h: 170, onClick: () => changeBackground("hobby") },
           ]}
         />
       )}
@@ -227,19 +227,124 @@ export default function Home() {
         />
       )}
 
-      {/* Hobby Scene SVG Hotspots */}
+      {/* Hobby Scene - Menu a tendina invece di SVG Hotspots */}
       {currentBackground === 'hobby' && (
-        <SVGHotspots
-          src={getCurrentBackgroundImageSrc()}
-          viewBox="0 0 1536 1024"
-          zones={[
-            { id: "home", label: "Torna alla homepage", x: 300, y: 200, w: 200, h: 150, onClick: () => changeBackground("home") },
-            { id: "ferrari", label: "Vai alla scena Ferrari", x: 1000, y: 200, w: 200, h: 150, onClick: () => changeBackground("ferrari") },
-            { id: "blockchain", label: "Vai alla scena Blockchain", x: 400, y: 700, w: 200, h: 150, onClick: () => changeBackground("blockchain") },
-            { id: "investments", label: "Vai alla scena Investimenti", x: 900, y: 600, w: 200, h: 150, onClick: () => changeBackground("investimenti") },
-            { id: "hobby-section", label: "Vai alla sezione Hobby", x: 700, y: 400, w: 200, h: 150, onClick: () => navigateToSection("hobbies") },
-          ]}
-        />
+        <div className="absolute inset-0 pointer-events-none">
+          {/* Menu 1 */}
+          <div className="absolute" style={{ left: '300px', top: '200px', pointerEvents: 'auto' }}>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="glass glass-hover text-neutral-wheat dark:text-white border-2 border-red-500 h-[150px] w-[200px] text-lg font-semibold backdrop-blur-md bg-white/10 hover:bg-white/20"
+                  data-testid="hobby-menu-1"
+                >
+                  Menu 1
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="glass bg-white/10 backdrop-blur-md border-white/20">
+                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                  Opzione 1
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                  Opzione 2
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+
+          {/* Menu 2 */}
+          <div className="absolute" style={{ left: '1000px', top: '200px', pointerEvents: 'auto' }}>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="glass glass-hover text-neutral-wheat dark:text-white border-2 border-red-500 h-[150px] w-[200px] text-lg font-semibold backdrop-blur-md bg-white/10 hover:bg-white/20"
+                  data-testid="hobby-menu-2"
+                >
+                  Menu 2
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="glass bg-white/10 backdrop-blur-md border-white/20">
+                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                  Opzione 1
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                  Opzione 2
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+
+          {/* Menu 3 */}
+          <div className="absolute" style={{ left: '400px', top: '700px', pointerEvents: 'auto' }}>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="glass glass-hover text-neutral-wheat dark:text-white border-2 border-red-500 h-[150px] w-[200px] text-lg font-semibold backdrop-blur-md bg-white/10 hover:bg-white/20"
+                  data-testid="hobby-menu-3"
+                >
+                  Menu 3
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="glass bg-white/10 backdrop-blur-md border-white/20">
+                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                  Opzione 1
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                  Opzione 2
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+
+          {/* Menu 4 */}
+          <div className="absolute" style={{ left: '900px', top: '600px', pointerEvents: 'auto' }}>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="glass glass-hover text-neutral-wheat dark:text-white border-2 border-red-500 h-[150px] w-[200px] text-lg font-semibold backdrop-blur-md bg-white/10 hover:bg-white/20"
+                  data-testid="hobby-menu-4"
+                >
+                  Menu 4
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="glass bg-white/10 backdrop-blur-md border-white/20">
+                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                  Opzione 1
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                  Opzione 2
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+
+          {/* Menu 5 */}
+          <div className="absolute" style={{ left: '700px', top: '400px', pointerEvents: 'auto' }}>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="glass glass-hover text-neutral-wheat dark:text-white border-2 border-red-500 h-[150px] w-[200px] text-lg font-semibold backdrop-blur-md bg-white/10 hover:bg-white/20"
+                  data-testid="hobby-menu-5"
+                >
+                  Menu 5
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="glass bg-white/10 backdrop-blur-md border-white/20">
+                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                  Opzione 1
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                  Opzione 2
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </div>
       )}
       <div className="hero-overlay" aria-hidden="true" />
 
