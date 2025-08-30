@@ -1,215 +1,59 @@
-import { usePortfolioState, type Section } from '@/hooks/use-portfolio-state';
+import React from "react";
 
-interface SVGHotspotsProps {
-  backgroundImage: string;
-  imageWidth: number;
-  imageHeight: number;
-}
+type Zone = {
+  id: string;
+  label: string;
+  x: number; y: number; w: number; h: number; // coordinate in unità viewBox
+  onClick: () => void;
+};
 
-export function SVGHotspots({ backgroundImage, imageWidth, imageHeight }: SVGHotspotsProps) {
-  const { changeBackground, navigateToSection } = usePortfolioState();
-
-  const handleNavigation = (e: React.MouseEvent | React.KeyboardEvent, target: string) => {
-    e.preventDefault();
-    
-    // Se il target inizia con #, è una sezione
-    if (target.startsWith('#')) {
-      const sectionName = target.substring(1) as Section;
-      navigateToSection(sectionName);
-    } else {
-      // Altrimenti è un background
-      changeBackground(target as any);
-    }
-  };
-
+export default function SVGHotspots({
+  src,
+  viewBox,                 // es. "0 0 1920 1080"
+  zones,
+  className = "",
+}: {
+  src: string;
+  viewBox: string;
+  zones: Zone[];
+  className?: string;
+}) {
   return (
-    <div className="absolute inset-0 w-full h-full pointer-events-none">
-      <svg 
-        viewBox={`0 0 ${imageWidth} ${imageHeight}`} 
-        width="100%" 
-        height="100%"
-        className="absolute inset-0 pointer-events-none"
-        role="img"
-        aria-label="Soggiorno con oggetti interattivi"
+    <svg
+      viewBox={viewBox}
+      className={`fixed inset-0 w-full h-full z-30 pointer-events-none ${className}`}
+      role="img"
+      aria-label="Sfondo con aree interattive"
+    >
+      {/* L'immagine: */}
+      <image
+        href={src}
+        x="0" y="0" width="100%" height="100%"
         preserveAspectRatio="xMidYMid meet"
-      >
+      />
 
-        {/* Ferrari Hotspot - Macchinina rossa */}
-        <a 
-          href="#ferrari" 
-          role="button" 
-          tabIndex={0} 
-          aria-label="Apri sezione Ferrari"
-          className="pointer-events-auto cursor-pointer"
-          onClick={(e) => handleNavigation(e, 'ferrari')}
+      {/* Hotspot: rettangoli invisibili ma cliccabili */}
+      {zones.map(z => (
+        <g
+          key={z.id}
+          role="button"
+          tabIndex={0}
+          aria-label={z.label}
+          className="pointer-events-auto"
+          onClick={z.onClick}
           onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              handleNavigation(e, 'ferrari');
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault(); z.onClick();
             }
           }}
         >
-          <rect 
-            x="950" 
-            y="720" 
-            width="380" 
-            height="210"
-            fill="transparent" 
-            stroke="transparent"
-            className="hotspot-area"
+          <rect
+            x={z.x} y={z.y} width={z.w} height={z.h}
+            fill="transparent" stroke="transparent"
           />
-          <text 
-            x="1140" 
-            y="825" 
-            textAnchor="middle" 
-            className="fill-white text-2xl font-bold pointer-events-none"
-            style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}
-          >
-            🏎️ Ferrari
-          </text>
-          <title>Ferrari</title>
-        </a>
-
-        {/* Investments Hotspot - Quadro a parete */}
-        <a 
-          href="#investments" 
-          role="button" 
-          tabIndex={0} 
-          aria-label="Apri sezione Investimenti"
-          className="pointer-events-auto cursor-pointer"
-          onClick={(e) => handleNavigation(e, '#investments')}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              handleNavigation(e, '#investments');
-            }
-          }}
-        >
-          <rect 
-            x="520" 
-            y="120" 
-            width="420" 
-            height="260"
-            fill="transparent" 
-            stroke="transparent"
-            className="hotspot-area"
-          />
-          <text 
-            x="730" 
-            y="250" 
-            textAnchor="middle" 
-            className="fill-white text-2xl font-bold pointer-events-none"
-            style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}
-          >
-            📈 Investimenti
-          </text>
-          <title>Investimenti</title>
-        </a>
-
-        {/* AI Hotspot - Robot */}
-        <a 
-          href="#ai-projects" 
-          role="button" 
-          tabIndex={0} 
-          aria-label="Apri sezione AI"
-          className="pointer-events-auto cursor-pointer"
-          onClick={(e) => handleNavigation(e, '#ai-projects')}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              handleNavigation(e, '#ai-projects');
-            }
-          }}
-        >
-          <rect 
-            x="1020" 
-            y="560" 
-            width="180" 
-            height="290"
-            fill="transparent" 
-            stroke="transparent"
-            className="hotspot-area"
-          />
-          <text 
-            x="1110" 
-            y="705" 
-            textAnchor="middle" 
-            className="fill-white text-2xl font-bold pointer-events-none"
-            style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}
-          >
-            🤖 AI
-          </text>
-          <title>Progetti AI</title>
-        </a>
-
-        {/* Blockchain Hotspot - Scultura sul tavolo */}
-        <a 
-          href="#blockchain" 
-          role="button" 
-          tabIndex={0} 
-          aria-label="Apri sezione Blockchain"
-          className="pointer-events-auto cursor-pointer"
-          onClick={(e) => handleNavigation(e, '#blockchain')}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              handleNavigation(e, '#blockchain');
-            }
-          }}
-        >
-          <rect 
-            x="680" 
-            y="650" 
-            width="300" 
-            height="170"
-            fill="transparent" 
-            stroke="transparent"
-            className="hotspot-area"
-          />
-          <text 
-            x="830" 
-            y="735" 
-            textAnchor="middle" 
-            className="fill-white text-2xl font-bold pointer-events-none"
-            style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}
-          >
-            ⛓️ Blockchain
-          </text>
-          <title>Blockchain</title>
-        </a>
-
-        {/* Hobbies Hotspot - Libri */}
-        <a 
-          href="#hobbies" 
-          role="button" 
-          tabIndex={0} 
-          aria-label="Apri sezione Hobby"
-          className="pointer-events-auto cursor-pointer"
-          onClick={(e) => handleNavigation(e, '#hobbies')}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              handleNavigation(e, '#hobbies');
-            }
-          }}
-        >
-          <rect 
-            x="200" 
-            y="400" 
-            width="250" 
-            height="200"
-            fill="transparent" 
-            stroke="transparent"
-            className="hotspot-area"
-          />
-          <text 
-            x="325" 
-            y="500" 
-            textAnchor="middle" 
-            className="fill-white text-2xl font-bold pointer-events-none"
-            style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.8)' }}
-          >
-            📚 Hobby
-          </text>
-          <title>Hobby e Interessi</title>
-        </a>
-
-      </svg>
-    </div>
+        </g>
+      ))}
+    </svg>
   );
 }
+

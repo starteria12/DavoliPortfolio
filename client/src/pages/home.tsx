@@ -15,6 +15,7 @@ import {
 import { usePortfolioState } from '@/hooks/use-portfolio-state';
 import { WelcomePopup } from '@/components/welcome-popup';
 import HeroBackground from '@/components/HeroBackground';
+import SVGHotspots from '@/components/SVGHotspots';
 import imagine_home from '@assets/home page_1756142821440.png';
 import imagine_blockchain from '@assets/nyg_1756143470922.png';
 import imagine_ferrari from '@assets/ferrari1_1756239681751.png';
@@ -153,10 +154,22 @@ export default function Home() {
       <HeroBackground 
         src={getCurrentBackgroundImageSrc()} 
         withBlurFill 
-        withHotspots={currentBackground === 'home'}
-        imageWidth={1536}
-        imageHeight={1024}
       />
+      
+      {/* SVG Hotspots solo per la home */}
+      {currentBackground === 'home' && (
+        <SVGHotspots
+          src={getCurrentBackgroundImageSrc()}
+          viewBox="0 0 1536 1024"
+          zones={[
+            { id: "ferrari", label: "Apri sezione Ferrari", x: 950, y: 720, w: 380, h: 210, onClick: () => changeBackground("ferrari") },
+            { id: "investments", label: "Apri sezione Investimenti", x: 520, y: 120, w: 420, h: 260, onClick: () => navigateToSection("investments") },
+            { id: "ai", label: "Apri sezione AI", x: 1020, y: 560, w: 180, h: 290, onClick: () => navigateToSection("ai-projects") },
+            { id: "blockchain", label: "Apri sezione Blockchain", x: 680, y: 650, w: 300, h: 170, onClick: () => navigateToSection("blockchain") },
+            { id: "hobbies", label: "Apri sezione Hobby", x: 200, y: 400, w: 250, h: 200, onClick: () => navigateToSection("hobbies") },
+          ]}
+        />
+      )}
       <div className="hero-overlay" aria-hidden="true" />
 
       {/* Header Controls */}

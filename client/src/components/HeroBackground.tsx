@@ -1,4 +1,4 @@
-import { SVGHotspots } from './SVGHotspots';
+import SVGHotspots from './SVGHotspots';
 
 type Props = {
   src: string;
@@ -43,13 +43,6 @@ export default function HeroBackground({
         loading="eager"
       />
       
-      {withHotspots && (
-        <SVGHotspots 
-          backgroundImage={src}
-          imageWidth={imageWidth}
-          imageHeight={imageHeight}
-        />
-      )}
     </div>
   );
 }

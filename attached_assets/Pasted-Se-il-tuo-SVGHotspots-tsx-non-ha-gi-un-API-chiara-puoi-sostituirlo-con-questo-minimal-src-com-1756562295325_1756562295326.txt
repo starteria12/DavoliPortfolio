@@ -1,0 +1,86 @@
+Se il tuo SVGHotspots.tsx non ha già un’API chiara, puoi sostituirlo con questo minimal:
+
+// src/components/SVGHotspots.tsx
+import React from "react";
+
+type Zone = {
+  id: string;
+  label: string;
+  x: number; y: number; w: number; h: number; // coordinate in unità viewBox
+  onClick: () => void;
+};
+
+export default function SVGHotspots({
+  src,
+  viewBox,                 // es. "0 0 1920 1080"
+  zones,
+  className = "",
+}: {
+  src: string;
+  viewBox: string;
+  zones: Zone[];
+  className?: string;
+}) {
+  return (
+    <svg
+      viewBox={viewBox}
+      className={`fixed inset-0 w-full h-full z-30 pointer-events-none ${className}`}
+      role="img"
+      aria-label="Sfondo con aree interattive"
+    >
+      {/* L’immagine: */}
+      <image
+        href={src}
+        x="0" y="0" width="100%" height="100%"
+        preserveAspectRatio="xMidYMid meet"
+      />
+
+      {/* Hotspot: rettangoli invisibili ma cliccabili */}
+      {zones.map(z => (
+        <g
+          key={z.id}
+          role="button"
+          tabIndex={0}
+          aria-label={z.label}
+          className="pointer-events-auto"
+          onClick={z.onClick}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault(); z.onClick();
+            }
+          }}
+        >
+          <rect
+            x={z.x} y={z.y} width={z.w} height={z.h}
+            fill="transparent" stroke="transparent"
+          />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+
+Nota: in SVG un elemento con fill="none" non riceve click. Usa fill="transparent" per mantenere invisibilità ma avere comunque eventi pointer.
+
+2) Importa e usa in home.tsx
+
+Sostituisci (o metti sopra) i tuoi <Hotspot …> con il componente SVG:
+
+import SVGHotspots from "@/components/SVGHotspots";
+
+// …
+const natW = 1920;  // imposta qui le dimensioni "native" della tua immagine di sfondo
+const natH = 1080;  // leggi i valori reali se diverso
+
+<SVGHotspots
+  src={getCurrentBackgroundImage()}
+  viewBox={`0 0 ${natW} ${natH}`}
+  zones={[
+    // ESEMPI: coord in unità del viewBox
+    { id: "ferrari", label: "Apri sezione Ferrari",     x: 1400, y: 760,  w: 360, h: 220, onClick: () => changeBackground("ferrari") },
+    { id: "quadro",  label: "Apri sezione Investimenti", x: 840,  y: 210,  w: 420, h: 260, onClick: () => changeBackground("investimenti") },
+    { id: "robot",   label: "Apri sezione AI",           x: 1180, y: 600,  w: 200, h: 280, onClick: () => changeBackground("ia") },
+    { id: "chain",   label: "Apri sezione Blockchain",   x: 960,  y: 680,  w: 300, h: 170, onClick: () => changeBackground("blockchain") },
+  ]}
+/>
