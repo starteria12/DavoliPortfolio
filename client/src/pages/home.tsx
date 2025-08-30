@@ -178,10 +178,10 @@ export default function Home() {
           src={getCurrentBackgroundImageSrc()}
           viewBox="0 0 1536 1024"
           zones={[
-            { id: "ferrari", label: "Vai alla scena Ferrari", x: 280, y: 580, w: 220, h: 160, onClick: () => changeBackground("ferrari") },
-            { id: "investments", label: "Vai alla scena Investimenti", x: 780, y: 180, w: 240, h: 180, onClick: () => changeBackground("investimenti") },
-            { id: "ai", label: "Vai alla scena AI", x: 680, y: 380, w: 240, h: 180, onClick: () => changeBackground("ia") },
-            { id: "hobbies", label: "Vai alla scena Hobby", x: 280, y: 380, w: 220, h: 160, onClick: () => changeBackground("hobby") },
+            { id: "ferrari", label: "Vai alla scena Ferrari", x: 250, y: 680, w: 220, h: 160, onClick: () => changeBackground("ferrari") },
+            { id: "investments", label: "Vai alla scena Investimenti", x: 1150, y: 170, w: 150, h: 330, onClick: () => changeBackground("investimenti") },
+            { id: "ai", label: "Vai alla scena AI", x: 1050, y: 610, w: 100, h: 170, onClick: () => changeBackground("ia") },
+            { id: "hobbies", label: "Vai alla scena Hobby", x: 1160, y: 600, w: 120, h: 170, onClick: () => changeBackground("hobby") },
           ]}
         />
       )}

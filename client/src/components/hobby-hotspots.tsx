@@ -43,10 +43,10 @@ export default function HobbyHotspots({
   }, [items, viewBoxW, viewBoxH]);
 
   return (
-    <div className="relative w-full">
+    <div className="relative w-full max-w-4xl mx-auto">
       <svg
         viewBox={`0 0 ${viewBoxW} ${viewBoxH}`}
-        className="w-full h-auto block"
+        className="w-full h-auto block border-2 border-white border-opacity-20 rounded-lg"
         role="img"
         aria-label="Hobby interattivi"
       >
@@ -76,11 +76,11 @@ export default function HobbyHotspots({
             >
               <rect
                 x={it.x} y={it.y} width={it.w} height={it.h}
-                fill="rgba(255,255,255,0.1)"
-                stroke="rgba(255,255,255,0.3)"
-                strokeWidth={2}
+                fill="rgba(255,255,255,0.15)"
+                stroke="rgba(255,255,255,0.6)"
+                strokeWidth={3}
                 rx={12} ry={12}
-                className="transition-all duration-200 hover:fill-opacity-20 hover:stroke-opacity-50"
+                className="transition-all duration-200 hover:fill-opacity-30 hover:stroke-opacity-80"
               />
               <rect
                 x={it.x} y={it.y} width={it.w} height={it.h}
