@@ -16,9 +16,8 @@ import { usePortfolioState } from '@/hooks/use-portfolio-state';
 import { WelcomePopup } from '@/components/welcome-popup';
 import HeroBackground from '@/components/HeroBackground';
 import SVGHotspots from '@/components/SVGHotspots';
-import HobbyHotspots from '@/components/hobby-hotspots';
 import imagine_home from '@assets/home page_1756142821440.png';
-import imagine_blockchain from '@assets/blockchain_1756143198960.png';
+import imagine_blockchain from '@assets/imagine_blockchain_I_new.png';
 import imagine_ferrari from '@assets/ferrari1_1756239681751.png';
 import imagine_investimenti from '@assets/imagine_investimenti.png';
 import imagine_ia from '@assets/imagine_ia.png';
@@ -178,10 +177,10 @@ export default function Home() {
           src={getCurrentBackgroundImageSrc()}
           viewBox="0 0 1536 1024"
           zones={[
-            { id: "ferrari", label: "Vai alla scena Ferrari", x: 300, y: 600, w: 200, h: 150, onClick: () => changeBackground("ferrari") },
-            { id: "investments", label: "Vai alla scena Investimenti", x: 800, y: 200, w: 200, h: 150, onClick: () => changeBackground("investimenti") },
-            { id: "ai", label: "Vai alla scena AI", x: 700, y: 400, w: 200, h: 150, onClick: () => changeBackground("ia") },
-            { id: "hobbies", label: "Vai alla scena Hobby", x: 300, y: 400, w: 200, h: 150, onClick: () => changeBackground("hobby") },
+            { id: "ferrari", label: "Vai alla scena Ferrari", x: 250, y: 670, w: 200, h: 120, onClick: () => changeBackground("ferrari") },
+            { id: "investments", label: "Vai alla scena Investimenti", x: 1170, y: 150, w: 110, h: 330, onClick: () => changeBackground("investimenti") },
+            { id: "ai", label: "Vai alla scena AI", x: 1050, y: 620, w: 100, h: 150, onClick: () => changeBackground("ia") },
+            { id: "hobbies", label: "Vai alla scena Hobby", x: 1150, y: 600, w: 120, h: 170, onClick: () => changeBackground("hobby") },
           ]}
         />
       )}
@@ -228,19 +227,124 @@ export default function Home() {
         />
       )}
 
-      {/* Hobby Scene SVG Hotspots */}
+      {/* Hobby Scene - Menu a tendina invece di SVG Hotspots */}
       {currentBackground === 'hobby' && (
-        <SVGHotspots
-          src={getCurrentBackgroundImageSrc()}
-          viewBox="0 0 1536 1024"
-          zones={[
-            { id: "home", label: "Torna alla homepage", x: 300, y: 200, w: 200, h: 150, onClick: () => changeBackground("home") },
-            { id: "ferrari", label: "Vai alla scena Ferrari", x: 1000, y: 200, w: 200, h: 150, onClick: () => changeBackground("ferrari") },
-            { id: "blockchain", label: "Vai alla scena Blockchain", x: 400, y: 700, w: 200, h: 150, onClick: () => changeBackground("blockchain") },
-            { id: "investments", label: "Vai alla scena Investimenti", x: 900, y: 600, w: 200, h: 150, onClick: () => changeBackground("investimenti") },
-            { id: "hobby-section", label: "Vai alla sezione Hobby", x: 700, y: 400, w: 200, h: 150, onClick: () => navigateToSection("hobbies") },
-          ]}
-        />
+        <div className="absolute inset-0 pointer-events-none">
+          {/* Menu 1 */}
+          <div className="absolute" style={{ left: '300px', top: '200px', pointerEvents: 'auto' }}>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="glass glass-hover text-neutral-wheat dark:text-white border-2 border-red-500 h-[150px] w-[200px] text-lg font-semibold backdrop-blur-md bg-white/10 hover:bg-white/20"
+                  data-testid="hobby-menu-1"
+                >
+                  Menu 1
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="glass bg-white/10 backdrop-blur-md border-white/20">
+                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                  Opzione 1
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                  Opzione 2
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+
+          {/* Menu 2 */}
+          <div className="absolute" style={{ left: '1000px', top: '200px', pointerEvents: 'auto' }}>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="glass glass-hover text-neutral-wheat dark:text-white border-2 border-red-500 h-[150px] w-[200px] text-lg font-semibold backdrop-blur-md bg-white/10 hover:bg-white/20"
+                  data-testid="hobby-menu-2"
+                >
+                  Menu 2
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="glass bg-white/10 backdrop-blur-md border-white/20">
+                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                  Opzione 1
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                  Opzione 2
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+
+          {/* Menu 3 */}
+          <div className="absolute" style={{ left: '400px', top: '700px', pointerEvents: 'auto' }}>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="glass glass-hover text-neutral-wheat dark:text-white border-2 border-red-500 h-[150px] w-[200px] text-lg font-semibold backdrop-blur-md bg-white/10 hover:bg-white/20"
+                  data-testid="hobby-menu-3"
+                >
+                  Menu 3
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="glass bg-white/10 backdrop-blur-md border-white/20">
+                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                  Opzione 1
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                  Opzione 2
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+
+          {/* Menu 4 */}
+          <div className="absolute" style={{ left: '900px', top: '600px', pointerEvents: 'auto' }}>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="glass glass-hover text-neutral-wheat dark:text-white border-2 border-red-500 h-[150px] w-[200px] text-lg font-semibold backdrop-blur-md bg-white/10 hover:bg-white/20"
+                  data-testid="hobby-menu-4"
+                >
+                  Menu 4
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="glass bg-white/10 backdrop-blur-md border-white/20">
+                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                  Opzione 1
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                  Opzione 2
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+
+          {/* Menu 5 */}
+          <div className="absolute" style={{ left: '700px', top: '400px', pointerEvents: 'auto' }}>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="glass glass-hover text-neutral-wheat dark:text-white border-2 border-red-500 h-[150px] w-[200px] text-lg font-semibold backdrop-blur-md bg-white/10 hover:bg-white/20"
+                  data-testid="hobby-menu-5"
+                >
+                  Menu 5
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="glass bg-white/10 backdrop-blur-md border-white/20">
+                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                  Opzione 1
+                </DropdownMenuItem>
+                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                  Opzione 2
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </div>
       )}
       <div className="hero-overlay" aria-hidden="true" />
 
@@ -355,43 +459,56 @@ export default function Home() {
           subtitle={t.hobbiesSubtitle}
           isActive={currentSection === 'hobbies'}
         >
-          <HobbyHotspots
-            src={imagine_hobby}
-            viewBoxW={1536}
-            viewBoxH={1024}
-            items={[
-              { 
-                id: "hobby-1", 
-                label: "Cinese", 
-                x: 200, y: 150, w: 280, h: 180, 
-                preview: "Appunti HSK, milestones A1-B1, esercizi quotidiani di scrittura e conversazione" 
-              },
-              { 
-                id: "hobby-2", 
-                label: "Fisica Quantistica", 
-                x: 600, y: 200, w: 300, h: 160, 
-                preview: "Esperimenti mentali, letture Feynman, computazione quantistica e crittografia" 
-              },
-              { 
-                id: "hobby-3", 
-                label: "Geopolitica", 
-                x: 1000, y: 180, w: 280, h: 180, 
-                preview: "Mappe geopolitiche, analisi dei mercati globali e relazioni internazionali" 
-              },
-              { 
-                id: "hobby-4", 
-                label: "Storia", 
-                x: 200, y: 500, w: 280, h: 160, 
-                preview: "Periodi chiave dell'innovazione tecnologica e impatto sociale delle invenzioni" 
-              },
-              { 
-                id: "hobby-5", 
-                label: "Investimenti", 
-                x: 600, y: 550, w: 300, h: 180, 
-                preview: "Portfolio diversificato, ETF globali, analisi tecnica e fondamentale dei mercati" 
-              },
-            ]}
-          />
+          <div className="space-y-2xl">
+            {/* Chinese Studies Progress */}
+            <div>
+              <h3 className="text-xl font-semibold mb-lg text-accent-red">{t.chineseProgressTitle}</h3>
+              <div className="flex flex-wrap gap-md">
+                <div className="glass rounded-lg px-lg py-md text-center font-semibold bg-green-500/20 border-green-500/30 text-green-400">
+                  HSK A1 ✓
+                </div>
+                <div className="glass rounded-lg px-lg py-md text-center font-semibold bg-accent-red/20 border-accent-red/30 text-accent-red">
+                  HSK A2 📚
+                </div>
+                <div className="glass rounded-lg px-lg py-md text-center font-semibold text-neutral-wheat dark:text-white">
+                  HSK B1 🎯
+                </div>
+              </div>
+            </div>
+
+            {/* Other Interests */}
+            <div>
+              <h3 className="text-xl font-semibold mb-lg text-accent-red">{t.otherInterestsTitle}</h3>
+              <div className="space-y-md">
+                <div className="glass rounded-lg p-lg">
+                  <div className="text-accent-red font-semibold text-sm mb-sm">Fisica Quantistica</div>
+                  <h4 className="font-semibold mb-sm text-neutral-wheat dark:text-white">Meccanica Quantistica e Computazione</h4>
+                  <p className="text-neutral-wheat dark:text-white opacity-90">
+                    Studio approfondito dei principi quantistici e delle loro applicazioni nella 
+                    computazione moderna. Particolare interesse per algoritmi quantistici e crittografia.
+                  </p>
+                </div>
+
+                <div className="glass rounded-lg p-lg">
+                  <div className="text-accent-red font-semibold text-sm mb-sm">Geopolitica</div>
+                  <h4 className="font-semibold mb-sm text-neutral-wheat dark:text-white">Analisi Geopolitica Contemporanea</h4>
+                  <p className="text-neutral-wheat dark:text-white opacity-90">
+                    Analisi delle dinamiche globali, relazioni internazionali e impatti economici 
+                    delle decisioni politiche sui mercati tecnologici.
+                  </p>
+                </div>
+
+                <div className="glass rounded-lg p-lg">
+                  <div className="text-accent-red font-semibold text-sm mb-sm">Storia</div>
+                  <h4 className="font-semibold mb-sm text-neutral-wheat dark:text-white">Storia delle Innovazioni Tecnologiche</h4>
+                  <p className="text-neutral-wheat dark:text-white opacity-90">
+                    Studio dell'evoluzione tecnologica dall'antichità ai giorni nostri, con focus 
+                    su come le innovazioni abbiano plasmato la società.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         </SectionContainer>
 
         {/* Investments Section */}
