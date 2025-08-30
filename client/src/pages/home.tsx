@@ -17,7 +17,7 @@ import { WelcomePopup } from '@/components/welcome-popup';
 import HeroBackground from '@/components/HeroBackground';
 import SVGHotspots from '@/components/SVGHotspots';
 import imagine_home from '@assets/home page_1756142821440.png';
-import imagine_blockchain from '@assets/imagine_blockchain_I.png';
+import imagine_blockchain from '@assets/nyg_1756143470922.png';
 import imagine_ferrari from '@assets/ferrari1_1756239681751.png';
 import imagine_investimenti from '@assets/imagine_investimenti.png';
 import imagine_ia from '@assets/imagine_ia.png';
@@ -177,7 +177,7 @@ export default function Home() {
           src={getCurrentBackgroundImageSrc()}
           viewBox="0 0 1536 1024"
           zones={[
-            { id: "ferrari", label: "Vai alla scena Ferrari", x: 400, y: 600, w: 200, h: 150, onClick: () => changeBackground("ferrari") },
+            { id: "ferrari", label: "Vai alla scena Ferrari", x: 300, y: 600, w: 200, h: 150, onClick: () => changeBackground("ferrari") },
             { id: "investments", label: "Vai alla scena Investimenti", x: 800, y: 200, w: 200, h: 150, onClick: () => changeBackground("investimenti") },
             { id: "ai", label: "Vai alla scena AI", x: 700, y: 400, w: 200, h: 150, onClick: () => changeBackground("ia") },
             { id: "hobbies", label: "Vai alla scena Hobby", x: 300, y: 400, w: 200, h: 150, onClick: () => changeBackground("hobby") },
