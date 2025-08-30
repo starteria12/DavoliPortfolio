@@ -16,7 +16,9 @@ import { usePortfolioState } from '@/hooks/use-portfolio-state';
 import { WelcomePopup } from '@/components/welcome-popup';
 import HeroBackground from '@/components/HeroBackground';
 import SVGHotspots from '@/components/SVGHotspots';
+import HobbyHotspots from '@/components/hobby-hotspots';
 import imagine_home from '@assets/home page_1756142821440.png';
+import imagine_blockchain from '@assets/blockchain_1756143198960.png';
 import imagine_ferrari from '@assets/ferrari1_1756239681751.png';
 import imagine_investimenti from '@assets/imagine_investimenti.png';
 import imagine_ia from '@assets/imagine_ia.png';
@@ -57,6 +59,7 @@ export default function Home() {
   useEffect(() => {
     // Preload hero images
     const homeImg = new Image();
+    const blockchainImg = new Image();
     const ferrariImg = new Image();
     const investimentiImg = new Image();
     const iaImg = new Image();
@@ -65,17 +68,22 @@ export default function Home() {
     
     const checkAllLoaded = () => {
       loadedCount++;
-      if (loadedCount === 5) {
+      if (loadedCount === 6) {
         setIsLoading(false);
       }
     };
     
     homeImg.onload = checkAllLoaded;
+    blockchainImg.onload = checkAllLoaded;
     ferrariImg.onload = checkAllLoaded;
     investimentiImg.onload = checkAllLoaded;
     iaImg.onload = checkAllLoaded;
     hobbyImg.onload = checkAllLoaded;
     homeImg.onerror = () => {
+      setImageError(true);
+      checkAllLoaded();
+    };
+    blockchainImg.onerror = () => {
       setImageError(true);
       checkAllLoaded();
     };
@@ -97,6 +105,7 @@ export default function Home() {
     };
     
     homeImg.src = imagine_home;
+    blockchainImg.src = imagine_blockchain;
     ferrariImg.src = imagine_ferrari;
     investimentiImg.src = imagine_investimenti;
     iaImg.src = imagine_ia;
@@ -104,6 +113,9 @@ export default function Home() {
   }, []);
 
   const getCurrentBackgroundImage = () => {
+    if (currentBackground === 'blockchain') {
+      return imagine_blockchain;
+    }
     if (currentBackground === 'ferrari') {
       return imagine_ferrari;
     }
@@ -154,11 +166,25 @@ export default function Home() {
             { id: "ferrari", label: "Apri sezione Ferrari", x: 800, y: 770, w: 400, h: 210, onClick: () => changeBackground("ferrari") },
             { id: "investments", label: "Apri sezione Investimenti", x: 470, y: 60, w: 320, h: 260, onClick: () => changeBackground("investimenti") },
             { id: "ai", label: "Apri sezione AI", x: 950, y: 500, w: 130, h: 250, onClick: () => changeBackground("ia") },
+            { id: "blockchain", label: "Apri sezione Blockchain", x: 510, y: 750, w: 270, h: 170, onClick: () => changeBackground("blockchain") },
             { id: "hobbies", label: "Apri sezione Hobby", x: 1130, y: 370, w: 180, h: 180, onClick: () => changeBackground("hobby") },
           ]}
         />
       )}
 
+      {/* Blockchain Scene SVG Hotspots */}
+      {currentBackground === 'blockchain' && (
+        <SVGHotspots
+          src={getCurrentBackgroundImageSrc()}
+          viewBox="0 0 1536 1024"
+          zones={[
+            { id: "ferrari", label: "Vai alla scena Ferrari", x: 300, y: 600, w: 200, h: 150, onClick: () => changeBackground("ferrari") },
+            { id: "investments", label: "Vai alla scena Investimenti", x: 800, y: 200, w: 200, h: 150, onClick: () => changeBackground("investimenti") },
+            { id: "ai", label: "Vai alla scena AI", x: 700, y: 400, w: 200, h: 150, onClick: () => changeBackground("ia") },
+            { id: "hobbies", label: "Vai alla scena Hobby", x: 300, y: 400, w: 200, h: 150, onClick: () => changeBackground("hobby") },
+          ]}
+        />
+      )}
 
       {/* Ferrari Scene SVG Hotspots */}
       {currentBackground === 'ferrari' && (
@@ -168,6 +194,7 @@ export default function Home() {
           zones={[
             { id: "investments", label: "Vai alla scena Investimenti", x: 300, y: 230, w: 170, h: 120, onClick: () => changeBackground("investimenti") },
             { id: "ai", label: "Vai alla scena AI", x: 1230, y: 250, w: 230, h: 760, onClick: () => changeBackground("ia") },
+            { id: "blockchain", label: "Vai alla scena Blockchain", x: 1030, y: 520, w: 190, h: 150, onClick: () => changeBackground("blockchain") },
             { id: "hobbies", label: "Vai alla scena Hobby", x: 950, y: 820, w: 250, h: 180, onClick: () => changeBackground("hobby") },
           ]}
         />
@@ -181,6 +208,7 @@ export default function Home() {
           zones={[
             { id: "hobbies", label: "Vai alla scena Hobby", x: 1030, y: 860, w: 200, h: 170, onClick: () => changeBackground("hobby") },
             { id: "ai", label: "Vai alla scena AI", x: 850, y: 430, w: 250, h: 380, onClick: () => changeBackground("ia") },
+            { id: "blockchain", label: "Vai alla scena Blockchain", x: 250, y: 500, w: 300, h: 230, onClick: () => changeBackground("blockchain") },
             { id: "ferrari", label: "Vai alla scena Ferrari", x: 1230, y: 780, w: 300, h: 150, onClick: () => changeBackground("ferrari") },
           ]}
         />
@@ -193,130 +221,26 @@ export default function Home() {
           viewBox="0 0 1536 1024"
           zones={[
             { id: "ferrari", label: "Vai alla scena Ferrari", x: 140, y: 280, w: 250, h: 150, onClick: () => changeBackground("ferrari") },
+            { id: "blockchain", label: "Vai alla scena Blockchain", x: 1280, y: 480, w: 250, h: 180, onClick: () => changeBackground("blockchain") },
             { id: "investments", label: "Vai alla scena Investimenti", x: 1170, y: 150, w: 350, h: 250, onClick: () => changeBackground("investimenti") },
             { id: "hobbies", label: "Vai alla scena Hobby", x: 200, y: 790, w: 200, h: 120, onClick: () => changeBackground("hobby") },
           ]}
         />
       )}
 
-      {/* Hobby Scene - Menu a tendina invece di SVG Hotspots */}
+      {/* Hobby Scene SVG Hotspots */}
       {currentBackground === 'hobby' && (
-        <div className="absolute inset-0 pointer-events-none">
-          {/* Menu 1 */}
-          <div className="absolute" style={{ left: '300px', top: '200px', pointerEvents: 'auto' }}>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  className="glass glass-hover text-neutral-wheat dark:text-white border-2 border-red-500 h-[150px] w-[200px] text-lg font-semibold backdrop-blur-md bg-white/10 hover:bg-white/20"
-                  data-testid="hobby-menu-1"
-                >
-                  Menu 1
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="glass bg-white/10 backdrop-blur-md border-white/20">
-                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
-                  Opzione 1
-                </DropdownMenuItem>
-                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
-                  Opzione 2
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-
-          {/* Menu 2 */}
-          <div className="absolute" style={{ left: '1000px', top: '200px', pointerEvents: 'auto' }}>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  className="glass glass-hover text-neutral-wheat dark:text-white border-2 border-red-500 h-[150px] w-[200px] text-lg font-semibold backdrop-blur-md bg-white/10 hover:bg-white/20"
-                  data-testid="hobby-menu-2"
-                >
-                  Menu 2
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="glass bg-white/10 backdrop-blur-md border-white/20">
-                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
-                  Opzione 1
-                </DropdownMenuItem>
-                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
-                  Opzione 2
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-
-          {/* Menu 3 */}
-          <div className="absolute" style={{ left: '400px', top: '700px', pointerEvents: 'auto' }}>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  className="glass glass-hover text-neutral-wheat dark:text-white border-2 border-red-500 h-[150px] w-[200px] text-lg font-semibold backdrop-blur-md bg-white/10 hover:bg-white/20"
-                  data-testid="hobby-menu-3"
-                >
-                  Menu 3
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="glass bg-white/10 backdrop-blur-md border-white/20">
-                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
-                  Opzione 1
-                </DropdownMenuItem>
-                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
-                  Opzione 2
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-
-          {/* Menu 4 */}
-          <div className="absolute" style={{ left: '900px', top: '600px', pointerEvents: 'auto' }}>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  className="glass glass-hover text-neutral-wheat dark:text-white border-2 border-red-500 h-[150px] w-[200px] text-lg font-semibold backdrop-blur-md bg-white/10 hover:bg-white/20"
-                  data-testid="hobby-menu-4"
-                >
-                  Menu 4
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="glass bg-white/10 backdrop-blur-md border-white/20">
-                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
-                  Opzione 1
-                </DropdownMenuItem>
-                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
-                  Opzione 2
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-
-          {/* Menu 5 */}
-          <div className="absolute" style={{ left: '700px', top: '400px', pointerEvents: 'auto' }}>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  className="glass glass-hover text-neutral-wheat dark:text-white border-2 border-red-500 h-[150px] w-[200px] text-lg font-semibold backdrop-blur-md bg-white/10 hover:bg-white/20"
-                  data-testid="hobby-menu-5"
-                >
-                  Menu 5
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="glass bg-white/10 backdrop-blur-md border-white/20">
-                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
-                  Opzione 1
-                </DropdownMenuItem>
-                <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
-                  Opzione 2
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
-        </div>
+        <SVGHotspots
+          src={getCurrentBackgroundImageSrc()}
+          viewBox="0 0 1536 1024"
+          zones={[
+            { id: "home", label: "Torna alla homepage", x: 300, y: 200, w: 200, h: 150, onClick: () => changeBackground("home") },
+            { id: "ferrari", label: "Vai alla scena Ferrari", x: 1000, y: 200, w: 200, h: 150, onClick: () => changeBackground("ferrari") },
+            { id: "blockchain", label: "Vai alla scena Blockchain", x: 400, y: 700, w: 200, h: 150, onClick: () => changeBackground("blockchain") },
+            { id: "investments", label: "Vai alla scena Investimenti", x: 900, y: 600, w: 200, h: 150, onClick: () => changeBackground("investimenti") },
+            { id: "hobby-section", label: "Vai alla sezione Hobby", x: 700, y: 400, w: 200, h: 150, onClick: () => navigateToSection("hobbies") },
+          ]}
+        />
       )}
       <div className="hero-overlay" aria-hidden="true" />
 
@@ -431,56 +355,43 @@ export default function Home() {
           subtitle={t.hobbiesSubtitle}
           isActive={currentSection === 'hobbies'}
         >
-          <div className="space-y-2xl">
-            {/* Chinese Studies Progress */}
-            <div>
-              <h3 className="text-xl font-semibold mb-lg text-accent-red">{t.chineseProgressTitle}</h3>
-              <div className="flex flex-wrap gap-md">
-                <div className="glass rounded-lg px-lg py-md text-center font-semibold bg-green-500/20 border-green-500/30 text-green-400">
-                  HSK A1 ✓
-                </div>
-                <div className="glass rounded-lg px-lg py-md text-center font-semibold bg-accent-red/20 border-accent-red/30 text-accent-red">
-                  HSK A2 📚
-                </div>
-                <div className="glass rounded-lg px-lg py-md text-center font-semibold text-neutral-wheat dark:text-white">
-                  HSK B1 🎯
-                </div>
-              </div>
-            </div>
-
-            {/* Other Interests */}
-            <div>
-              <h3 className="text-xl font-semibold mb-lg text-accent-red">{t.otherInterestsTitle}</h3>
-              <div className="space-y-md">
-                <div className="glass rounded-lg p-lg">
-                  <div className="text-accent-red font-semibold text-sm mb-sm">Fisica Quantistica</div>
-                  <h4 className="font-semibold mb-sm text-neutral-wheat dark:text-white">Meccanica Quantistica e Computazione</h4>
-                  <p className="text-neutral-wheat dark:text-white opacity-90">
-                    Studio approfondito dei principi quantistici e delle loro applicazioni nella 
-                    computazione moderna. Particolare interesse per algoritmi quantistici e crittografia.
-                  </p>
-                </div>
-
-                <div className="glass rounded-lg p-lg">
-                  <div className="text-accent-red font-semibold text-sm mb-sm">Geopolitica</div>
-                  <h4 className="font-semibold mb-sm text-neutral-wheat dark:text-white">Analisi Geopolitica Contemporanea</h4>
-                  <p className="text-neutral-wheat dark:text-white opacity-90">
-                    Analisi delle dinamiche globali, relazioni internazionali e impatti economici 
-                    delle decisioni politiche sui mercati tecnologici.
-                  </p>
-                </div>
-
-                <div className="glass rounded-lg p-lg">
-                  <div className="text-accent-red font-semibold text-sm mb-sm">Storia</div>
-                  <h4 className="font-semibold mb-sm text-neutral-wheat dark:text-white">Storia delle Innovazioni Tecnologiche</h4>
-                  <p className="text-neutral-wheat dark:text-white opacity-90">
-                    Studio dell'evoluzione tecnologica dall'antichità ai giorni nostri, con focus 
-                    su come le innovazioni abbiano plasmato la società.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+          <HobbyHotspots
+            src={imagine_hobby}
+            viewBoxW={1536}
+            viewBoxH={1024}
+            items={[
+              { 
+                id: "hobby-1", 
+                label: "Cinese", 
+                x: 200, y: 150, w: 280, h: 180, 
+                preview: "Appunti HSK, milestones A1-B1, esercizi quotidiani di scrittura e conversazione" 
+              },
+              { 
+                id: "hobby-2", 
+                label: "Fisica Quantistica", 
+                x: 600, y: 200, w: 300, h: 160, 
+                preview: "Esperimenti mentali, letture Feynman, computazione quantistica e crittografia" 
+              },
+              { 
+                id: "hobby-3", 
+                label: "Geopolitica", 
+                x: 1000, y: 180, w: 280, h: 180, 
+                preview: "Mappe geopolitiche, analisi dei mercati globali e relazioni internazionali" 
+              },
+              { 
+                id: "hobby-4", 
+                label: "Storia", 
+                x: 200, y: 500, w: 280, h: 160, 
+                preview: "Periodi chiave dell'innovazione tecnologica e impatto sociale delle invenzioni" 
+              },
+              { 
+                id: "hobby-5", 
+                label: "Investimenti", 
+                x: 600, y: 550, w: 300, h: 180, 
+                preview: "Portfolio diversificato, ETF globali, analisi tecnica e fondamentale dei mercati" 
+              },
+            ]}
+          />
         </SectionContainer>
 
         {/* Investments Section */}
@@ -524,6 +435,46 @@ export default function Home() {
           </div>
         </SectionContainer>
 
+        {/* Blockchain Section */}
+        <SectionContainer
+          id="blockchain"
+          title={t.blockchainTitle}
+          subtitle={t.blockchainSubtitle}
+          isActive={currentSection === 'blockchain'}
+        >
+          <div className="space-y-lg">
+            <div className="glass rounded-lg p-lg">
+              <div className="text-accent-red font-semibold text-sm mb-sm">Master in Blockchain</div>
+              <h3 className="text-lg font-semibold mb-sm text-neutral-wheat dark:text-white">Certificazione in corso</h3>
+              <p className="text-neutral-wheat dark:text-white opacity-90">
+                Attualmente sto completando un master specializzato in tecnologie blockchain, 
+                smart contracts e applicazioni decentralizzate. Focus su Ethereum, Solidity 
+                e architetture DeFi.
+              </p>
+            </div>
+
+            <div className="glass rounded-lg p-lg">
+              <div className="text-accent-red font-semibold text-sm mb-sm">Progetti Blockchain</div>
+              <h3 className="text-lg font-semibold mb-sm text-neutral-wheat dark:text-white">DApps & Smart Contracts</h3>
+              <p className="text-neutral-wheat dark:text-white opacity-90">
+                Sviluppo di applicazioni decentralizzate e smart contracts per diversi casi d'uso: 
+                NFT marketplace, sistemi di votazione digitale, e protocolli DeFi per 
+                gestione automatica di fondi.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-md mt-xl">
+              {['Ethereum', 'Solidity', 'Web3.js', 'DeFi', 'NFTs', 'Smart Contracts'].map((tech) => (
+                <div
+                  key={tech}
+                  className="glass rounded-lg p-md text-center font-medium text-neutral-wheat dark:text-white transition-all duration-150 hover:translate-y-[-4px] hover:bg-opacity-25"
+                >
+                  {tech}
+                </div>
+              ))}
+            </div>
+          </div>
+        </SectionContainer>
 
         {/* Contact Section */}
         <SectionContainer

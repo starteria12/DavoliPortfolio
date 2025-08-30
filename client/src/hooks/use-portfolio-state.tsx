@@ -1,9 +1,9 @@
 import { useState, useCallback, useEffect } from 'react';
 import { translations, type Language, type Translation } from '@/lib/translations';
 
-export type Section = 'home' | 'ai-projects' | 'ferrari-work' | 'investments' | 'hobbies' | 'contact';
+export type Section = 'home' | 'ai-projects' | 'ferrari-work' | 'investments' | 'blockchain' | 'hobbies' | 'contact';
 export type Theme = 'light' | 'dark';
-export type BackgroundScene = 'home' | 'ferrari' | 'investimenti' | 'ia' | 'hobby';
+export type BackgroundScene = 'home' | 'blockchain' | 'ferrari' | 'investimenti' | 'ia' | 'hobby';
 
 interface PortfolioState {
   currentSection: Section;
