@@ -153,9 +153,6 @@ export default function Home() {
       <HeroBackground 
         src={getCurrentBackgroundImageSrc()} 
         withBlurFill 
-        withHotspots={currentBackground === 'home'}
-        imageWidth={1536}
-        imageHeight={1024}
       />
       <div className="hero-overlay" aria-hidden="true" />
 
@@ -200,7 +197,69 @@ export default function Home() {
           aria-label="Home page"
         >
 
-          {/* Interactive Hotspots - per le altre scene (non home) */}
+          {/* Interactive Hotspots - Home Scene */}
+          {currentBackground === 'home' && (
+            <div className="absolute inset-0" role="navigation" aria-label="Interactive hotspots">
+              <div className="relative w-full h-full">
+                
+                {/* Ferrari Hotspot */}
+                <Hotspot
+                  background="ferrari"
+                  icon="🏎️"
+                  tooltip={t.ferrariTooltip}
+                  box={{ left: 62, top: 70, width: 25, height: 21 }}
+                  data-testid="hotspot-ferrari"
+                />
+                
+                {/* Investments Hotspot */}
+                <Hotspot
+                  section="investments"
+                  icon="📈"
+                  tooltip={t.investmentsTooltip}
+                  box={{ left: 34, top: 12, width: 27, height: 25 }}
+                  data-testid="hotspot-investments"
+                />
+                
+                {/* AI Hotspot */}
+                <Hotspot
+                  section="ai-projects"
+                  icon="🤖"
+                  tooltip={t.robotTooltip}
+                  box={{ left: 66, top: 55, width: 12, height: 28 }}
+                  data-testid="hotspot-ai-projects"
+                />
+                
+                {/* Blockchain Hotspot */}
+                <Hotspot
+                  section="blockchain"
+                  icon="⛓️"
+                  tooltip={t.blockchainTooltip}
+                  box={{ left: 44, top: 64, width: 20, height: 17 }}
+                  data-testid="hotspot-blockchain"
+                />
+                
+                {/* Hobbies Hotspot */}
+                <Hotspot
+                  section="hobbies"
+                  icon="📚"
+                  tooltip={t.chessTooltip}
+                  box={{ left: 13, top: 39, width: 16, height: 20 }}
+                  data-testid="hotspot-hobbies"
+                />
+                
+                {/* Contact Hotspot */}
+                <Hotspot
+                  section="contact"
+                  icon="📧"
+                  tooltip={t.contactTooltip}
+                  box={{ left: 6, top: 78, width: 13, height: 15 }}
+                  data-testid="hotspot-contact"
+                />
+              </div>
+            </div>
+          )}
+          
+          {/* Interactive Hotspots - altre scene */}
           <div className="absolute inset-0" role="navigation" aria-label="Interactive hotspots">
             <div className="relative w-full h-full">
               
