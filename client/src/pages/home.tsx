@@ -18,7 +18,7 @@ import HeroBackground from '@/components/HeroBackground';
 import SVGHotspots from '@/components/SVGHotspots';
 import HobbyHotspots from '@/components/hobby-hotspots';
 import imagine_home from '@assets/home page_1756142821440.png';
-import imagine_blockchain from '@assets/blockchain_1756143198960.png';
+import imagine_blockchain from '@assets/imagine_blockchain_I_new.png';
 import imagine_ferrari from '@assets/ferrari1_1756239681751.png';
 import imagine_investimenti from '@assets/imagine_investimenti.png';
 import imagine_ia from '@assets/imagine_ia.png';
@@ -178,10 +178,10 @@ export default function Home() {
           src={getCurrentBackgroundImageSrc()}
           viewBox="0 0 1536 1024"
           zones={[
-            { id: "ferrari", label: "Vai alla scena Ferrari", x: 300, y: 600, w: 200, h: 150, onClick: () => changeBackground("ferrari") },
-            { id: "investments", label: "Vai alla scena Investimenti", x: 800, y: 200, w: 200, h: 150, onClick: () => changeBackground("investimenti") },
-            { id: "ai", label: "Vai alla scena AI", x: 700, y: 400, w: 200, h: 150, onClick: () => changeBackground("ia") },
-            { id: "hobbies", label: "Vai alla scena Hobby", x: 300, y: 400, w: 200, h: 150, onClick: () => changeBackground("hobby") },
+            { id: "ferrari", label: "Vai alla scena Ferrari", x: 280, y: 580, w: 220, h: 160, onClick: () => changeBackground("ferrari") },
+            { id: "investments", label: "Vai alla scena Investimenti", x: 780, y: 180, w: 240, h: 180, onClick: () => changeBackground("investimenti") },
+            { id: "ai", label: "Vai alla scena AI", x: 680, y: 380, w: 240, h: 180, onClick: () => changeBackground("ia") },
+            { id: "hobbies", label: "Vai alla scena Hobby", x: 280, y: 380, w: 220, h: 160, onClick: () => changeBackground("hobby") },
           ]}
         />
       )}
