@@ -349,33 +349,27 @@ export default function Home() {
             items={[
               { 
                 id: "hobby-1", 
-                label: "Cinese", 
-                x: 200, y: 150, w: 280, h: 180, 
-                preview: "Appunti HSK, milestones A1-B1, esercizi quotidiani di scrittura e conversazione" 
+                label: "1", 
+                x: 200, y: 150, w: 100, h: 100, 
+                preview: "" 
               },
               { 
                 id: "hobby-2", 
-                label: "Fisica Quantistica", 
-                x: 600, y: 200, w: 300, h: 160, 
-                preview: "Esperimenti mentali, letture Feynman, computazione quantistica e crittografia" 
+                label: "2", 
+                x: 400, y: 150, w: 100, h: 100, 
+                preview: "" 
               },
               { 
                 id: "hobby-3", 
-                label: "Geopolitica", 
-                x: 1000, y: 180, w: 280, h: 180, 
-                preview: "Mappe geopolitiche, analisi dei mercati globali e relazioni internazionali" 
+                label: "3", 
+                x: 600, y: 150, w: 100, h: 100, 
+                preview: "" 
               },
               { 
                 id: "hobby-4", 
-                label: "Storia", 
-                x: 200, y: 500, w: 280, h: 160, 
-                preview: "Periodi chiave dell'innovazione tecnologica e impatto sociale delle invenzioni" 
-              },
-              { 
-                id: "hobby-5", 
-                label: "Investimenti", 
-                x: 600, y: 550, w: 300, h: 180, 
-                preview: "Portfolio diversificato, ETF globali, analisi tecnica e fondamentale dei mercati" 
+                label: "4", 
+                x: 800, y: 150, w: 100, h: 100, 
+                preview: "" 
               },
             ]}
           />
