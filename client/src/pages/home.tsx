@@ -191,10 +191,10 @@ export default function Home() {
           src={getCurrentBackgroundImageSrc()}
           viewBox="0 0 1536 1024"
           zones={[
-            { id: "investments", label: "Vai alla scena Investimenti", x: 300, y: 200, w: 200, h: 150, onClick: () => changeBackground("investimenti") },
-            { id: "ai", label: "Vai alla scena AI", x: 1000, y: 200, w: 200, h: 150, onClick: () => changeBackground("ia") },
-            { id: "blockchain", label: "Vai alla scena Blockchain", x: 900, y: 600, w: 200, h: 150, onClick: () => changeBackground("blockchain") },
-            { id: "hobbies", label: "Vai alla scena Hobby", x: 900, y: 800, w: 200, h: 150, onClick: () => changeBackground("hobby") },
+            { id: "investments", label: "Vai alla scena Investimenti", x: 300, y: 230, w: 170, h: 120, onClick: () => changeBackground("investimenti") },
+            { id: "ai", label: "Vai alla scena AI", x: 1230, y: 250, w: 230, h: 760, onClick: () => changeBackground("ia") },
+            { id: "blockchain", label: "Vai alla scena Blockchain", x: 1030, y: 520, w: 190, h: 150, onClick: () => changeBackground("blockchain") },
+            { id: "hobbies", label: "Vai alla scena Hobby", x: 950, y: 820, w: 250, h: 180, onClick: () => changeBackground("hobby") },
           ]}
         />
       )}
@@ -219,10 +219,10 @@ export default function Home() {
           src={getCurrentBackgroundImageSrc()}
           viewBox="0 0 1536 1024"
           zones={[
-            { id: "home", label: "Torna alla homepage", x: 300, y: 200, w: 200, h: 150, onClick: () => changeBackground("home") },
-            { id: "ferrari", label: "Vai alla scena Ferrari", x: 1000, y: 200, w: 200, h: 150, onClick: () => changeBackground("ferrari") },
-            { id: "blockchain", label: "Vai alla scena Blockchain", x: 400, y: 700, w: 200, h: 150, onClick: () => changeBackground("blockchain") },
-            { id: "investments", label: "Vai alla scena Investimenti", x: 900, y: 600, w: 200, h: 150, onClick: () => changeBackground("investimenti") },
+            { id: "ferrari", label: "Vai alla scena Ferrari", x: 140, y: 280, w: 250, h: 150, onClick: () => changeBackground("ferrari") },
+            { id: "blockchain", label: "Vai alla scena Blockchain", x: 1280, y: 480, w: 250, h: 180, onClick: () => changeBackground("blockchain") },
+            { id: "investments", label: "Vai alla scena Investimenti", x: 1170, y: 150, w: 350, h: 250, onClick: () => changeBackground("investimenti") },
+            { id: "hobbies", label: "Vai alla scena Hobby", x: 300, y: 600, w: 200, h: 150, onClick: () => changeBackground("hobby") },
             { id: "ai-section", label: "Vai alla sezione AI", x: 700, y: 400, w: 200, h: 150, onClick: () => navigateToSection("ai-projects") },
           ]}
         />
