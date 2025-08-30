@@ -229,7 +229,9 @@ export default function Home() {
       )}
 
       {/* Hobby Scene - No navigation hotspots, only dropdown menus */}
-      <div className="hero-overlay" aria-hidden="true" />
+      
+      {/* Hero overlay - hidden in hobby section to keep image bright */}
+      {currentSection !== 'hobbies' && <div className="hero-overlay" aria-hidden="true" />}
 
       {/* Header Controls */}
       <div className="fixed top-lg left-lg flex gap-sm z-[100]">
