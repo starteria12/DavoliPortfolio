@@ -1,5 +1,5 @@
 name: immagine home imagine_background
-name: immagine blockchain imagine_blockchian
+name: immagine blockchain imagine_blockchian_I
 name: immagine ferrari image_ferrari
 name: immagine borsa imagine_investimenti
 name: immagine ia imagine_ia
