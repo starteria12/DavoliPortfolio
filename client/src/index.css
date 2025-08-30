@@ -478,16 +478,22 @@
     .hero-bg__image { image-rendering: -webkit-optimize-contrast; }
   }
 
-  /* SVG Hotspot styles */
-  .hotspot-area {
+  /* SVG Hotspot styles - Visibili per posizionamento */
+  svg g[role="button"] rect {
     cursor: pointer;
     transition: all 0.2s ease-in-out;
     /* Rendi visibili gli hotspot temporaneamente */
-    stroke: rgba(134, 239, 172, 0.6);
-    stroke-width: 2;
-    fill: rgba(255, 255, 255, 0.05);
-    rx: 12;
-    ry: 12;
+    stroke: rgba(255, 0, 0, 0.8);
+    stroke-width: 3;
+    fill: rgba(255, 255, 255, 0.15);
+    rx: 8;
+    ry: 8;
+  }
+  
+  svg g[role="button"]:hover rect {
+    stroke: rgba(255, 0, 0, 1);
+    stroke-width: 4;
+    fill: rgba(255, 255, 255, 0.25);
   }
 
   svg a:hover .hotspot-area,
