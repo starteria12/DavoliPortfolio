@@ -16,6 +16,7 @@ import { usePortfolioState } from '@/hooks/use-portfolio-state';
 import { WelcomePopup } from '@/components/welcome-popup';
 import HeroBackground from '@/components/HeroBackground';
 import SVGHotspots from '@/components/SVGHotspots';
+import HobbyHotspots from '@/components/hobby-hotspots';
 import imagine_home from '@assets/home page_1756142821440.png';
 import imagine_blockchain from '@assets/blockchain_1756143198960.png';
 import imagine_ferrari from '@assets/ferrari1_1756239681751.png';
@@ -354,56 +355,43 @@ export default function Home() {
           subtitle={t.hobbiesSubtitle}
           isActive={currentSection === 'hobbies'}
         >
-          <div className="space-y-2xl">
-            {/* Chinese Studies Progress */}
-            <div>
-              <h3 className="text-xl font-semibold mb-lg text-accent-red">{t.chineseProgressTitle}</h3>
-              <div className="flex flex-wrap gap-md">
-                <div className="glass rounded-lg px-lg py-md text-center font-semibold bg-green-500/20 border-green-500/30 text-green-400">
-                  HSK A1 ✓
-                </div>
-                <div className="glass rounded-lg px-lg py-md text-center font-semibold bg-accent-red/20 border-accent-red/30 text-accent-red">
-                  HSK A2 📚
-                </div>
-                <div className="glass rounded-lg px-lg py-md text-center font-semibold text-neutral-wheat dark:text-white">
-                  HSK B1 🎯
-                </div>
-              </div>
-            </div>
-
-            {/* Other Interests */}
-            <div>
-              <h3 className="text-xl font-semibold mb-lg text-accent-red">{t.otherInterestsTitle}</h3>
-              <div className="space-y-md">
-                <div className="glass rounded-lg p-lg">
-                  <div className="text-accent-red font-semibold text-sm mb-sm">Fisica Quantistica</div>
-                  <h4 className="font-semibold mb-sm text-neutral-wheat dark:text-white">Meccanica Quantistica e Computazione</h4>
-                  <p className="text-neutral-wheat dark:text-white opacity-90">
-                    Studio approfondito dei principi quantistici e delle loro applicazioni nella 
-                    computazione moderna. Particolare interesse per algoritmi quantistici e crittografia.
-                  </p>
-                </div>
-
-                <div className="glass rounded-lg p-lg">
-                  <div className="text-accent-red font-semibold text-sm mb-sm">Geopolitica</div>
-                  <h4 className="font-semibold mb-sm text-neutral-wheat dark:text-white">Analisi Geopolitica Contemporanea</h4>
-                  <p className="text-neutral-wheat dark:text-white opacity-90">
-                    Analisi delle dinamiche globali, relazioni internazionali e impatti economici 
-                    delle decisioni politiche sui mercati tecnologici.
-                  </p>
-                </div>
-
-                <div className="glass rounded-lg p-lg">
-                  <div className="text-accent-red font-semibold text-sm mb-sm">Storia</div>
-                  <h4 className="font-semibold mb-sm text-neutral-wheat dark:text-white">Storia delle Innovazioni Tecnologiche</h4>
-                  <p className="text-neutral-wheat dark:text-white opacity-90">
-                    Studio dell'evoluzione tecnologica dall'antichità ai giorni nostri, con focus 
-                    su come le innovazioni abbiano plasmato la società.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+          <HobbyHotspots
+            src={imagine_hobby}
+            viewBoxW={1536}
+            viewBoxH={1024}
+            items={[
+              { 
+                id: "hobby-1", 
+                label: "Cinese", 
+                x: 200, y: 150, w: 280, h: 180, 
+                preview: "Appunti HSK, milestones A1-B1, esercizi quotidiani di scrittura e conversazione" 
+              },
+              { 
+                id: "hobby-2", 
+                label: "Fisica Quantistica", 
+                x: 600, y: 200, w: 300, h: 160, 
+                preview: "Esperimenti mentali, letture Feynman, computazione quantistica e crittografia" 
+              },
+              { 
+                id: "hobby-3", 
+                label: "Geopolitica", 
+                x: 1000, y: 180, w: 280, h: 180, 
+                preview: "Mappe geopolitiche, analisi dei mercati globali e relazioni internazionali" 
+              },
+              { 
+                id: "hobby-4", 
+                label: "Storia", 
+                x: 200, y: 500, w: 280, h: 160, 
+                preview: "Periodi chiave dell'innovazione tecnologica e impatto sociale delle invenzioni" 
+              },
+              { 
+                id: "hobby-5", 
+                label: "Investimenti", 
+                x: 600, y: 550, w: 300, h: 180, 
+                preview: "Portfolio diversificato, ETF globali, analisi tecnica e fondamentale dei mercati" 
+              },
+            ]}
+          />
         </SectionContainer>
 
         {/* Investments Section */}
