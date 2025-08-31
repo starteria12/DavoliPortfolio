@@ -363,7 +363,7 @@ export default function Home() {
                     }
 
                     .panel {
-                      visibility: hidden;
+                      visibility: visible;
                       opacity: 0;
                       pointer-events: none;
                       transition: opacity .2s ease;
