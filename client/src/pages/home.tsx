@@ -166,13 +166,11 @@ export default function Home() {
           </div>
         </div>
       )}
-
       {/* Hero Background */}
       <HeroBackground 
         src={getCurrentBackgroundImageSrc()} 
         withBlurFill 
       />
-      
       {/* SVG Hotspots per tutte le scene */}
       {currentBackground === 'home' && (
         <SVGHotspots
@@ -191,7 +189,6 @@ export default function Home() {
           ]}
         />
       )}
-
       {/* Blockchain Scene SVG Hotspots */}
       {currentBackground === 'blockchain' && (
         <SVGHotspots
@@ -205,7 +202,6 @@ export default function Home() {
           ]}
         />
       )}
-
       {/* Ferrari Scene SVG Hotspots */}
       {currentBackground === 'ferrari' && (
         <SVGHotspots
@@ -219,7 +215,6 @@ export default function Home() {
           ]}
         />
       )}
-
       {/* Investimenti Scene SVG Hotspots */}
       {currentBackground === 'investimenti' && (
         <SVGHotspots
@@ -233,7 +228,6 @@ export default function Home() {
           ]}
         />
       )}
-
       {/* IA Scene SVG Hotspots */}
       {currentBackground === 'ia' && (
         <SVGHotspots
@@ -247,7 +241,6 @@ export default function Home() {
           ]}
         />
       )}
-
       {/* Hobby Scene SVG Hotspots */}
       {currentBackground === 'hobby' && currentSection !== 'hobbies' && ( 
         <SVGHotspots
@@ -258,10 +251,8 @@ export default function Home() {
           ]}
         />
       )}
-      
       {/* Hero overlay - hidden in hobby section to keep image bright */}
       {currentSection !== 'hobbies' && <div className="hero-overlay" aria-hidden="true" />}
-
       {/* Header Controls */}
       <div className="fixed top-lg left-lg flex gap-sm z-[100]">
         <Button
@@ -285,12 +276,10 @@ export default function Home() {
           📧 2
         </Button>
       </div>
-      
       <div className="fixed top-lg right-lg flex gap-sm z-[100]">
         <LanguageToggle />
         <ThemeToggle />
       </div>
-
       {/* App Container */}
       <div className="relative w-screen h-screen overflow-hidden">
         {/* Home Section */}
@@ -375,7 +364,7 @@ export default function Home() {
         >
           <div className="space-y-lg">
             <div className="glass rounded-lg p-lg">
-              <div className="text-accent-red font-semibold text-sm mb-sm">Lingua Cinese</div>
+              <div className="text-accent-red font-semibold text-sm mb-sm">Cultura Orinetale</div>
               <h3 className="text-lg font-semibold mb-sm text-neutral-wheat dark:text-white">Studio del Mandarino</h3>
               <p className="text-neutral-wheat dark:text-white opacity-90">
                 Apprendimento continuo della lingua cinese con focus su conversazione 
@@ -506,7 +495,6 @@ export default function Home() {
           <ContactForm />
         </SectionContainer>
       </div>
-
       {/* Welcome Popup - Solo primo accesso */}
       <WelcomePopup />
     </>
