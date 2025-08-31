@@ -357,164 +357,110 @@ export default function Home() {
           isActive={currentSection === 'hobbies'}
         >
           <div style={{ maxWidth: '1200px', margin: 'auto' }}>
-            <svg id="hobby-svg" viewBox="0 0 1920 1080" width="100%" role="img" aria-label="Sezione Hobby interattiva">
-              <defs>
-                <style>
-                  {`
-                    .hit {
-                      fill: transparent;
-                      stroke: transparent;
-                      cursor: pointer;
-                    }
-                    .menu:focus .hit,
-                    .menu:focus-visible .hit,
-                    .menu:hover .hit {
-                      stroke: rgba(34,197,94,.95);
-                      stroke-width: 3;
-                      rx: 12; ry: 12;
-                    }
+<svg id="hobby-svg" viewBox="0 0 1920 1080" className="w-full h-auto block" role="img" aria-label="Hobby interattivi">
+  <defs>
+    <style>{`
+      /* Riquadri cliccabili: invisibili (niente velo sull'immagine) */
+      .hit { fill: transparent; stroke: transparent; cursor: pointer; rx: 12; ry: 12; }
+      .menu:focus .hit, .menu:focus-visible .hit, .menu:hover .hit {
+        stroke: rgba(34,197,94,.95); stroke-width: 3;
+      }
 
-                    .panel {
-                      visibility: hidden;
-                      opacity: 0;
-                      pointer-events: none;
-                      transition: opacity .2s ease;
-                    }
-                    .menu.open .panel {
-                      visibility: visible;
-                      opacity: 1;
-                      pointer-events: auto;
-                    }
+      /* Tendina: chiusa = invisibile; aperta = visibile */
+      .panel { visibility: hidden; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+      .menu.open .panel { visibility: visible; opacity: 1; pointer-events: auto; }
 
-                    .glass {
-                      fill: rgba(17,25,40,0.55);
-                    }
-                    .glass-stroke {
-                      stroke: rgba(255,255,255,0.08);
-                      stroke-width: 1;
-                    }
+      /* Testi */
+      .item    { font: 500 18px/1.3 system-ui, Inter, sans-serif; fill: #e5e7eb; cursor: pointer; }
+      .item:hover { fill: #34d399; }
+      .caption { font: 400 14px/1.35 system-ui, Inter, sans-serif; fill: #94a3b8; }
 
-                    .item {
-                      font: 500 26px/1.3 system-ui, -apple-system, Segoe UI, Roboto, Inter, sans-serif;
-                      fill: #e5e7eb;
-                      cursor: pointer;
-                    }
-                    .item:hover { fill: #34d399; }
-                    .caption {
-                      font: 400 20px/1.35 system-ui, Inter, sans-serif;
-                      fill: #94a3b8;
-                    }
-                  `}
-                </style>
-              </defs>
+      /* Vetro leggero (se non hai già .glass/.glass-stroke nei CSS globali) */
+      .glass { fill: rgba(17,25,40,0.55); }
+      .glass-stroke { stroke: rgba(255,255,255,0.08); stroke-width: 1; }
+    `}</style>
+  </defs>
 
-              {/* Immagine di sfondo */}
-              <image href={imagine_hobby} x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid meet" />
+  {/* Sfondo Hobby */}
+  <image href={imagine_hobby} x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid meet" />
 
-              {/* MENU 1 - Cinese */}
-              <g className="menu" id="menu-cinese" role="button" tabIndex={0}
-                 aria-label="Apri menu: Cinese" aria-expanded="false" aria-controls="panel-cinese"
-                 onClick={(e) => {
-                   const menu = e.currentTarget;
-                   menu.classList.toggle('open');
-                   menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
-                 }}
-                 onKeyDown={(e) => {
-                   if (e.key === 'Enter' || e.key === ' ') {
-                     e.preventDefault();
-                     const menu = e.currentTarget;
-                     menu.classList.toggle('open');
-                     menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
-                   }
-                 }}>
-                <rect className="hit" x="260" y="220" width="260" height="160" />
-                <g className="panel" id="panel-cinese" transform="translate(540,220)">
-                  <rect x="0" y="0" width="420" height="220" rx="16" className="glass glass-stroke"/>
-                  <text x="20" y="44" className="item">Lingua Cinese</text>
-                  <text x="20" y="84" className="caption">HSK, caratteri tradizionali</text>
-                  <text x="20" y="136" className="item">Milestones</text>
-                  <text x="20" y="176" className="item">Risorse</text>
-                </g>
-              </g>
+  {/* MENU 1 */}
+  <g className="menu" id="menu-cinese" role="button" tabIndex={0}
+     aria-label="Apri menu: Cinese" aria-expanded={false} aria-controls="panel-cinese"
+     onClick={(e)=>{ const g = e.currentTarget as SVGGElement; g.classList.toggle('open'); }}
+     onKeyDown={(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); const g = e.currentTarget as SVGGElement; g.classList.toggle('open'); } }}>
+    {/* riquadro cliccabile (invisibile) */}
+    <rect className="hit" x={260} y={220} width={260} height={160} />
+    {/* tendina (apre/chiude con .open) */}
+    <g className="panel" id="panel-cinese" transform="translate(540,220)">
+      <rect x={0} y={0} width={420} height={220} rx={16} className="glass glass-stroke" />
+      <text x={20} y={44} className="item" onClick={(e)=>{ e.stopPropagation(); /* TODO: azione */ }}>Cinese</text>
+      <text x={20} y={84} className="caption">HSK, caratteri tradizionali</text>
+      <text x={20} y={136} className="item" onClick={(e)=>{ e.stopPropagation(); /* TODO */ }}>Milestones</text>
+      <text x={20} y={176} className="item" onClick={(e)=>{ e.stopPropagation(); /* TODO */ }}>Risorse</text>
+    </g>
+  </g>
 
-              {/* MENU 2 - Fisica Quantistica */}
-              <g className="menu" id="menu-quantum" role="button" tabIndex={0}
-                 aria-label="Apri menu: Fisica quantistica" aria-expanded="false" aria-controls="panel-quantum"
-                 onClick={(e) => {
-                   const menu = e.currentTarget;
-                   menu.classList.toggle('open');
-                   menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
-                 }}
-                 onKeyDown={(e) => {
-                   if (e.key === 'Enter' || e.key === ' ') {
-                     e.preventDefault();
-                     const menu = e.currentTarget;
-                     menu.classList.toggle('open');
-                     menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
-                   }
-                 }}>
-                <rect className="hit" x="640" y="240" width="260" height="160" />
-                <g className="panel" id="panel-quantum" transform="translate(920,240)">
-                  <rect x="0" y="0" width="420" height="220" rx="16" className="glass glass-stroke"/>
-                  <text x="20" y="44" className="item">Fisica Quantistica</text>
-                  <text x="20" y="84" className="caption">Feynman, esperimenti mentali</text>
-                  <text x="20" y="136" className="item">Progetti</text>
-                  <text x="20" y="176" className="item">Letture</text>
-                </g>
-              </g>
+  {/* MENU 2 */}
+  <g className="menu" id="menu-quantum" role="button" tabIndex={0}
+     aria-label="Apri menu: Fisica quantistica" aria-expanded={false} aria-controls="panel-quantum"
+     onClick={(e)=>{ const g = e.currentTarget as SVGGElement; g.classList.toggle('open'); }}
+     onKeyDown={(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); const g = e.currentTarget as SVGGElement; g.classList.toggle('open'); } }}>
+    <rect className="hit" x={640} y={240} width={260} height={160} />
+    <g className="panel" id="panel-quantum" transform="translate(920,240)">
+      <rect x={0} y={0} width={420} height={220} rx={16} className="glass glass-stroke" />
+      <text x={20} y={44} className="item" onClick={(e)=>{ e.stopPropagation(); /* TODO */ }}>Fisica quantistica</text>
+      <text x={20} y={84} className="caption">Feynman, esperimenti mentali</text>
+      <text x={20} y={136} className="item" onClick={(e)=>{ e.stopPropagation(); /* TODO */ }}>Progetti</text>
+      <text x={20} y={176} className="item" onClick={(e)=>{ e.stopPropagation(); /* TODO */ }}>Letture</text>
+    </g>
+  </g>
 
-              {/* MENU 3 - Geopolitica */}
-              <g className="menu" id="menu-geopolitica" role="button" tabIndex={0}
-                 aria-label="Apri menu: Geopolitica" aria-expanded="false" aria-controls="panel-geopolitica"
-                 onClick={(e) => {
-                   const menu = e.currentTarget;
-                   menu.classList.toggle('open');
-                   menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
-                 }}
-                 onKeyDown={(e) => {
-                   if (e.key === 'Enter' || e.key === ' ') {
-                     e.preventDefault();
-                     const menu = e.currentTarget;
-                     menu.classList.toggle('open');
-                     menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
-                   }
-                 }}>
-                <rect className="hit" x="1020" y="240" width="260" height="160" />
-                <g className="panel" id="panel-geopolitica" transform="translate(1300,240)">
-                  <rect x="0" y="0" width="420" height="220" rx="16" className="glass glass-stroke"/>
-                  <text x="20" y="44" className="item">Geopolitica</text>
-                  <text x="20" y="84" className="caption">Dinamiche globali</text>
-                  <text x="20" y="136" className="item">Analisi</text>
-                  <text x="20" y="176" className="item">Mappe</text>
-                </g>
-              </g>
+  {/* MENU 3 */}
+  <g className="menu" id="menu-geopolitica" role="button" tabIndex={0}
+     aria-label="Apri menu: Geopolitica" aria-expanded={false} aria-controls="panel-geopolitica"
+     onClick={(e)=>{ const g = e.currentTarget as SVGGElement; g.classList.toggle('open'); }}
+     onKeyDown={(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); const g = e.currentTarget as SVGGElement; g.classList.toggle('open'); } }}>
+    <rect className="hit" x={1020} y={240} width={260} height={160} />
+    <g className="panel" id="panel-geopolitica" transform="translate(1300,240)">
+      <rect x={0} y={0} width={420} height={220} rx={16} className="glass glass-stroke" />
+      <text x={20} y={44} className="item" onClick={(e)=>{ e.stopPropagation(); /* TODO */ }}>Geopolitica</text>
+      <text x={20} y={84} className="caption">Dinamiche globali</text>
+      <text x={20} y={136} className="item" onClick={(e)=>{ e.stopPropagation(); /* TODO */ }}>Analisi</text>
+      <text x={20} y={176} className="item" onClick={(e)=>{ e.stopPropagation(); /* TODO */ }}>Mappe</text>
+    </g>
+  </g>
 
-              {/* MENU 4 - Storia dell'Innovazione */}
-              <g className="menu" id="menu-storia" role="button" tabIndex={0}
-                 aria-label="Apri menu: Storia" aria-expanded="false" aria-controls="panel-storia"
-                 onClick={(e) => {
-                   const menu = e.currentTarget;
-                   menu.classList.toggle('open');
-                   menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
-                 }}
-                 onKeyDown={(e) => {
-                   if (e.key === 'Enter' || e.key === ' ') {
-                     e.preventDefault();
-                     const menu = e.currentTarget;
-                     menu.classList.toggle('open');
-                     menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
-                   }
-                 }}>
-                <rect className="hit" x="260" y="520" width="260" height="160" />
-                <g className="panel" id="panel-storia" transform="translate(540,520)">
-                  <rect x="0" y="0" width="420" height="220" rx="16" className="glass glass-stroke"/>
-                  <text x="20" y="44" className="item">Storia Innovazione</text>
-                  <text x="20" y="84" className="caption">Periodi chiave tecnologia</text>
-                  <text x="20" y="136" className="item">Timeline</text>
-                  <text x="20" y="176" className="item">Personaggi</text>
-                </g>
-              </g>
-            </svg>
+  {/* MENU 4 */}
+  <g className="menu" id="menu-storia" role="button" tabIndex={0}
+     aria-label="Apri menu: Storia" aria-expanded={false} aria-controls="panel-storia"
+     onClick={(e)=>{ const g = e.currentTarget as SVGGElement; g.classList.toggle('open'); }}
+     onKeyDown={(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); const g = e.currentTarget as SVGGElement; g.classList.toggle('open'); } }}>
+    <rect className="hit" x={260} y={520} width={260} height={160} />
+    <g className="panel" id="panel-storia" transform="translate(540,520)">
+      <rect x={0} y={0} width={420} height={220} rx={16} className="glass glass-stroke" />
+      <text x={20} y={44} className="item" onClick={(e)=>{ e.stopPropagation(); /* TODO */ }}>Storia</text>
+      <text x={20} y={84} className="caption">Periodi chiave tecnologia</text>
+      <text x={20} y={136} className="item" onClick={(e)=>{ e.stopPropagation(); /* TODO */ }}>Periodi</text>
+      <text x={20} y={176} className="item" onClick={(e)=>{ e.stopPropagation(); /* TODO */ }}>Fonti</text>
+    </g>
+  </g>
+
+  {/* MENU 5 */}
+  <g className="menu" id="menu-altro" role="button" tabIndex={0}
+     aria-label="Apri menu: Altro" aria-expanded={false} aria-controls="panel-altro"
+     onClick={(e)=>{ const g = e.currentTarget as SVGGElement; g.classList.toggle('open'); }}
+     onKeyDown={(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); const g = e.currentTarget as SVGGElement; g.classList.toggle('open'); } }}>
+    <rect className="hit" x={640} y={520} width={260} height={160} />
+    <g className="panel" id="panel-altro" transform="translate(920,520)">
+      <rect x={0} y={0} width={420} height={220} rx={16} className="glass glass-stroke" />
+      <text x={20} y={44} className="item" onClick={(e)=>{ e.stopPropagation(); /* TODO */ }}>Altro</text>
+      <text x={20} y={84} className="caption">Testi in arrivo…</text>
+      <text x={20} y={136} className="item" onClick={(e)=>{ e.stopPropagation(); /* TODO */ }}>Note</text>
+      <text x={20} y={176} className="item" onClick={(e)=>{ e.stopPropagation(); /* TODO */ }}>Idee</text>
+    </g>
+  </g>
+</svg>
           </div>
         </SectionContainer>
 
