@@ -24,6 +24,31 @@ import imagine_investimenti from '@assets/imagine_investimenti.png';
 import imagine_ia from '@assets/imagine_ia.png';
 import imagine_hobby from '@assets/imagine_hobby.png';
 
+// HobbyButton Component
+function HobbyButton({ id, label, content }: { id: string; label: string; content: string }) {
+  const [isOpen, setIsOpen] = useState(false);
+  
+  return (
+    <div className="relative">
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="w-full glass glass-hover p-md rounded-lg border-2 border-white border-opacity-30 text-neutral-wheat dark:text-white font-semibold transition-all duration-200 hover:border-opacity-60"
+        data-testid={`button-${id}`}
+      >
+        {label}
+      </button>
+      
+      {isOpen && (
+        <div className="absolute top-full mt-sm left-0 right-0 z-50 glass rounded-lg p-md border border-white border-opacity-20">
+          <p className="text-sm text-neutral-wheat dark:text-white opacity-90">
+            {content}
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
+
 const projects = [
   {
     title: 'PlantIA',
@@ -344,37 +369,40 @@ export default function Home() {
           subtitle={t.hobbiesSubtitle}
           isActive={currentSection === 'hobbies'}
         >
-          <HobbyHotspots
-            src={imagine_hobby}
-            viewBoxW={1536}
-            viewBoxH={1024}
-            items={[
-              { 
-                id: "hobby-1", 
-                label: "1", 
-                x: 150, y: 100, w: 150, h: 150, 
-                preview: "Lingua Cinese - Studio HSK, caratteri tradizionali e conversazione quotidiana. Obiettivo: raggiungere livello B1 entro fine anno." 
-              },
-              { 
-                id: "hobby-2", 
-                label: "2", 
-                x: 400, y: 100, w: 150, h: 150, 
-                preview: "Fisica Quantistica - Letture di Feynman, esperimenti mentali e comprensione dei principi della meccanica quantistica." 
-              },
-              { 
-                id: "hobby-3", 
-                label: "3", 
-                x: 650, y: 100, w: 150, h: 150, 
-                preview: "Geopolitica - Analisi delle dinamiche globali, mercati internazionali e relazioni tra stati nel mondo moderno." 
-              },
-              { 
-                id: "hobby-4", 
-                label: "4", 
-                x: 900, y: 100, w: 150, h: 150, 
-                preview: "Storia dell'Innovazione - Studio dei periodi chiave che hanno portato alle maggiori innovazioni tecnologiche dell'umanità." 
-              },
-            ]}
-          />
+          <div className="space-y-lg">
+            {/* Background Image */}
+            <div className="relative w-full max-w-4xl mx-auto mb-lg">
+              <img 
+                src={imagine_hobby} 
+                alt="Hobby background"
+                className="w-full h-auto rounded-lg border-2 border-white border-opacity-20"
+              />
+            </div>
+            
+            {/* Interactive Buttons */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-md max-w-4xl mx-auto">
+              <HobbyButton 
+                id="hobby-1"
+                label="1. Lingua Cinese"
+                content="Studio HSK, caratteri tradizionali e conversazione quotidiana. Obiettivo: raggiungere livello B1 entro fine anno."
+              />
+              <HobbyButton 
+                id="hobby-2"
+                label="2. Fisica Quantistica"
+                content="Letture di Feynman, esperimenti mentali e comprensione dei principi della meccanica quantistica."
+              />
+              <HobbyButton 
+                id="hobby-3"
+                label="3. Geopolitica"
+                content="Analisi delle dinamiche globali, mercati internazionali e relazioni tra stati nel mondo moderno."
+              />
+              <HobbyButton 
+                id="hobby-4"
+                label="4. Storia dell'Innovazione"
+                content="Studio dei periodi chiave che hanno portato alle maggiori innovazioni tecnologiche dell'umanità."
+              />
+            </div>
+          </div>
         </SectionContainer>
 
         {/* Investments Section */}
