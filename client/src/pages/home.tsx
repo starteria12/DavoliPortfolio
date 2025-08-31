@@ -230,8 +230,8 @@ export default function Home() {
 
       
       
-      {/* Hero overlay - hidden in hobby section to keep image bright */}
-      {currentSection !== 'hobbies' && <div className="hero-overlay" aria-hidden="true" />}
+      {/* Hero overlay */}
+      <div className="hero-overlay" aria-hidden="true" />
 
       {/* Header Controls */}
       <div className="fixed top-lg left-lg flex gap-sm z-[100]">
@@ -350,13 +350,16 @@ export default function Home() {
                 <style>
                   {`
                     .hit {
-                      fill: transparent;
-                      stroke: transparent;
+                      fill: rgba(255,255,255,0.1);
+                      stroke: rgba(255,255,255,0.3);
+                      stroke-width: 2;
                       cursor: pointer;
+                      rx: 12; ry: 12;
                     }
                     .menu:focus .hit,
                     .menu:focus-visible .hit,
                     .menu:hover .hit {
+                      fill: rgba(255,255,255,0.2);
                       stroke: rgba(34,197,94,.95);
                       stroke-width: 3;
                       rx: 12; ry: 12;
