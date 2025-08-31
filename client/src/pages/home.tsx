@@ -337,18 +337,6 @@ export default function Home() {
           </div>
         </SectionContainer>
 
-        {/* Hobbies Section */}
-        <SectionContainer
-          id="hobbies"
-          title={t.hobbiesTitle}
-          subtitle={t.hobbiesSubtitle}
-          isActive={currentSection === 'hobbies'}
-        >
-          <div className="text-center text-neutral-wheat dark:text-white">
-            <p>Sezione hobby resettata</p>
-          </div>
-        </SectionContainer>
-
         {/* Investments Section */}
         <SectionContainer
           id="investments"
