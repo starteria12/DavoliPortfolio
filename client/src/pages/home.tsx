@@ -55,6 +55,8 @@ export default function Home() {
   const { currentSection, currentBackground, t, navigateToSection, changeBackground, resetToHome } = usePortfolioState();
   const [isLoading, setIsLoading] = useState(true);
   const [imageError, setImageError] = useState(false);
+  const [hobbyClickGuard, setHobbyClickGuard] = useState(false);
+
 
   useEffect(() => {
     if (currentSection === 'hobbies') {
@@ -116,6 +118,24 @@ export default function Home() {
     hobbyImg.src = imagine_hobby;
   }, []);
 
+  useEffect(() => {
+    if (currentSection === 'hobbies') {
+      // blocca i click per evitare che il primo click “trapeli” e apra i menu
+      setHobbyClickGuard(true);
+      const t = setTimeout(() => setHobbyClickGuard(false), 300);
+
+      // chiudi pannelli eventualmente rimasti aperti da prima
+      requestAnimationFrame(() => {
+        document.querySelectorAll('#hobby-svg .menu.open')
+          .forEach(m => m.classList.remove('open'));
+      });
+
+      return () => clearTimeout(t);
+    }
+  }, [currentSection]);
+
+  
+
   const getCurrentBackgroundImage = () => {
     if (currentBackground === 'blockchain') {
       return imagine_blockchain;
@@ -171,7 +191,12 @@ export default function Home() {
             { id: "investments", label: "Apri sezione Investimenti", x: 470, y: 60, w: 320, h: 260, onClick: () => changeBackground("investimenti") },
             { id: "ai", label: "Apri sezione AI", x: 950, y: 500, w: 130, h: 250, onClick: () => changeBackground("ia") },
             { id: "blockchain", label: "Apri sezione Blockchain", x: 510, y: 750, w: 270, h: 170, onClick: () => changeBackground("blockchain") },
-            { id: "hobbies", label: "Apri sezione Hobby", x: 1130, y: 370, w: 180, h: 180, onClick: () => { changeBackground("hobby"); navigateToSection("hobbies"); } },
+            { id: "hobbies",label: "Apri sezione Hobby",x: 1130, y: 370, w: 180, h: 180,onClick: () => { 
+                changeBackground("hobby");
+                navigateToSection("hobbies");
+              },
+            },
+
           ]}
         />
       )}
@@ -358,9 +383,34 @@ export default function Home() {
           isActive={currentSection === 'hobbies'}
         >
           <div style={{ maxWidth: '1200px', margin: 'auto' }}>
-<svg id="hobby-svg" viewBox="0 0 1920 1080" className="w-full h-auto block" role="img" aria-label="Hobby interattivi"
-  tabIndex={0} // serve per ricevere keydown (ESC)
-    onClick={(e) => {
+            <svg
+              id="hobby-svg"
+              viewBox="0 0 1920 1080"
+              className="w-full h-auto block"
+              role="img"
+              aria-label="Hobby interattivi"
+              tabIndex={0}
+              style={{ pointerEvents: hobbyClickGuard ? 'none' : 'auto' }}
+              onClick={(e) => {
+                // se clicchi fuori da un .menu → chiudi tutto
+                if (!(e.target as Element).closest('.menu')) {
+                  document.querySelectorAll('#hobby-svg .menu.open').forEach((m) => {
+                    m.classList.remove('open');
+                    (m as SVGGElement).setAttribute('aria-expanded', 'false');
+                  });
+                }
+              }}
+              onKeyDown={(e) => {
+                // ESC chiude tutto
+                if (e.key === 'Escape') {
+                  document.querySelectorAll('#hobby-svg .menu.open').forEach((m) => {
+                    m.classList.remove('open');
+                    (m as SVGGElement).setAttribute('aria-expanded', 'false');
+                  });
+                }
+              }}
+            >
+
       
       // se clicchi fuori da un .menu → chiudi tutto
       if (!(e.target as Element).closest('.menu')) {
