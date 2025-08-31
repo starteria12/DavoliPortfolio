@@ -171,7 +171,7 @@ export default function Home() {
             { id: "investments", label: "Apri sezione Investimenti", x: 470, y: 60, w: 320, h: 260, onClick: () => changeBackground("investimenti") },
             { id: "ai", label: "Apri sezione AI", x: 950, y: 500, w: 130, h: 250, onClick: () => changeBackground("ia") },
             { id: "blockchain", label: "Apri sezione Blockchain", x: 510, y: 750, w: 270, h: 170, onClick: () => changeBackground("blockchain") },
-            { id: "hobbies", label: "Apri sezione Hobby", x: 1130, y: 370, w: 180, h: 180, onClick: () => changeBackground("hobby"); navigateToSection("hobbies"); },
+            { id: "hobbies", label: "Apri sezione Hobby", x: 1130, y: 370, w: 180, h: 180, onClick: () => { changeBackground("hobby"); navigateToSection("hobbies"); } },
           ]}
         />
       )}
