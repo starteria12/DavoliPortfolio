@@ -55,14 +55,9 @@ export default function Home() {
   const { currentSection, currentBackground, t, navigateToSection, changeBackground, resetToHome } = usePortfolioState();
   const [isLoading, setIsLoading] = useState(true);
   const [imageError, setImageError] = useState(false);
-  const [hobbyClickGuard, setHobbyClickGuard] = useState(false);
 
 
   useEffect(() => {
-    if (currentSection === 'hobbies') {
-      const el = document.getElementById('hobby-svg') as (SVGSVGElement | null);
-      el?.focus({ preventScroll: true }); // assicura il focus per intercettare ESC
-    }
     // Preload hero images
     const homeImg = new Image();
     const blockchainImg = new Image();
@@ -383,35 +378,43 @@ export default function Home() {
           isActive={currentSection === 'hobbies'}
           hideHeader={true}
         >
-          <div style={{ maxWidth: '1200px', margin: 'auto' }}>
-            <svg
-              id="hobby-svg"
-              viewBox="0 0 1920 1080"
-              className="w-full h-auto block"
-              role="img"
-              aria-label="Hobby interattivi"
-              tabIndex={0}
-              style={{ pointerEvents: hobbyClickGuard ? 'none' : 'auto' }}
-              onClick={(e) => {
-                // se clicchi fuori da un .menu → chiudi tutto
-                if (!(e.target as Element).closest('.menu')) {
-                  document.querySelectorAll('#hobby-svg .menu.open').forEach((m) => {
-                    m.classList.remove('open');
-                    (m as SVGGElement).setAttribute('aria-expanded', 'false');
-                  });
-                }
-              }}
-              onKeyDown={(e) => {
-                // ESC chiude tutto
-                if (e.key === 'Escape') {
-                  document.querySelectorAll('#hobby-svg .menu.open').forEach((m) => {
-                    m.classList.remove('open');
-                    (m as SVGGElement).setAttribute('aria-expanded', 'false');
-                  });
-                }
-              }}
-            >
-  <defs>
+          <div className="space-y-lg">
+            <div className="glass rounded-lg p-lg">
+              <div className="text-accent-red font-semibold text-sm mb-sm">Lingua Cinese</div>
+              <h3 className="text-lg font-semibold mb-sm text-neutral-wheat dark:text-white">Studio del Mandarino</h3>
+              <p className="text-neutral-wheat dark:text-white opacity-90">
+                Apprendimento continuo della lingua cinese con focus su conversazione 
+                e comprensione culturale. Studio dei caratteri tradizionali e semplificati.
+              </p>
+            </div>
+
+            <div className="glass rounded-lg p-lg">
+              <div className="text-accent-red font-semibold text-sm mb-sm">Fisica Quantistica</div>
+              <h3 className="text-lg font-semibold mb-sm text-neutral-wheat dark:text-white">Ricerca e Approfondimento</h3>
+              <p className="text-neutral-wheat dark:text-white opacity-90">
+                Esplorazione dei principi fondamentali della meccanica quantistica, 
+                computazione quantistica e le sue applicazioni future nella tecnologia.
+              </p>
+            </div>
+
+            <div className="glass rounded-lg p-lg">
+              <div className="text-accent-red font-semibold text-sm mb-sm">Geopolitica & Storia</div>
+              <h3 className="text-lg font-semibold mb-sm text-neutral-wheat dark:text-white">Analisi Contemporanea</h3>
+              <p className="text-neutral-wheat dark:text-white opacity-90">
+                Studio delle dinamiche geopolitiche globali e analisi storica 
+                per comprendere i trend economici e sociali contemporanei.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-md mt-xl">
+              {['Cinese', 'Fisica Quantistica', 'Geopolitica', 'Storia', 'Scacchi', 'Lettura'].map((hobby) => (
+                <div
+                  key={hobby}
+                  className="glass rounded-lg p-md text-center font-medium text-neutral-wheat dark:text-white transition-all duration-150 hover:translate-y-[-4px] hover:bg-opacity-25"
+                >
+                  {hobby}
+                </div>
+              ))}
     <style>{`
       /* Rettangolo cliccabile: invisibile; feedback solo in hover/focus */
       .hit { fill: transparent; stroke: transparent; cursor: pointer; rx:12; ry:12; }
