@@ -350,23 +350,20 @@ export default function Home() {
                 <style>
                   {`
                     .hit {
-                      fill: rgba(255,255,255,0.1);
-                      stroke: rgba(255,255,255,0.3);
-                      stroke-width: 2;
+                      fill: transparent;
+                      stroke: transparent;
                       cursor: pointer;
                       rx: 12; ry: 12;
                     }
                     .menu:focus .hit,
                     .menu:focus-visible .hit,
                     .menu:hover .hit {
-                      fill: rgba(255,255,255,0.2);
                       stroke: rgba(34,197,94,.95);
                       stroke-width: 3;
-                      rx: 12; ry: 12;
                     }
 
                     .panel {
-                      visibility: visible;
+                      visibility: hidden;
                       opacity: 0;
                       pointer-events: none;
                       transition: opacity .2s ease;
@@ -423,8 +420,8 @@ export default function Home() {
                   <rect x="0" y="0" width="420" height="220" rx="16" className="glass glass-stroke"/>
                   <text x="20" y="44" className="item">Lingua Cinese</text>
                   <text x="20" y="84" className="caption">HSK, caratteri tradizionali</text>
-                  <text x="20" y="136" className="item">Milestones</text>
-                  <text x="20" y="176" className="item">Risorse</text>
+                  <text x="20" y="136" className="item" onClick={(e) => { e.stopPropagation(); /* TODO: azione */ }}>Milestones</text>
+                  <text x="20" y="176" className="item" onClick={(e) => { e.stopPropagation(); /* TODO: azione */ }}>Risorse</text>
                 </g>
               </g>
 
@@ -449,8 +446,8 @@ export default function Home() {
                   <rect x="0" y="0" width="420" height="220" rx="16" className="glass glass-stroke"/>
                   <text x="20" y="44" className="item">Fisica Quantistica</text>
                   <text x="20" y="84" className="caption">Feynman, esperimenti mentali</text>
-                  <text x="20" y="136" className="item">Progetti</text>
-                  <text x="20" y="176" className="item">Letture</text>
+                  <text x="20" y="136" className="item" onClick={(e) => { e.stopPropagation(); /* TODO: azione */ }}>Progetti</text>
+                  <text x="20" y="176" className="item" onClick={(e) => { e.stopPropagation(); /* TODO: azione */ }}>Letture</text>
                 </g>
               </g>
 
@@ -475,8 +472,8 @@ export default function Home() {
                   <rect x="0" y="0" width="420" height="220" rx="16" className="glass glass-stroke"/>
                   <text x="20" y="44" className="item">Geopolitica</text>
                   <text x="20" y="84" className="caption">Dinamiche globali</text>
-                  <text x="20" y="136" className="item">Analisi</text>
-                  <text x="20" y="176" className="item">Mappe</text>
+                  <text x="20" y="136" className="item" onClick={(e) => { e.stopPropagation(); /* TODO: azione */ }}>Analisi</text>
+                  <text x="20" y="176" className="item" onClick={(e) => { e.stopPropagation(); /* TODO: azione */ }}>Mappe</text>
                 </g>
               </g>
 
@@ -501,8 +498,8 @@ export default function Home() {
                   <rect x="0" y="0" width="420" height="220" rx="16" className="glass glass-stroke"/>
                   <text x="20" y="44" className="item">Storia Innovazione</text>
                   <text x="20" y="84" className="caption">Periodi chiave tecnologia</text>
-                  <text x="20" y="136" className="item">Timeline</text>
-                  <text x="20" y="176" className="item">Personaggi</text>
+                  <text x="20" y="136" className="item" onClick={(e) => { e.stopPropagation(); /* TODO: azione */ }}>Timeline</text>
+                  <text x="20" y="176" className="item" onClick={(e) => { e.stopPropagation(); /* TODO: azione */ }}>Personaggi</text>
                 </g>
               </g>
             </svg>
