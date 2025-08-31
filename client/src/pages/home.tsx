@@ -350,8 +350,9 @@ export default function Home() {
                 <style>
                   {`
                     .hit {
-                      fill: transparent;
-                      stroke: transparent;
+                      fill: rgba(255,255,255,0.05);
+                      stroke: rgba(255,255,255,0.2);
+                      stroke-width: 1;
                       cursor: pointer;
                       rx: 12; ry: 12;
                     }
