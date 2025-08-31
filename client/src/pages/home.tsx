@@ -381,6 +381,7 @@ export default function Home() {
           title={t.hobbiesTitle}
           subtitle={t.hobbiesSubtitle}
           isActive={currentSection === 'hobbies'}
+          hideHeader={true}
         >
           <div style={{ maxWidth: '1200px', margin: 'auto' }}>
             <svg

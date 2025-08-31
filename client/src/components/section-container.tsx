@@ -9,9 +9,10 @@ interface SectionContainerProps {
   subtitle: string;
   children: ReactNode;
   isActive: boolean;
+  hideHeader?: boolean;
 }
 
-export function SectionContainer({ id, title, subtitle, children, isActive }: SectionContainerProps) {
+export function SectionContainer({ id, title, subtitle, children, isActive, hideHeader }: SectionContainerProps) {
   const { navigateToSection, t } = usePortfolioState();
 
   return (
@@ -37,10 +38,12 @@ export function SectionContainer({ id, title, subtitle, children, isActive }: Se
       )}
 
       <div className="max-w-6xl mx-auto px-lg py-2xl pt-16">
-        <header className="mb-2xl">
-          <h2 className="text-3xl font-bold mb-md text-accent-red">{title}</h2>
-          <p className="text-lg opacity-80 text-neutral-wheat dark:text-white">{subtitle}</p>
-        </header>
+        {!hideHeader && (
+          <header className="mb-2xl">
+            <h2 className="text-3xl font-bold mb-md text-accent-red">{title}</h2>
+            <p className="text-lg opacity-80 text-neutral-wheat dark:text-white">{subtitle}</p>
+          </header>
+        )}
         {children}
       </div>
     </section>
