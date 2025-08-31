@@ -366,10 +366,7 @@ export default function Home() {
             <div className="glass rounded-lg p-lg">
               <div className="text-accent-red font-semibold text-sm mb-sm">Cultura Orinetale</div>
               <h3 className="text-lg font-semibold mb-sm text-neutral-wheat dark:text-white">Studio del Mandarino</h3>
-              <p className="text-neutral-wheat dark:text-white opacity-90">
-                Apprendimento continuo della lingua cinese con focus su conversazione 
-                e comprensione culturale. Studio dei caratteri tradizionali e semplificati.
-              </p>
+              <p className="text-neutral-wheat dark:text-white opacity-90">Grande appassionato della loro cultura,usi e tradizioni. Conoscenza minima della scrittura cinese in cui sto migliorando</p>
             </div>
 
             <div className="glass rounded-lg p-lg">
