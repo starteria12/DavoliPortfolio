@@ -385,7 +385,7 @@ export default function Home() {
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-md mt-xl">
-              {['Cinese', 'Fisica Quantistica', 'Geopolitica', 'Storia', 'Scacchi', 'Lettura'].map((hobby) => (
+              {['Fisica Quantistica', 'Geopolitica', 'Storia', 'Scacchi', 'Lettura'].map((hobby) => (
                 <div
                   key={hobby}
                   className="glass rounded-lg p-md text-center font-medium text-neutral-wheat dark:text-white transition-all duration-150 hover:translate-y-[-4px] hover:bg-opacity-25"
