@@ -228,7 +228,19 @@ export default function Home() {
         />
       )}
 
-      {/* Hobby Scene - No navigation hotspots, only dropdown menus */}
+      {/* Hobby Scene SVG Hotspots */}
+      {currentBackground === 'hobby' && (
+        <SVGHotspots
+          src={getCurrentBackgroundImageSrc()}
+          viewBox="0 0 1536 1024"
+          zones={[
+            { id: "ferrari", label: "Vai alla scena Ferrari", x: 200, y: 150, w: 250, h: 180, onClick: () => changeBackground("ferrari") },
+            { id: "blockchain", label: "Vai alla scena Blockchain", x: 800, y: 300, w: 200, h: 150, onClick: () => changeBackground("blockchain") },
+            { id: "investments", label: "Vai alla scena Investimenti", x: 1200, y: 200, w: 280, h: 200, onClick: () => changeBackground("investimenti") },
+            { id: "ai", label: "Vai alla scena AI", x: 400, y: 700, w: 300, h: 180, onClick: () => changeBackground("ia") },
+          ]}
+        />
+      )}
       
       {/* Hero overlay - hidden in hobby section to keep image bright */}
       {currentSection !== 'hobbies' && <div className="hero-overlay" aria-hidden="true" />}
@@ -331,6 +343,36 @@ export default function Home() {
                   className="glass rounded-lg p-md text-center font-medium text-neutral-wheat dark:text-white transition-all duration-150 hover:translate-y-[-4px] hover:bg-opacity-25"
                 >
                   {skill}
+                </div>
+              ))}
+            </div>
+          </div>
+        </SectionContainer>
+
+        {/* Hobbies Section */}
+        <SectionContainer
+          id="hobbies"
+          title={t.hobbiesTitle}
+          subtitle={t.hobbiesSubtitle}
+          isActive={currentSection === 'hobbies'}
+        >
+          <div className="space-y-lg">
+            <div className="glass rounded-lg p-lg">
+              <h3 className="text-lg font-semibold mb-sm text-neutral-wheat dark:text-white">I Miei Interessi</h3>
+              <p className="text-neutral-wheat dark:text-white opacity-90">
+                Passioni che alimentano la mia crescita personale e professionale. 
+                Dallo studio delle lingue alla comprensione dei fenomeni quantistici.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-md mt-xl">
+              {['Lingua Cinese', 'Fisica Quantistica', 'Geopolitica', 'Storia Innovazione'].map((hobby) => (
+                <div
+                  key={hobby}
+                  className="glass rounded-lg p-md text-center font-medium text-neutral-wheat dark:text-white transition-all duration-150 hover:translate-y-[-4px] hover:bg-opacity-25"
+                  data-testid={`hobby-${hobby.toLowerCase().replace(' ', '-')}`}
+                >
+                  {hobby}
                 </div>
               ))}
             </div>
