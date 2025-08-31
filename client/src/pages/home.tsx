@@ -382,7 +382,7 @@ export default function Home() {
   <g className="menu" id="menu-cinese" role="button" tabIndex={0}
      aria-label="Apri menu: Cinese" aria-expanded={false} aria-controls="panel-cinese"
      onClick={(e)=>{ const g = e.currentTarget as SVGGElement; g.classList.toggle('open'); }}
-     onKeyDown={(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); (e.currentTarget as SVGGElement).classList.toggle('open'); } }}
+     onKeyDown={(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); (e.currentTarget as SVGGElement).classList.toggle('open'); } }}>
     {/* riquadro cliccabile (invisibile) */}
     <rect className="hit" x={260} y={220} width={260} height={160} />
     {/* tendina (apre/chiude con .open) */}
