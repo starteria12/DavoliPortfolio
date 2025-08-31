@@ -381,10 +381,7 @@ export default function Home() {
             <div className="glass rounded-lg p-lg">
               <div className="text-accent-red font-semibold text-sm mb-sm">Geopolitica & Storia</div>
               <h3 className="text-lg font-semibold mb-sm text-neutral-wheat dark:text-white">Analisi Contemporanea</h3>
-              <p className="text-neutral-wheat dark:text-white opacity-90">
-                Studio delle dinamiche geopolitiche globali e analisi storica 
-                per comprendere i trend economici e sociali contemporanei.
-              </p>
+              <p className="text-neutral-wheat dark:text-white opacity-90">Studio delle dinamiche geopolitiche globali e analisi storica per comprendere i trend economici e sociali contemporanei. Ciò mi da la possibilità di comprendere quello che mi circonda e capire il perché di determinate azioni e le loro conseguenze.</p>
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-md mt-xl">
