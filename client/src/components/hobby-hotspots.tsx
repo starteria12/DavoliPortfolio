@@ -76,11 +76,11 @@ export default function HobbyHotspots({
             >
               <rect
                 x={it.x} y={it.y} width={it.w} height={it.h}
-                fill="rgba(255,255,255,0.15)"
-                stroke="rgba(255,255,255,0.6)"
-                strokeWidth={3}
+                fill="rgba(255,255,255,0.8)"
+                stroke="rgba(255,255,255,1)"
+                strokeWidth={4}
                 rx={12} ry={12}
-                className="transition-all duration-200 hover:fill-opacity-30 hover:stroke-opacity-80"
+                className="transition-all duration-200 hover:fill-opacity-90 hover:stroke-opacity-100"
               />
               <rect
                 x={it.x} y={it.y} width={it.w} height={it.h}
@@ -96,9 +96,9 @@ export default function HobbyHotspots({
                 textAnchor="middle"
                 dominantBaseline="middle"
                 className="pointer-events-none select-none"
-                fill="rgba(255,255,255,0.9)"
-                fontSize="16"
-                fontWeight="600"
+                fill="rgba(0,0,0,1)"
+                fontSize="24"
+                fontWeight="800"
               >
                 {it.label}
               </text>
