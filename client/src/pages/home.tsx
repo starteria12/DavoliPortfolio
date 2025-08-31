@@ -365,7 +365,7 @@ export default function Home() {
           <div className="space-y-lg">
             <div className="glass rounded-lg p-lg">
               <div className="text-accent-red font-semibold text-sm mb-sm">Cultura Orinetale</div>
-              <h3 className="text-lg font-semibold mb-sm text-neutral-wheat dark:text-white">Studio del Mandarino</h3>
+              <h3 className="text-lg font-semibold mb-sm text-neutral-wheat dark:text-white">Giappone-Cina-Corea del Sudd</h3>
               <p className="text-neutral-wheat dark:text-white opacity-90">Grande appassionato della loro cultura,usi e tradizioni. Conoscenza minima della scrittura cinese in cui sto migliorando</p>
             </div>
 
