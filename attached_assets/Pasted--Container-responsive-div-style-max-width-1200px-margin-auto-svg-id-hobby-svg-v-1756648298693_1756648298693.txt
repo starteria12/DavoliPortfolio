@@ -1,0 +1,107 @@
+<!-- Container responsive -->
+<div style="max-width: 1200px; margin:auto">
+  <svg id="hobby-svg" viewBox="0 0 1920 1080" width="100%" role="img" aria-label="Sezione Hobby interattiva">
+    <defs>
+      <!-- Stili: pannello nascosto/visibile, focus, fondo vetroso -->
+      <style>
+        /* Riquadro cliccabile (invisibile ma focusabile) */
+        .hit {
+          fill: transparent;
+          stroke: transparent;
+          cursor: pointer;
+        }
+        .menu:focus .hit,
+        .menu:focus-visible .hit,
+        .menu:hover .hit {
+          stroke: rgba(34,197,94,.95);
+          stroke-width: 3;
+          rx: 12; ry: 12;
+        }
+
+        /* Pannello (tendina) chiuso/aperto */
+        .panel {
+          visibility: hidden;
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity .2s ease;
+        }
+        .menu.open .panel {
+          visibility: visible;
+          opacity: 1;
+          pointer-events: auto;
+        }
+
+        /* “Vetro” leggero */
+        .glass {
+          fill: rgba(17,25,40,0.55);
+        }
+        .glass-stroke {
+          stroke: rgba(255,255,255,0.08);
+          stroke-width: 1;
+        }
+
+        /* Voci menu */
+        .item {
+          font: 500 26px/1.3 system-ui, -apple-system, Segoe UI, Roboto, Inter, sans-serif;
+          fill: #e5e7eb; /* text-slate-200 */
+          cursor: pointer;
+        }
+        .item:hover { fill: #34d399; } /* verde in hover */
+        .caption {
+          font: 400 20px/1.35 system-ui, Inter, sans-serif;
+          fill: #94a3b8; /* slate-400 */
+        }
+      </style>
+    </defs>
+
+    <!-- (opzionale) immagine di sfondo -->
+    <!-- <image href="/assets/imagine_hobby.png" x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid meet" /> -->
+
+    <!-- MENU 1 -->
+    <g class="menu" id="menu-cinese" role="button" tabindex="0"
+       aria-label="Apri menu: Cinese" aria-expanded="false" aria-controls="panel-cinese">
+      <!-- Riquadro cliccabile -->
+      <rect class="hit" x="260" y="220" width="260" height="160" />
+
+      <!-- Tendina (pannello) a destra del riquadro -->
+      <g class="panel" id="panel-cinese" transform="translate(540,220)">
+        <!-- Sfondo vetroso -->
+        <rect x="0" y="0" width="420" height="220" rx="16" class="glass glass-stroke"/>
+        <!-- Titolo + voci (testo segnaposto) -->
+        <text x="20" y="44" class="item" data-action="apri-cinese">Cinese</text>
+        <text x="20" y="84" class="caption">Testi in arrivo…</text>
+        <text x="20" y="136" class="item" data-action="view-milestones">Milestones</text>
+        <text x="20" y="176" class="item" data-action="view-risorse">Risorse</text>
+      </g>
+    </g>
+
+    <!-- MENU 2 -->
+    <g class="menu" id="menu-quantum" role="button" tabindex="0"
+       aria-label="Apri menu: Fisica quantistica" aria-expanded="false" aria-controls="panel-quantum">
+      <rect class="hit" x="640" y="240" width="260" height="160" />
+      <g class="panel" id="panel-quantum" transform="translate(920,240)">
+        <rect x="0" y="0" width="420" height="220" rx="16" class="glass glass-stroke"/>
+        <text x="20" y="44" class="item" data-action="apri-quantum">Fisica quantistica</text>
+        <text x="20" y="84" class="caption">Testi in arrivo…</text>
+        <text x="20" y="136" class="item" data-action="view-progetti">Progetti</text>
+        <text x="20" y="176" class="item" data-action="view-letture">Letture</text>
+      </g>
+    </g>
+
+    <!-- MENU 3 -->
+    <g class="menu" id="menu-geopolitica" role="button" tabindex="0"
+       aria-label="Apri menu: Geopolitica" aria-expanded="false" aria-controls="panel-geopolitica">
+      <rect class="hit" x="1020" y="240" width="260" height="160" />
+      <g class="panel" id="panel-geopolitica" transform="translate(1300,240)">
+        <rect x="0" y="0" width="420" height="220" rx="16" class="glass glass-stroke"/>
+        <text x="20" y="44" class="item" data-action="apri-geo">Geopolitica</text>
+        <text x="20" y="84" class="caption">Testi in arrivo…</text>
+        <text x="20" y="136" class="item" data-action="view-analisi">Analisi</text>
+        <text x="20" y="176" class="item" data-action="view-mappe">Mappe</text>
+      </g>
+    </g>
+
+    <!-- MENU 4 -->
+    <g class="menu" id="menu-storia" role="button" tabindex="0"
+       aria-label="Apri menu: Storia" aria-expanded="false" aria-controls="panel-storia">
+      <rect class="hit" x="260" y="520" width="260" height="160"

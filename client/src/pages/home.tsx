@@ -16,7 +16,6 @@ import { usePortfolioState } from '@/hooks/use-portfolio-state';
 import { WelcomePopup } from '@/components/welcome-popup';
 import HeroBackground from '@/components/HeroBackground';
 import SVGHotspots from '@/components/SVGHotspots';
-import HobbyHotspots from '@/components/hobby-hotspots';
 import imagine_home from '@assets/home page_1756142821440.png';
 import imagine_blockchain from '@assets/imagine_blockchain_I_new.png';
 import imagine_ferrari from '@assets/ferrari1_1756239681751.png';
@@ -24,30 +23,6 @@ import imagine_investimenti from '@assets/imagine_investimenti.png';
 import imagine_ia from '@assets/imagine_ia.png';
 import imagine_hobby from '@assets/imagine_hobby.png';
 
-// HobbyButton Component
-function HobbyButton({ id, label, content }: { id: string; label: string; content: string }) {
-  const [isOpen, setIsOpen] = useState(false);
-  
-  return (
-    <div className="relative">
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-full glass glass-hover p-md rounded-lg border-2 border-white border-opacity-30 text-neutral-wheat dark:text-white font-semibold transition-all duration-200 hover:border-opacity-60"
-        data-testid={`button-${id}`}
-      >
-        {label}
-      </button>
-      
-      {isOpen && (
-        <div className="absolute top-full mt-sm left-0 right-0 z-50 glass rounded-lg p-md border border-white border-opacity-20">
-          <p className="text-sm text-neutral-wheat dark:text-white opacity-90">
-            {content}
-          </p>
-        </div>
-      )}
-    </div>
-  );
-}
 
 const projects = [
   {
@@ -369,167 +344,191 @@ export default function Home() {
           subtitle={t.hobbiesSubtitle}
           isActive={currentSection === 'hobbies'}
         >
-          <div className="space-y-lg">
-            {/* Interactive Image with Hotspots */}
-            <div className="relative w-full max-w-4xl mx-auto mb-lg">
-              <HobbyHotspots
-                src={imagine_hobby}
-                viewBoxW={1536}
-                viewBoxH={1024}
-                items={[
-                  {
-                    id: "chinese",
-                    label: "中文",
-                    x: 300,
-                    y: 200,
-                    w: 200,
-                    h: 80,
-                    preview: "Studio HSK, caratteri tradizionali e conversazione quotidiana. Obiettivo: raggiungere livello B1 entro fine anno. Attualmente studio 2 ore al giorno con app dedicate e conversazione con madrelingua."
-                  },
-                  {
-                    id: "physics",
-                    label: "⚛️ Fisica",
-                    x: 800,
-                    y: 150,
-                    w: 200,
-                    h: 80,
-                    preview: "Letture di Feynman, esperimenti mentali e comprensione dei principi della meccanica quantistica. Focus su entanglement, sovrapposizione e interpretazioni della meccanica quantistica."
-                  },
-                  {
-                    id: "geopolitics",
-                    label: "🌍 Geopolitica",
-                    x: 1000,
-                    y: 400,
-                    w: 200,
-                    h: 80,
-                    preview: "Analisi delle dinamiche globali, mercati internazionali e relazioni tra stati nel mondo moderno. Studio delle tensioni commerciali USA-Cina e impatti sull'economia europea."
-                  },
-                  {
-                    id: "innovation",
-                    label: "💡 Innovazione",
-                    x: 400,
-                    y: 600,
-                    w: 200,
-                    h: 80,
-                    preview: "Studio dei periodi chiave che hanno portato alle maggiori innovazioni tecnologiche dell'umanità. Dalla rivoluzione industriale all'era dell'informazione fino all'AI moderna."
-                  }
-                ]}
-              />
-            </div>
-            
-            {/* Interactive Dropdown Buttons */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-md max-w-4xl mx-auto">
-              <HobbyButton 
-                id="hobby-1"
-                label="1. Lingua Cinese"
-                content="Studio HSK, caratteri tradizionali e conversazione quotidiana. Obiettivo: raggiungere livello B1 entro fine anno."
-                details={[
-                  "HSK Livello 4 completato",
-                  "Studio caratteri tradizionali",
-                  "Pratica conversazione settimanale",
-                  "Lettura testi classici cinesi"
-                ]}
-              />
-              <HobbyButton 
-                id="hobby-2"
-                label="2. Fisica Quantistica"
-                content="Letture di Feynman, esperimenti mentali e comprensione dei principi della meccanica quantistica."
-                details={[
-                  "Letture: Feynman Lectures",
-                  "Principio di sovrapposizione",
-                  "Entanglement quantistico",
-                  "Interpretazione di Copenhagen"
-                ]}
-              />
-              <HobbyButton 
-                id="hobby-3"
-                label="3. Geopolitica"
-                content="Analisi delle dinamiche globali, mercati internazionali e relazioni tra stati nel mondo moderno."
-                details={[
-                  "Analisi mercati emergenti",
-                  "Relazioni USA-Cina",
-                  "Geopolitica energetica",
-                  "Dinamiche UE post-Brexit"
-                ]}
-              />
-              <HobbyButton 
-                id="hobby-4"
-                label="4. Storia dell'Innovazione"
-                content="Studio dei periodi chiave che hanno portato alle maggiori innovazioni tecnologiche dell'umanità."
-                details={[
-                  "Rivoluzione industriale",
-                  "Era dell'informazione",
-                  "Innovazioni rinascimentali",
-                  "Futuro dell'AI"
-                ]}
-              />
-            </div>
+          <div style={{ maxWidth: '1200px', margin: 'auto' }}>
+            <svg id="hobby-svg" viewBox="0 0 1920 1080" width="100%" role="img" aria-label="Sezione Hobby interattiva">
+              <defs>
+                <style>
+                  {`
+                    .hit {
+                      fill: transparent;
+                      stroke: transparent;
+                      cursor: pointer;
+                    }
+                    .menu:focus .hit,
+                    .menu:focus-visible .hit,
+                    .menu:hover .hit {
+                      stroke: rgba(34,197,94,.95);
+                      stroke-width: 3;
+                      rx: 12; ry: 12;
+                    }
 
-            {/* Menu a tendina aggiuntivi posizionati sull'immagine */}
-            <div className="relative w-full max-w-4xl mx-auto mt-xl">
-              <div className="absolute top-1/4 left-1/4 z-30">
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className="glass glass-hover text-neutral-wheat dark:text-white border-2 border-white border-opacity-30 h-auto px-md py-sm">
-                      📚 Libri Preferiti
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent className="glass bg-white/10 backdrop-blur-md border-white/20">
-                    <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
-                      "Sapiens" - Yuval Noah Harari
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
-                      "Principia" - Isaac Newton
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
-                      "Art of War" - Sun Tzu
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </div>
+                    .panel {
+                      visibility: hidden;
+                      opacity: 0;
+                      pointer-events: none;
+                      transition: opacity .2s ease;
+                    }
+                    .menu.open .panel {
+                      visibility: visible;
+                      opacity: 1;
+                      pointer-events: auto;
+                    }
 
-              <div className="absolute top-1/2 right-1/4 z-30">
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className="glass glass-hover text-neutral-wheat dark:text-white border-2 border-white border-opacity-30 h-auto px-md py-sm">
-                      🎯 Obiettivi 2024
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent className="glass bg-white/10 backdrop-blur-md border-white/20">
-                    <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
-                      HSK Livello B1 Cinese
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
-                      Completare Master Blockchain
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
-                      Pubblicare 3 progetti AI
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </div>
+                    .glass {
+                      fill: rgba(17,25,40,0.55);
+                    }
+                    .glass-stroke {
+                      stroke: rgba(255,255,255,0.08);
+                      stroke-width: 1;
+                    }
 
-              <div className="absolute bottom-1/4 left-1/3 z-30">
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className="glass glass-hover text-neutral-wheat dark:text-white border-2 border-white border-opacity-30 h-auto px-md py-sm">
-                      ⭐ Progetti Personali
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent className="glass bg-white/10 backdrop-blur-md border-white/20">
-                    <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
-                      Trading Bot Crypto
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
-                      App Studio Cinese
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
-                      Portfolio AI Analyzer
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </div>
-            </div>
+                    .item {
+                      font: 500 26px/1.3 system-ui, -apple-system, Segoe UI, Roboto, Inter, sans-serif;
+                      fill: #e5e7eb;
+                      cursor: pointer;
+                    }
+                    .item:hover { fill: #34d399; }
+                    .caption {
+                      font: 400 20px/1.35 system-ui, Inter, sans-serif;
+                      fill: #94a3b8;
+                    }
+                  `}
+                </style>
+              </defs>
+
+              {/* Immagine di sfondo */}
+              <image href={imagine_hobby} x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid meet" />
+
+              {/* MENU 1 - Cinese */}
+              <g className="menu" id="menu-cinese" role="button" tabIndex={0}
+                 aria-label="Apri menu: Cinese" aria-expanded="false" aria-controls="panel-cinese"
+                 onClick={(e) => {
+                   const menu = e.currentTarget;
+                   menu.classList.toggle('open');
+                   menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
+                 }}
+                 onKeyDown={(e) => {
+                   if (e.key === 'Enter' || e.key === ' ') {
+                     e.preventDefault();
+                     const menu = e.currentTarget;
+                     menu.classList.toggle('open');
+                     menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
+                   }
+                 }}>
+                <rect className="hit" x="260" y="220" width="260" height="160" />
+                <g className="panel" id="panel-cinese" transform="translate(540,220)">
+                  <rect x="0" y="0" width="420" height="220" rx="16" className="glass glass-stroke"/>
+                  <text x="20" y="44" className="item">Lingua Cinese</text>
+                  <text x="20" y="84" className="caption">HSK, caratteri tradizionali</text>
+                  <text x="20" y="136" className="item">Milestones</text>
+                  <text x="20" y="176" className="item">Risorse</text>
+                </g>
+              </g>
+
+              {/* MENU 2 - Fisica Quantistica */}
+              <g className="menu" id="menu-quantum" role="button" tabIndex={0}
+                 aria-label="Apri menu: Fisica quantistica" aria-expanded="false" aria-controls="panel-quantum"
+                 onClick={(e) => {
+                   const menu = e.currentTarget;
+                   menu.classList.toggle('open');
+                   menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
+                 }}
+                 onKeyDown={(e) => {
+                   if (e.key === 'Enter' || e.key === ' ') {
+                     e.preventDefault();
+                     const menu = e.currentTarget;
+                     menu.classList.toggle('open');
+                     menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
+                   }
+                 }}>
+                <rect className="hit" x="640" y="240" width="260" height="160" />
+                <g className="panel" id="panel-quantum" transform="translate(920,240)">
+                  <rect x="0" y="0" width="420" height="220" rx="16" className="glass glass-stroke"/>
+                  <text x="20" y="44" className="item">Fisica Quantistica</text>
+                  <text x="20" y="84" className="caption">Feynman, esperimenti mentali</text>
+                  <text x="20" y="136" className="item">Progetti</text>
+                  <text x="20" y="176" className="item">Letture</text>
+                </g>
+              </g>
+
+              {/* MENU 3 - Geopolitica */}
+              <g className="menu" id="menu-geopolitica" role="button" tabIndex={0}
+                 aria-label="Apri menu: Geopolitica" aria-expanded="false" aria-controls="panel-geopolitica"
+                 onClick={(e) => {
+                   const menu = e.currentTarget;
+                   menu.classList.toggle('open');
+                   menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
+                 }}
+                 onKeyDown={(e) => {
+                   if (e.key === 'Enter' || e.key === ' ') {
+                     e.preventDefault();
+                     const menu = e.currentTarget;
+                     menu.classList.toggle('open');
+                     menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
+                   }
+                 }}>
+                <rect className="hit" x="1020" y="240" width="260" height="160" />
+                <g className="panel" id="panel-geopolitica" transform="translate(1300,240)">
+                  <rect x="0" y="0" width="420" height="220" rx="16" className="glass glass-stroke"/>
+                  <text x="20" y="44" className="item">Geopolitica</text>
+                  <text x="20" y="84" className="caption">Dinamiche globali</text>
+                  <text x="20" y="136" className="item">Analisi</text>
+                  <text x="20" y="176" className="item">Mappe</text>
+                </g>
+              </g>
+
+              {/* MENU 4 - Storia dell'Innovazione */}
+              <g className="menu" id="menu-storia" role="button" tabIndex={0}
+                 aria-label="Apri menu: Storia" aria-expanded="false" aria-controls="panel-storia"
+                 onClick={(e) => {
+                   const menu = e.currentTarget;
+                   menu.classList.toggle('open');
+                   menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
+                 }}
+                 onKeyDown={(e) => {
+                   if (e.key === 'Enter' || e.key === ' ') {
+                     e.preventDefault();
+                     const menu = e.currentTarget;
+                     menu.classList.toggle('open');
+                     menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
+                   }
+                 }}>
+                <rect className="hit" x="260" y="520" width="260" height="160" />
+                <g className="panel" id="panel-storia" transform="translate(540,520)">
+                  <rect x="0" y="0" width="420" height="220" rx="16" className="glass glass-stroke"/>
+                  <text x="20" y="44" className="item">Storia Innovazione</text>
+                  <text x="20" y="84" className="caption">Periodi chiave tecnologia</text>
+                  <text x="20" y="136" className="item">Timeline</text>
+                  <text x="20" y="176" className="item">Personaggi</text>
+                </g>
+              </g>
+
+              {/* MENU 5 - Psicologia Cognitiva */}
+              <g className="menu" id="menu-psicologia" role="button" tabIndex={0}
+                 aria-label="Apri menu: Psicologia Cognitiva" aria-expanded="false" aria-controls="panel-psicologia"
+                 onClick={(e) => {
+                   const menu = e.currentTarget;
+                   menu.classList.toggle('open');
+                   menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
+                 }}
+                 onKeyDown={(e) => {
+                   if (e.key === 'Enter' || e.key === ' ') {
+                     e.preventDefault();
+                     const menu = e.currentTarget;
+                     menu.classList.toggle('open');
+                     menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
+                   }
+                 }}>
+                <rect className="hit" x="640" y="520" width="260" height="160" />
+                <g className="panel" id="panel-psicologia" transform="translate(920,520)">
+                  <rect x="0" y="0" width="420" height="220" rx="16" className="glass glass-stroke"/>
+                  <text x="20" y="44" className="item">Psicologia Cognitiva</text>
+                  <text x="20" y="84" className="caption">Processi mentali e decisioni</text>
+                  <text x="20" y="136" className="item">Ricerche</text>
+                  <text x="20" y="176" className="item">Applicazioni</text>
+                </g>
+              </g>
+            </svg>
           </div>
         </SectionContainer>
 
