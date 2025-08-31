@@ -23,7 +23,6 @@ import imagine_investimenti from '@assets/imagine_investimenti.png';
 import imagine_ia from '@assets/imagine_ia.png';
 import imagine_hobby from '@assets/imagine_hobby.png';
 
-
 const projects = [
   {
     title: 'PlantIA',
@@ -55,7 +54,7 @@ export default function Home() {
   const { currentSection, currentBackground, t, navigateToSection, changeBackground, resetToHome } = usePortfolioState();
   const [isLoading, setIsLoading] = useState(true);
   const [imageError, setImageError] = useState(false);
-
+  const [hobbyClickGuard, setHobbyClickGuard] = useState(false);
 
   useEffect(() => {
     // Preload hero images
@@ -115,7 +114,7 @@ export default function Home() {
 
   useEffect(() => {
     if (currentSection === 'hobbies') {
-      // blocca i click per evitare che il primo click “trapeli” e apra i menu
+      // blocca i click per evitare che il primo click "trapeli" e apra i menu
       setHobbyClickGuard(true);
       const t = setTimeout(() => setHobbyClickGuard(false), 300);
 
@@ -128,8 +127,6 @@ export default function Home() {
       return () => clearTimeout(t);
     }
   }, [currentSection]);
-
-  
 
   const getCurrentBackgroundImage = () => {
     if (currentBackground === 'blockchain') {
@@ -191,7 +188,6 @@ export default function Home() {
                 navigateToSection("hobbies");
               },
             },
-
           ]}
         />
       )}
@@ -306,7 +302,6 @@ export default function Home() {
           role="main"
           aria-label="Home page"
         >
-
           {/* Vecchi hotspot rimossi - ora utilizziamo SVGHotspots sopra */}
         </section>
 
@@ -415,45 +410,7 @@ export default function Home() {
                   {hobby}
                 </div>
               ))}
-    <style>{`
-      /* Rettangolo cliccabile: invisibile; feedback solo in hover/focus */
-      .hit { fill: transparent; stroke: transparent; cursor: pointer; rx:12; ry:12; }
-      .menu:focus .hit, .menu:focus-visible .hit, .menu:hover .hit {
-        stroke: rgba(34,197,94,.95); stroke-width: 3;
-      }
-      /* Tendina: chiusa=invisibile, aperta=visibile */
-      .panel { visibility: hidden; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
-      .menu.open .panel { visibility: visible; opacity: 1; pointer-events: auto; }
-      /* Testi e “vetro” */
-      .item { font: 500 18px/1.3 system-ui, Inter, sans-serif; fill: #e5e7eb; cursor: pointer; }
-      .item:hover { fill: #34d399; }
-      .caption { font: 400 14px/1.35 system-ui, Inter, sans-serif; fill: #94a3b8; }
-      .glass { fill: rgba(17,25,40,0.55); }
-      .glass-stroke { stroke: rgba(255,255,255,0.08); stroke-width: 1; }
-      
-    `}</style>
-  </defs>
-
-  {/* Sfondo Hobby */}
-  <image href={imagine_hobby} x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid meet" />
-
-  {/* MENU 1 */}
-  <g className="menu" id="menu-cinese" role="button" tabIndex={0}
-     aria-label="Apri menu: Cinese" aria-expanded={false} aria-controls="panel-cinese"
-     onClick={(e)=>{ const g = e.currentTarget as SVGGElement; g.classList.toggle('open'); }}
-     onKeyDown={(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); (e.currentTarget as SVGGElement).classList.toggle('open'); } }}>
-    {/* riquadro cliccabile (invisibile) */}
-    <rect className="hit" x={260} y={220} width={260} height={160} />
-    {/* tendina (apre/chiude con .open) */}
-    <g className="panel" id="panel-cinese" transform="translate(540,220)" onClick={(e)=> e.stopPropagation()}>
-      <rect x={0} y={0} width={420} height={220} rx={16} className="glass glass-stroke" />
-      <text x={20} y={44} className="item">Cinese</text>
-      <text x={20} y={84} className="caption">Testi in arrivo…</text>
-      <text x={20} y={136} className="item">Milestones</text>
-      <text x={20} y={176} className="item">Risorse</text>
-    </g>
-  </g>
-</svg>
+            </div>
           </div>
         </SectionContainer>
 
