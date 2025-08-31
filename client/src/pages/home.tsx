@@ -25,12 +25,12 @@ import imagine_ia from '@assets/imagine_ia.png';
 import imagine_hobby from '@assets/imagine_hobby.png';
 
 // HobbyButton Component - Menu a tendina migliorato
-function HobbyButton({ id, label, content, details }: { 
+const HobbyButton = ({ id, label, content, details }: { 
   id: string; 
   label: string; 
   content: string; 
   details?: string[];
-}) {
+}) => {
   const [isOpen, setIsOpen] = useState(false);
   
   return (
@@ -66,7 +66,7 @@ function HobbyButton({ id, label, content, details }: {
       )}
     </div>
   );
-}
+};
 
 const projects = [
   {
