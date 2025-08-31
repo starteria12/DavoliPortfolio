@@ -228,10 +228,22 @@ export default function Home() {
         />
       )}
 
+      {/* Hobby Scene SVG Hotspots */}
+      {currentBackground === 'hobby' && (
+        <SVGHotspots
+          src={getCurrentBackgroundImageSrc()}
+          viewBox="0 0 1536 1024"
+          zones={[
+            { id: "ferrari", label: "Vai alla scena Ferrari", x: 200, y: 150, w: 250, h: 180, onClick: () => changeBackground("ferrari") },
+            { id: "blockchain", label: "Vai alla scena Blockchain", x: 800, y: 300, w: 200, h: 150, onClick: () => changeBackground("blockchain") },
+            { id: "investments", label: "Vai alla scena Investimenti", x: 1200, y: 200, w: 280, h: 200, onClick: () => changeBackground("investimenti") },
+            { id: "ai", label: "Vai alla scena AI", x: 400, y: 700, w: 300, h: 180, onClick: () => changeBackground("ia") },
+          ]}
+        />
+      )}
       
-      
-      {/* Hero overlay */}
-      <div className="hero-overlay" aria-hidden="true" />
+      {/* Hero overlay - hidden in hobby section to keep image bright */}
+      {currentSection !== 'hobbies' && <div className="hero-overlay" aria-hidden="true" />}
 
       {/* Header Controls */}
       <div className="fixed top-lg left-lg flex gap-sm z-[100]">
@@ -350,17 +362,16 @@ export default function Home() {
                 <style>
                   {`
                     .hit {
-                      fill: rgba(255,255,255,0.3);
-                      stroke: rgba(255,255,255,0.8);
-                      stroke-width: 3;
+                      fill: transparent;
+                      stroke: transparent;
                       cursor: pointer;
-                      rx: 12; ry: 12;
                     }
                     .menu:focus .hit,
                     .menu:focus-visible .hit,
                     .menu:hover .hit {
                       stroke: rgba(34,197,94,.95);
                       stroke-width: 3;
+                      rx: 12; ry: 12;
                     }
 
                     .panel {
@@ -416,13 +427,13 @@ export default function Home() {
                      menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
                    }
                  }}>
-                <rect className="hit" x="100" y="100" width="300" height="200" />
+                <rect className="hit" x="260" y="220" width="260" height="160" />
                 <g className="panel" id="panel-cinese" transform="translate(540,220)">
                   <rect x="0" y="0" width="420" height="220" rx="16" className="glass glass-stroke"/>
                   <text x="20" y="44" className="item">Lingua Cinese</text>
                   <text x="20" y="84" className="caption">HSK, caratteri tradizionali</text>
-                  <text x="20" y="136" className="item" onClick={(e) => { e.stopPropagation(); /* TODO: azione */ }}>Milestones</text>
-                  <text x="20" y="176" className="item" onClick={(e) => { e.stopPropagation(); /* TODO: azione */ }}>Risorse</text>
+                  <text x="20" y="136" className="item">Milestones</text>
+                  <text x="20" y="176" className="item">Risorse</text>
                 </g>
               </g>
 
@@ -442,13 +453,13 @@ export default function Home() {
                      menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
                    }
                  }}>
-                <rect className="hit" x="500" y="100" width="300" height="200" />
+                <rect className="hit" x="640" y="240" width="260" height="160" />
                 <g className="panel" id="panel-quantum" transform="translate(920,240)">
                   <rect x="0" y="0" width="420" height="220" rx="16" className="glass glass-stroke"/>
                   <text x="20" y="44" className="item">Fisica Quantistica</text>
                   <text x="20" y="84" className="caption">Feynman, esperimenti mentali</text>
-                  <text x="20" y="136" className="item" onClick={(e) => { e.stopPropagation(); /* TODO: azione */ }}>Progetti</text>
-                  <text x="20" y="176" className="item" onClick={(e) => { e.stopPropagation(); /* TODO: azione */ }}>Letture</text>
+                  <text x="20" y="136" className="item">Progetti</text>
+                  <text x="20" y="176" className="item">Letture</text>
                 </g>
               </g>
 
@@ -468,13 +479,13 @@ export default function Home() {
                      menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
                    }
                  }}>
-                <rect className="hit" x="900" y="100" width="300" height="200" />
+                <rect className="hit" x="1020" y="240" width="260" height="160" />
                 <g className="panel" id="panel-geopolitica" transform="translate(1300,240)">
                   <rect x="0" y="0" width="420" height="220" rx="16" className="glass glass-stroke"/>
                   <text x="20" y="44" className="item">Geopolitica</text>
                   <text x="20" y="84" className="caption">Dinamiche globali</text>
-                  <text x="20" y="136" className="item" onClick={(e) => { e.stopPropagation(); /* TODO: azione */ }}>Analisi</text>
-                  <text x="20" y="176" className="item" onClick={(e) => { e.stopPropagation(); /* TODO: azione */ }}>Mappe</text>
+                  <text x="20" y="136" className="item">Analisi</text>
+                  <text x="20" y="176" className="item">Mappe</text>
                 </g>
               </g>
 
@@ -494,13 +505,13 @@ export default function Home() {
                      menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
                    }
                  }}>
-                <rect className="hit" x="300" y="400" width="300" height="200" />
+                <rect className="hit" x="260" y="520" width="260" height="160" />
                 <g className="panel" id="panel-storia" transform="translate(540,520)">
                   <rect x="0" y="0" width="420" height="220" rx="16" className="glass glass-stroke"/>
                   <text x="20" y="44" className="item">Storia Innovazione</text>
                   <text x="20" y="84" className="caption">Periodi chiave tecnologia</text>
-                  <text x="20" y="136" className="item" onClick={(e) => { e.stopPropagation(); /* TODO: azione */ }}>Timeline</text>
-                  <text x="20" y="176" className="item" onClick={(e) => { e.stopPropagation(); /* TODO: azione */ }}>Personaggi</text>
+                  <text x="20" y="136" className="item">Timeline</text>
+                  <text x="20" y="176" className="item">Personaggi</text>
                 </g>
               </g>
             </svg>
