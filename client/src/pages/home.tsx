@@ -24,25 +24,44 @@ import imagine_investimenti from '@assets/imagine_investimenti.png';
 import imagine_ia from '@assets/imagine_ia.png';
 import imagine_hobby from '@assets/imagine_hobby.png';
 
-// HobbyButton Component
-function HobbyButton({ id, label, content }: { id: string; label: string; content: string }) {
+// HobbyButton Component - Menu a tendina migliorato
+function HobbyButton({ id, label, content, details }: { 
+  id: string; 
+  label: string; 
+  content: string; 
+  details?: string[];
+}) {
   const [isOpen, setIsOpen] = useState(false);
   
   return (
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full glass glass-hover p-md rounded-lg border-2 border-white border-opacity-30 text-neutral-wheat dark:text-white font-semibold transition-all duration-200 hover:border-opacity-60"
+        className="w-full glass glass-hover p-md rounded-lg border-2 border-white border-opacity-30 text-neutral-wheat dark:text-white font-semibold transition-all duration-200 hover:border-opacity-60 flex items-center justify-between"
         data-testid={`button-${id}`}
       >
-        {label}
+        <span>{label}</span>
+        <span className={`transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}>
+          ▼
+        </span>
       </button>
       
       {isOpen && (
-        <div className="absolute top-full mt-sm left-0 right-0 z-50 glass rounded-lg p-md border border-white border-opacity-20">
-          <p className="text-sm text-neutral-wheat dark:text-white opacity-90">
-            {content}
-          </p>
+        <div className="absolute top-full mt-sm left-0 right-0 z-50 glass rounded-lg border border-white border-opacity-20 shadow-lg">
+          <div className="p-md">
+            <p className="text-sm text-neutral-wheat dark:text-white opacity-90 mb-sm">
+              {content}
+            </p>
+            {details && details.length > 0 && (
+              <div className="space-y-xs">
+                {details.map((detail, index) => (
+                  <div key={index} className="text-xs text-neutral-wheat dark:text-white opacity-80 pl-sm border-l-2 border-accent-red">
+                    • {detail}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       )}
     </div>
@@ -370,37 +389,165 @@ export default function Home() {
           isActive={currentSection === 'hobbies'}
         >
           <div className="space-y-lg">
-            {/* Background Image */}
+            {/* Interactive Image with Hotspots */}
             <div className="relative w-full max-w-4xl mx-auto mb-lg">
-              <img 
-                src={imagine_hobby} 
-                alt="Hobby background"
-                className="w-full h-auto rounded-lg border-2 border-white border-opacity-20"
+              <HobbyHotspots
+                src={imagine_hobby}
+                viewBoxW={1536}
+                viewBoxH={1024}
+                items={[
+                  {
+                    id: "chinese",
+                    label: "中文",
+                    x: 300,
+                    y: 200,
+                    w: 200,
+                    h: 80,
+                    preview: "Studio HSK, caratteri tradizionali e conversazione quotidiana. Obiettivo: raggiungere livello B1 entro fine anno. Attualmente studio 2 ore al giorno con app dedicate e conversazione con madrelingua."
+                  },
+                  {
+                    id: "physics",
+                    label: "⚛️ Fisica",
+                    x: 800,
+                    y: 150,
+                    w: 200,
+                    h: 80,
+                    preview: "Letture di Feynman, esperimenti mentali e comprensione dei principi della meccanica quantistica. Focus su entanglement, sovrapposizione e interpretazioni della meccanica quantistica."
+                  },
+                  {
+                    id: "geopolitics",
+                    label: "🌍 Geopolitica",
+                    x: 1000,
+                    y: 400,
+                    w: 200,
+                    h: 80,
+                    preview: "Analisi delle dinamiche globali, mercati internazionali e relazioni tra stati nel mondo moderno. Studio delle tensioni commerciali USA-Cina e impatti sull'economia europea."
+                  },
+                  {
+                    id: "innovation",
+                    label: "💡 Innovazione",
+                    x: 400,
+                    y: 600,
+                    w: 200,
+                    h: 80,
+                    preview: "Studio dei periodi chiave che hanno portato alle maggiori innovazioni tecnologiche dell'umanità. Dalla rivoluzione industriale all'era dell'informazione fino all'AI moderna."
+                  }
+                ]}
               />
             </div>
             
-            {/* Interactive Buttons */}
+            {/* Interactive Dropdown Buttons */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-md max-w-4xl mx-auto">
               <HobbyButton 
                 id="hobby-1"
                 label="1. Lingua Cinese"
                 content="Studio HSK, caratteri tradizionali e conversazione quotidiana. Obiettivo: raggiungere livello B1 entro fine anno."
+                details={[
+                  "HSK Livello 4 completato",
+                  "Studio caratteri tradizionali",
+                  "Pratica conversazione settimanale",
+                  "Lettura testi classici cinesi"
+                ]}
               />
               <HobbyButton 
                 id="hobby-2"
                 label="2. Fisica Quantistica"
                 content="Letture di Feynman, esperimenti mentali e comprensione dei principi della meccanica quantistica."
+                details={[
+                  "Letture: Feynman Lectures",
+                  "Principio di sovrapposizione",
+                  "Entanglement quantistico",
+                  "Interpretazione di Copenhagen"
+                ]}
               />
               <HobbyButton 
                 id="hobby-3"
                 label="3. Geopolitica"
                 content="Analisi delle dinamiche globali, mercati internazionali e relazioni tra stati nel mondo moderno."
+                details={[
+                  "Analisi mercati emergenti",
+                  "Relazioni USA-Cina",
+                  "Geopolitica energetica",
+                  "Dinamiche UE post-Brexit"
+                ]}
               />
               <HobbyButton 
                 id="hobby-4"
                 label="4. Storia dell'Innovazione"
                 content="Studio dei periodi chiave che hanno portato alle maggiori innovazioni tecnologiche dell'umanità."
+                details={[
+                  "Rivoluzione industriale",
+                  "Era dell'informazione",
+                  "Innovazioni rinascimentali",
+                  "Futuro dell'AI"
+                ]}
               />
+            </div>
+
+            {/* Menu a tendina aggiuntivi posizionati sull'immagine */}
+            <div className="relative w-full max-w-4xl mx-auto mt-xl">
+              <div className="absolute top-1/4 left-1/4 z-30">
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" className="glass glass-hover text-neutral-wheat dark:text-white border-2 border-white border-opacity-30 h-auto px-md py-sm">
+                      📚 Libri Preferiti
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent className="glass bg-white/10 backdrop-blur-md border-white/20">
+                    <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                      "Sapiens" - Yuval Noah Harari
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                      "Principia" - Isaac Newton
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                      "Art of War" - Sun Tzu
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
+
+              <div className="absolute top-1/2 right-1/4 z-30">
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" className="glass glass-hover text-neutral-wheat dark:text-white border-2 border-white border-opacity-30 h-auto px-md py-sm">
+                      🎯 Obiettivi 2024
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent className="glass bg-white/10 backdrop-blur-md border-white/20">
+                    <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                      HSK Livello B1 Cinese
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                      Completare Master Blockchain
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                      Pubblicare 3 progetti AI
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
+
+              <div className="absolute bottom-1/4 left-1/3 z-30">
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" className="glass glass-hover text-neutral-wheat dark:text-white border-2 border-white border-opacity-30 h-auto px-md py-sm">
+                      ⭐ Progetti Personali
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent className="glass bg-white/10 backdrop-blur-md border-white/20">
+                    <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                      Trading Bot Crypto
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                      App Studio Cinese
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="text-neutral-wheat dark:text-white hover:bg-white/20 cursor-pointer">
+                      Portfolio AI Analyzer
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
             </div>
           </div>
         </SectionContainer>
