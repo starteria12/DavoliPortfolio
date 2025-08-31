@@ -10,16 +10,18 @@ interface SectionContainerProps {
   children: ReactNode;
   isActive: boolean;
   hideHeader?: boolean;
+  transparentBackground?: boolean;
 }
 
-export function SectionContainer({ id, title, subtitle, children, isActive, hideHeader }: SectionContainerProps) {
+export function SectionContainer({ id, title, subtitle, children, isActive, hideHeader, transparentBackground }: SectionContainerProps) {
   const { navigateToSection, t } = usePortfolioState();
 
   return (
     <section
       id={id}
       className={cn(
-        'fixed top-0 left-0 w-full h-full bg-dark-brown dark:bg-bg-dark transition-all duration-[350ms] ease-in-out z-20 overflow-y-auto',
+        'fixed top-0 left-0 w-full h-full transition-all duration-[350ms] ease-in-out z-20 overflow-y-auto',
+        transparentBackground ? 'bg-transparent' : 'bg-dark-brown dark:bg-bg-dark',
         isActive ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-full pointer-events-none'
       )}
       role="main"

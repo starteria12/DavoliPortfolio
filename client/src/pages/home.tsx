@@ -55,6 +55,7 @@ export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
   const [imageError, setImageError] = useState(false);
   const [hobbyClickGuard, setHobbyClickGuard] = useState(false);
+  const [showHobbyContent, setShowHobbyContent] = useState(false);
 
   useEffect(() => {
     // Preload hero images
@@ -116,7 +117,11 @@ export default function Home() {
     if (currentSection === 'hobbies') {
       // blocca i click per evitare che il primo click "trapeli" e apra i menu
       setHobbyClickGuard(true);
-      const t = setTimeout(() => setHobbyClickGuard(false), 300);
+      setShowHobbyContent(false);
+      
+      // Mostra prima l'immagine hobby per 800ms, poi il contenuto
+      const showContentTimer = setTimeout(() => setShowHobbyContent(true), 800);
+      const clickGuardTimer = setTimeout(() => setHobbyClickGuard(false), 300);
 
       // chiudi pannelli eventualmente rimasti aperti da prima
       requestAnimationFrame(() => {
@@ -124,7 +129,12 @@ export default function Home() {
           .forEach(m => m.classList.remove('open'));
       });
 
-      return () => clearTimeout(t);
+      return () => {
+        clearTimeout(showContentTimer);
+        clearTimeout(clickGuardTimer);
+      };
+    } else {
+      setShowHobbyContent(false);
     }
   }, [currentSection]);
 
@@ -361,8 +371,11 @@ export default function Home() {
           subtitle={t.hobbiesSubtitle}
           isActive={currentSection === 'hobbies'}
           hideHeader={true}
+          transparentBackground={true}
         >
-          <div className="space-y-lg">
+          <div className={`space-y-lg transition-opacity duration-500 ${
+            showHobbyContent ? 'opacity-100' : 'opacity-0'
+          }`}>
             <div className="glass rounded-lg p-lg">
               <div className="text-accent-red font-semibold text-sm mb-sm">Cultura Orinetale</div>
               <h3 className="text-lg font-semibold mb-sm text-neutral-wheat dark:text-white">Giappone-Cina-Corea del Sudd</h3>
@@ -385,7 +398,7 @@ export default function Home() {
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-md mt-xl">
-              {['Fisica Quantistica', 'Geopolitica', 'Storia', 'Scacchi', 'Lettura'].map((hobby) => (
+              {[ ].map((hobby) => (
                 <div
                   key={hobby}
                   className="glass rounded-lg p-md text-center font-medium text-neutral-wheat dark:text-white transition-all duration-150 hover:translate-y-[-4px] hover:bg-opacity-25"
