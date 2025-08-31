@@ -350,9 +350,9 @@ export default function Home() {
                 <style>
                   {`
                     .hit {
-                      fill: rgba(255,255,255,0.15);
-                      stroke: rgba(255,255,255,0.5);
-                      stroke-width: 2;
+                      fill: rgba(255,255,255,0.3);
+                      stroke: rgba(255,255,255,0.8);
+                      stroke-width: 3;
                       cursor: pointer;
                       rx: 12; ry: 12;
                     }
@@ -416,7 +416,7 @@ export default function Home() {
                      menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
                    }
                  }}>
-                <rect className="hit" x="260" y="220" width="260" height="160" />
+                <rect className="hit" x="100" y="100" width="300" height="200" />
                 <g className="panel" id="panel-cinese" transform="translate(540,220)">
                   <rect x="0" y="0" width="420" height="220" rx="16" className="glass glass-stroke"/>
                   <text x="20" y="44" className="item">Lingua Cinese</text>
@@ -442,7 +442,7 @@ export default function Home() {
                      menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
                    }
                  }}>
-                <rect className="hit" x="640" y="240" width="260" height="160" />
+                <rect className="hit" x="500" y="100" width="300" height="200" />
                 <g className="panel" id="panel-quantum" transform="translate(920,240)">
                   <rect x="0" y="0" width="420" height="220" rx="16" className="glass glass-stroke"/>
                   <text x="20" y="44" className="item">Fisica Quantistica</text>
@@ -468,7 +468,7 @@ export default function Home() {
                      menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
                    }
                  }}>
-                <rect className="hit" x="1020" y="240" width="260" height="160" />
+                <rect className="hit" x="900" y="100" width="300" height="200" />
                 <g className="panel" id="panel-geopolitica" transform="translate(1300,240)">
                   <rect x="0" y="0" width="420" height="220" rx="16" className="glass glass-stroke"/>
                   <text x="20" y="44" className="item">Geopolitica</text>
@@ -494,7 +494,7 @@ export default function Home() {
                      menu.setAttribute('aria-expanded', menu.classList.contains('open').toString());
                    }
                  }}>
-                <rect className="hit" x="260" y="520" width="260" height="160" />
+                <rect className="hit" x="300" y="400" width="300" height="200" />
                 <g className="panel" id="panel-storia" transform="translate(540,520)">
                   <rect x="0" y="0" width="420" height="220" rx="16" className="glass glass-stroke"/>
                   <text x="20" y="44" className="item">Storia Innovazione</text>
