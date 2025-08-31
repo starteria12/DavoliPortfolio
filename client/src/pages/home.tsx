@@ -360,8 +360,8 @@ export default function Home() {
 <svg id="hobby-svg" viewBox="0 0 1920 1080" className="w-full h-auto block" role="img" aria-label="Hobby interattivi">
   <defs>
     <style>{`
-      /* Riquadri cliccabili: invisibili (niente velo sull'immagine) */
-      .hit { fill: transparent; stroke: transparent; cursor: pointer; rx: 12; ry: 12; }
+      /* Riquadri cliccabili: visibili con bordo e riempimento leggero */
+      .hit { fill: rgba(255, 255, 255, 0.1); stroke: rgba(255, 255, 255, 0.3); stroke-width: 2; cursor: pointer; rx: 12; ry: 12; }
       .menu:focus .hit, .menu:focus-visible .hit, .menu:hover .hit {
         stroke: rgba(34,197,94,.95); stroke-width: 3;
       }
