@@ -229,15 +229,12 @@ export default function Home() {
       )}
 
       {/* Hobby Scene SVG Hotspots */}
-      {currentBackground === 'hobby' && (
+      {currentBackground === 'hobby' && currentSection !== 'hobbies' && ( 
         <SVGHotspots
           src={getCurrentBackgroundImageSrc()}
           viewBox="0 0 1536 1024"
           zones={[
-            { id: "ferrari", label: "Vai alla scena Ferrari", x: 200, y: 150, w: 250, h: 180, onClick: () => changeBackground("ferrari") },
-            { id: "blockchain", label: "Vai alla scena Blockchain", x: 800, y: 300, w: 200, h: 150, onClick: () => changeBackground("blockchain") },
-            { id: "investments", label: "Vai alla scena Investimenti", x: 1200, y: 200, w: 280, h: 200, onClick: () => changeBackground("investimenti") },
-            { id: "ai", label: "Vai alla scena AI", x: 400, y: 700, w: 300, h: 180, onClick: () => changeBackground("ia") },
+            //...le altre scene, solo quando non sei già nella sezione hobby
           ]}
         />
       )}
@@ -360,24 +357,21 @@ export default function Home() {
 <svg id="hobby-svg" viewBox="0 0 1920 1080" className="w-full h-auto block" role="img" aria-label="Hobby interattivi">
   <defs>
     <style>{`
-      /* Riquadri cliccabili: visibili con bordo e riempimento leggero */
-      .hit { fill: rgba(255, 255, 255, 0.1); stroke: rgba(255, 255, 255, 0.3); stroke-width: 2; cursor: pointer; rx: 12; ry: 12; }
+      /* Rettangolo cliccabile: invisibile; feedback solo in hover/focus */
+      .hit { fill: transparent; stroke: transparent; cursor: pointer; rx:12; ry:12; }
       .menu:focus .hit, .menu:focus-visible .hit, .menu:hover .hit {
         stroke: rgba(34,197,94,.95); stroke-width: 3;
       }
-
-      /* Tendina: chiusa = invisibile; aperta = visibile */
+      /* Tendina: chiusa=invisibile, aperta=visibile */
       .panel { visibility: hidden; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
       .menu.open .panel { visibility: visible; opacity: 1; pointer-events: auto; }
-
-      /* Testi */
-      .item    { font: 500 18px/1.3 system-ui, Inter, sans-serif; fill: #e5e7eb; cursor: pointer; }
+      /* Testi e “vetro” */
+      .item { font: 500 18px/1.3 system-ui, Inter, sans-serif; fill: #e5e7eb; cursor: pointer; }
       .item:hover { fill: #34d399; }
       .caption { font: 400 14px/1.35 system-ui, Inter, sans-serif; fill: #94a3b8; }
-
-      /* Vetro leggero (se non hai già .glass/.glass-stroke nei CSS globali) */
       .glass { fill: rgba(17,25,40,0.55); }
       .glass-stroke { stroke: rgba(255,255,255,0.08); stroke-width: 1; }
+      
     `}</style>
   </defs>
 
@@ -388,16 +382,16 @@ export default function Home() {
   <g className="menu" id="menu-cinese" role="button" tabIndex={0}
      aria-label="Apri menu: Cinese" aria-expanded={false} aria-controls="panel-cinese"
      onClick={(e)=>{ const g = e.currentTarget as SVGGElement; g.classList.toggle('open'); }}
-     onKeyDown={(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); const g = e.currentTarget as SVGGElement; g.classList.toggle('open'); } }}>
+     onKeyDown={(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); (e.currentTarget as SVGGElement).classList.toggle('open'); } }}
     {/* riquadro cliccabile (invisibile) */}
     <rect className="hit" x={260} y={220} width={260} height={160} />
     {/* tendina (apre/chiude con .open) */}
-    <g className="panel" id="panel-cinese" transform="translate(540,220)">
+    <g className="panel" id="panel-cinese" transform="translate(540,220)" onClick={(e)=> e.stopPropagation()}>
       <rect x={0} y={0} width={420} height={220} rx={16} className="glass glass-stroke" />
-      <text x={20} y={44} className="item" onClick={(e)=>{ e.stopPropagation(); /* TODO: azione */ }}>Cinese</text>
-      <text x={20} y={84} className="caption">HSK, caratteri tradizionali</text>
-      <text x={20} y={136} className="item" onClick={(e)=>{ e.stopPropagation(); /* TODO */ }}>Milestones</text>
-      <text x={20} y={176} className="item" onClick={(e)=>{ e.stopPropagation(); /* TODO */ }}>Risorse</text>
+      <text x={20} y={44} className="item">Cinese</text>
+      <text x={20} y={84} className="caption">Testi in arrivo…</text>
+      <text x={20} y={136} className="item">Milestones</text>
+      <text x={20} y={176} className="item">Risorse</text>
     </g>
   </g>
 
