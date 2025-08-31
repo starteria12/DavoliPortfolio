@@ -24,49 +24,30 @@ import imagine_investimenti from '@assets/imagine_investimenti.png';
 import imagine_ia from '@assets/imagine_ia.png';
 import imagine_hobby from '@assets/imagine_hobby.png';
 
-// HobbyButton Component - Menu a tendina migliorato
-const HobbyButton = ({ id, label, content, details }: { 
-  id: string; 
-  label: string; 
-  content: string; 
-  details?: string[];
-}) => {
+// HobbyButton Component
+function HobbyButton({ id, label, content }: { id: string; label: string; content: string }) {
   const [isOpen, setIsOpen] = useState(false);
   
   return (
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full glass glass-hover p-md rounded-lg border-2 border-white border-opacity-30 text-neutral-wheat dark:text-white font-semibold transition-all duration-200 hover:border-opacity-60 flex items-center justify-between"
+        className="w-full glass glass-hover p-md rounded-lg border-2 border-white border-opacity-30 text-neutral-wheat dark:text-white font-semibold transition-all duration-200 hover:border-opacity-60"
         data-testid={`button-${id}`}
       >
-        <span>{label}</span>
-        <span className={`transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}>
-          ▼
-        </span>
+        {label}
       </button>
       
       {isOpen && (
-        <div className="absolute top-full mt-sm left-0 right-0 z-50 glass rounded-lg border border-white border-opacity-20 shadow-lg">
-          <div className="p-md">
-            <p className="text-sm text-neutral-wheat dark:text-white opacity-90 mb-sm">
-              {content}
-            </p>
-            {details && details.length > 0 && (
-              <div className="space-y-xs">
-                {details.map((detail, index) => (
-                  <div key={index} className="text-xs text-neutral-wheat dark:text-white opacity-80 pl-sm border-l-2 border-accent-red">
-                    • {detail}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+        <div className="absolute top-full mt-sm left-0 right-0 z-50 glass rounded-lg p-md border border-white border-opacity-20">
+          <p className="text-sm text-neutral-wheat dark:text-white opacity-90">
+            {content}
+          </p>
         </div>
       )}
     </div>
   );
-};
+}
 
 const projects = [
   {
