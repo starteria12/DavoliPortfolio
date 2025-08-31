@@ -56,6 +56,7 @@ export default function Home() {
   const [imageError, setImageError] = useState(false);
   const [hobbyClickGuard, setHobbyClickGuard] = useState(false);
   const [showHobbyContent, setShowHobbyContent] = useState(false);
+  const [expandedHobby, setExpandedHobby] = useState<string | null>(null);
 
   useEffect(() => {
     // Preload hero images
@@ -376,36 +377,71 @@ export default function Home() {
           <div className={`space-y-lg transition-opacity duration-500 ${
             showHobbyContent ? 'opacity-100' : 'opacity-0'
           }`}>
-            <div className="glass rounded-lg p-lg">
-              <div className="text-accent-red font-semibold text-sm mb-sm">Cultura Orinetale</div>
-              <h3 className="text-lg font-semibold mb-sm text-neutral-wheat dark:text-white">Giappone-Cina-Corea del Sudd</h3>
-              <p className="text-neutral-wheat dark:text-white opacity-90">Grande appassionato della loro cultura,usi e tradizioni. Conoscenza minima della scrittura cinese in cui sto migliorando</p>
+            {/* Cultura Orientale */}
+            <div 
+              className={`glass rounded-lg cursor-pointer transition-all duration-300 hover:bg-opacity-30 ${
+                expandedHobby === 'cultura' ? 'p-lg' : 'p-md'
+              }`}
+              onClick={() => setExpandedHobby(expandedHobby === 'cultura' ? null : 'cultura')}
+              data-testid="card-hobby-cultura"
+            >
+              <div className="text-accent-red font-semibold text-sm mb-sm">Cultura Orientale</div>
+              <h3 className="text-lg font-semibold mb-sm text-neutral-wheat dark:text-white">
+                {expandedHobby === 'cultura' ? 'Giappone-Cina-Corea del Sud' : 'Giappone-Cina-Corea...'}
+              </h3>
+              <div className={`overflow-hidden transition-all duration-300 ${
+                expandedHobby === 'cultura' ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+              }`}>
+                <p className="text-neutral-wheat dark:text-white opacity-90 mt-sm">
+                  Grande appassionato della loro cultura, usi e tradizioni. Conoscenza minima della scrittura cinese in cui sto migliorando. Studio continuo della filosofia orientale e delle pratiche meditative.
+                </p>
+              </div>
             </div>
 
-            <div className="glass rounded-lg p-lg">
+            {/* Fisica Quantistica */}
+            <div 
+              className={`glass rounded-lg cursor-pointer transition-all duration-300 hover:bg-opacity-30 ${
+                expandedHobby === 'fisica' ? 'p-lg' : 'p-md'
+              }`}
+              onClick={() => setExpandedHobby(expandedHobby === 'fisica' ? null : 'fisica')}
+              data-testid="card-hobby-fisica"
+            >
               <div className="text-accent-red font-semibold text-sm mb-sm">Fisica Quantistica</div>
-              <h3 className="text-lg font-semibold mb-sm text-neutral-wheat dark:text-white">Ricerca e Approfondimento</h3>
-              <p className="text-neutral-wheat dark:text-white opacity-90">
-                Esplorazione dei principi fondamentali della meccanica quantistica, 
-                computazione quantistica e le sue applicazioni future nella tecnologia.
-              </p>
+              <h3 className="text-lg font-semibold mb-sm text-neutral-wheat dark:text-white">
+                {expandedHobby === 'fisica' ? 'Ricerca e Approfondimento' : 'Ricerca e...'}
+              </h3>
+              <div className={`overflow-hidden transition-all duration-300 ${
+                expandedHobby === 'fisica' ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+              }`}>
+                <p className="text-neutral-wheat dark:text-white opacity-90 mt-sm">
+                  Esplorazione dei principi fondamentali della meccanica quantistica, 
+                  computazione quantistica e le sue applicazioni future nella tecnologia. 
+                  Studio degli algoritmi quantistici e delle loro implicazioni per l'intelligenza artificiale.
+                </p>
+              </div>
             </div>
 
-            <div className="glass rounded-lg p-lg">
+            {/* Geopolitica & Storia */}
+            <div 
+              className={`glass rounded-lg cursor-pointer transition-all duration-300 hover:bg-opacity-30 ${
+                expandedHobby === 'geopolitica' ? 'p-lg' : 'p-md'
+              }`}
+              onClick={() => setExpandedHobby(expandedHobby === 'geopolitica' ? null : 'geopolitica')}
+              data-testid="card-hobby-geopolitica"
+            >
               <div className="text-accent-red font-semibold text-sm mb-sm">Geopolitica & Storia</div>
-              <h3 className="text-lg font-semibold mb-sm text-neutral-wheat dark:text-white">Analisi Contemporanea</h3>
-              <p className="text-neutral-wheat dark:text-white opacity-90">Studio delle dinamiche geopolitiche globali e analisi storica per comprendere i trend economici e sociali contemporanei. Ciò mi da la possibilità di comprendere quello che mi circonda e capire il perché di determinate azioni e le loro conseguenze.</p>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-md mt-xl">
-              {[ ].map((hobby) => (
-                <div
-                  key={hobby}
-                  className="glass rounded-lg p-md text-center font-medium text-neutral-wheat dark:text-white transition-all duration-150 hover:translate-y-[-4px] hover:bg-opacity-25"
-                >
-                  {hobby}
-                </div>
-              ))}
+              <h3 className="text-lg font-semibold mb-sm text-neutral-wheat dark:text-white">
+                {expandedHobby === 'geopolitica' ? 'Analisi Contemporanea' : 'Analisi...'}
+              </h3>
+              <div className={`overflow-hidden transition-all duration-300 ${
+                expandedHobby === 'geopolitica' ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+              }`}>
+                <p className="text-neutral-wheat dark:text-white opacity-90 mt-sm">
+                  Studio delle dinamiche geopolitiche globali e analisi storica per comprendere i trend economici e sociali contemporanei. 
+                  Ciò mi dà la possibilità di comprendere quello che mi circonda e capire il perché di determinate azioni e le loro conseguenze.
+                  Approfondimento delle relazioni internazionali e dei meccanismi che guidano le decisioni politiche globali.
+                </p>
+              </div>
             </div>
           </div>
         </SectionContainer>
