@@ -353,25 +353,25 @@ export default function Home() {
                 id: "hobby-1", 
                 label: "1", 
                 x: 200, y: 150, w: 100, h: 100, 
-                preview: "" 
+                preview: "Lingua Cinese - Studio HSK, caratteri tradizionali e conversazione quotidiana. Obiettivo: raggiungere livello B1 entro fine anno." 
               },
               { 
                 id: "hobby-2", 
                 label: "2", 
                 x: 400, y: 150, w: 100, h: 100, 
-                preview: "" 
+                preview: "Fisica Quantistica - Letture di Feynman, esperimenti mentali e comprensione dei principi della meccanica quantistica." 
               },
               { 
                 id: "hobby-3", 
                 label: "3", 
                 x: 600, y: 150, w: 100, h: 100, 
-                preview: "" 
+                preview: "Geopolitica - Analisi delle dinamiche globali, mercati internazionali e relazioni tra stati nel mondo moderno." 
               },
               { 
                 id: "hobby-4", 
                 label: "4", 
                 x: 800, y: 150, w: 100, h: 100, 
-                preview: "" 
+                preview: "Storia dell'Innovazione - Studio dei periodi chiave che hanno portato alle maggiori innovazioni tecnologiche dell'umanità." 
               },
             ]}
           />
