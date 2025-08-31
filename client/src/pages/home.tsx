@@ -410,26 +410,6 @@ export default function Home() {
                 }
               }}
             >
-
-      
-      // se clicchi fuori da un .menu → chiudi tutto
-      if (!(e.target as Element).closest('.menu')) {
-        document.querySelectorAll('#hobby-svg .menu.open').forEach((m) => {
-          m.classList.remove('open');
-          (m as SVGGElement).setAttribute('aria-expanded', 'false');
-        });
-      }
-    }}
-    onKeyDown={(e) => {
-      // ESC chiude tutto
-      if (e.key === 'Escape') {
-        document.querySelectorAll('#hobby-svg .menu.open').forEach((m) => {
-          m.classList.remove('open');
-          (m as SVGGElement).setAttribute('aria-expanded', 'false');
-        });
-      }
-    }}
-  >
   <defs>
     <style>{`
       /* Rettangolo cliccabile: invisibile; feedback solo in hover/focus */
