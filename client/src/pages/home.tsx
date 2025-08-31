@@ -530,6 +530,19 @@ export default function Home() {
               </g>
             </svg>
           </div>
+
+          {/* Riquadri informativi stile Ferrari */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-md mt-xl max-w-4xl mx-auto">
+            {['Studio Quotidiano', 'Ricerca Teorica', 'Analisi Globale', 'Timeline Storica'].map((skill) => (
+              <div
+                key={skill}
+                className="glass rounded-lg p-md text-center font-medium text-neutral-wheat dark:text-white transition-all duration-150 hover:translate-y-[-4px] hover:bg-opacity-25"
+                data-testid={`skill-${skill.toLowerCase().replace(' ', '-')}`}
+              >
+                {skill}
+              </div>
+            ))}
+          </div>
         </SectionContainer>
 
         {/* Investments Section */}
