@@ -12,6 +12,7 @@ type Props = {
   /** Altezza dell'immagine per il viewBox SVG. */
   imageHeight?: number;
   className?: string;
+  dimmed?: boolean  
 };
 
 export default function HeroBackground({
@@ -42,7 +43,7 @@ export default function HeroBackground({
         decoding="async"
         loading="eager"
       />
-      
+
     </div>
   );
 }

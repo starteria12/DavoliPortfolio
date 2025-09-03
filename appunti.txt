@@ -4,3 +4,11 @@ name: immagine ferrari image_ferrari
 name: immagine borsa imagine_investimenti
 name: immagine ia imagine_ia
 name immagine hobby imagine-hobby
+
+
+
+cose da fare: 
+-collegare la sezione contatti a qualcosa
+-traduzione sito
+-visivo svg
+-background blockchain
