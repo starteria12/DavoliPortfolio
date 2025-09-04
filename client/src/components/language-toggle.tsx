@@ -1,10 +1,11 @@
-import React from 'react';
 import { Button } from '@/components/ui/button';
-import { usePortfolioState } from '@/hooks/use-portfolio-state';
-
-export function LanguageToggle() {
-  const { t, currentLanguage, toggleLanguage } = usePortfolioState();
-
+export function LanguageToggle({ 
+  currentLanguage, 
+  toggleLanguage 
+}: { 
+  currentLanguage: string;
+  toggleLanguage: () => void;
+}) {
   return (
     <Button
       variant="ghost"

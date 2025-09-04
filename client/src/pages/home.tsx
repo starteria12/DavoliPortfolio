@@ -48,13 +48,17 @@ export default function Home() {
   // Usa SOLO le variabili da usePortfolioState - non ridefinire
   const { 
     currentSection, 
-    currentBackground, 
+    currentBackground,
+    currentLanguage,
     t, 
     navigateToSection, 
     changeBackground, 
     resetToHome,
-    showWelcome 
+    showWelcome,
+    toggleLanguage
   } = usePortfolioState();
+  useEffect(() => {
+  }, [currentLanguage, t]);
 
   const [isLoading, setIsLoading] = useState(true);
   const [imageError, setImageError] = useState(false);
@@ -209,7 +213,6 @@ export default function Home() {
     }
     return getCurrentBackgroundImage();
   };
-
   return (
     <>
       {/* Loading Screen */}
@@ -217,13 +220,24 @@ export default function Home() {
         <div className="fixed inset-0 bg-dark-brown dark:bg-bg-dark flex items-center justify-center z-[1000] transition-opacity duration-[350ms]">
           <div className="text-center text-neutral-wheat dark:text-white">
             <div className="text-4xl mb-4">🤖</div>
-            <div>Caricamento Portfolio...</div>
+            <div>{t.loadingPortfolio}</div> {/* Ora tradotto! */}
           </div>
         </div>
       )}
 
       {/* Hero Background */}
       <HeroBackground src={getCurrentBackgroundImageSrc()} withBlurFill />
+
+      {/* ... tutto il resto del tuo codice originale ... */}
+
+      {/* Header Controls con il pulsante lingua funzionante */}
+      <div className="fixed top-lg right-lg flex gap-sm z-[100]">
+        <LanguageToggle 
+          currentLanguage={currentLanguage}
+          toggleLanguage={toggleLanguage}
+        />
+        <HelpButton onShowWelcome={showWelcome} />
+      </div>
 
       {/* Hotspots della HOME */}
       {currentBackground === 'home' && (
@@ -402,7 +416,6 @@ export default function Home() {
         </Button>
       </div>
       <div className="fixed top-lg right-lg flex gap-sm z-[100]">
-        <LanguageToggle />
         <HelpButton onShowWelcome={showWelcome} />
       </div>
 

@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect,useMemo } from 'react';
+import { useState, useCallback, useEffect,useMemo, } from 'react';
 import { translations, type Language } from '@/lib/translations';
 
 
@@ -22,8 +22,7 @@ export function usePortfolioState() {
     currentBackground: 'home',
     isTransitioning: false,
   });
-
-  const [showWelcomePopup, setShowWelcomePopup] = useState(false);
+  const [renderCounter, setRenderCounter] = useState(0);
 
   // Get current translations
   const t = useMemo(() => translations[state.currentLanguage], [state.currentLanguage]);
@@ -53,18 +52,15 @@ export function usePortfolioState() {
 
   // Toggle language
   const toggleLanguage = useCallback(() => {
-    console.log('Current language:', state.currentLanguage); // Debug
-    setState(prev => ({
-      ...prev,
-      currentLanguage: prev.currentLanguage === 'it' ? 'en' : 'it'
-    }));
-
-    // Save preference to localStorage
-    const newLang = state.currentLanguage === 'it' ? 'en' : 'it';
-    console.log('New language:', newLang); // Debug
-    localStorage.setItem('preferred-language', newLang);
-  }, [state.currentLanguage]);
-
+    setState(prev => {
+      const newLang = prev.currentLanguage === 'it' ? 'en' : 'it';
+      localStorage.setItem('preferred-language', newLang);
+      return { ...prev, currentLanguage: newLang };
+    });
+    // Forza re-render
+    setRenderCounter(c => c + 1);
+  }, []);
+  const [showWelcomePopup, setShowWelcomePopup] = useState(false);
   // Toggle theme
   const toggleTheme = useCallback(() => {
     setState(prev => ({
@@ -159,5 +155,6 @@ export function usePortfolioState() {
     changeBackground,
     resetToHome,
     showWelcome,
+    currentLanguage: state.currentLanguage,
   };
 }
