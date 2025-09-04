@@ -1,5 +1,5 @@
 // src/pages/Home.tsx
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { SectionContainer } from '@/components/section-container';
 import { LanguageToggle } from '@/components/language-toggle';
 import { Button } from '@/components/ui/button';
@@ -68,90 +68,81 @@ export default function Home() {
   } | null>(null);
 
   // Definizione delle zone per ogni sezione
-  const tutorialZones: HobbyZone[] = [
+   const getTutorialZones = (): HobbyZone[] => [
     {
       id: 'tutorial',
-      title: 'Tutorial',
-      lead: 'Come funziona?',
-      body: ['Per navigare dentro questo sito web devi interagire con i giusti oggetti, esattamente come hai appena fatto con questa lampada.'],
+      title: t.tutorialTitle,
+      lead: t.tutorialLead,
+      body: [t.tutorialBody],
       x: 250, y: 230, a: 200, b: 272,
       shape: 'pill',
     },
   ];
 
-  const blockchainZones: HobbyZone[] = [
+  const getBlockchainZones = (): HobbyZone[] => [
     {
       id: 'blockchain-info',
-      title: 'Blockchain & Crypto',
-      lead: 'Sommario',
-      body: [
-        "Credo che la blockchain sarà il futuro della tecnologia soprattutto per l'immagazzinamento dei dati e la loro sicurezza",
-        'Certificato MasterZ: https://www.xnft.one/x/616025021',  
-        'Account X: https://x.com/darkwol61228989',
-      ],
+      title: t.blockchainInfoTitle,
+      lead: t.blockchainInfoLead,
+      body: t.blockchainInfoBody,
       x: 330, y: 100, a: 350, b: 392,
       shape: 'pill',
     },
   ];
 
-  const ferrariZones: HobbyZone[] = [
+  const getFerrariZones = (): HobbyZone[] => [
     {
       id: 'ferrari-info',
-      title: 'Ferrari',
-      lead: 'Sommario',
-      body: ["Attualmente ricopro la posizione di operaio specializzato in trattamenti termici all'interno dell'azienda Ferrari s.p.a a Maranello. Ricopro questa posizione a partire dal 4/9/2023. Qui ho avuto modo di interfacciarmi con una grande moltitudine di persone e situazioni. Ho migliorato ulteriormente il mio management poiché, facendo anche il turno notturno, sono da solo per tutta la notte. Insieme a me ho un team di un paio di persone che, quando necessario, bisogna organizzarsi per portare a termine il compito e queste responsabilità, quando sono di turno, ricadono spesso su di me."],
+      title: t.ferrariInfoTitle,
+      lead: t.ferrariInfoLead,
+      body: t.ferrariInfoBody,
       x: 220, y: 420, a: 620, b: 432,
       shape: 'pill',
     },
   ];
 
-  const investimentiZones: HobbyZone[] = [
+
+  const getInvestimentiZones = (): HobbyZone[] => [
     {
       id: 'investimenti-info',
-      title: 'Finanza & Investimenti',
-      lead: 'Parte',
-      body: [
-        'La base della nostra attuale società, impossibile da ignorare.',
-        'Link per visualizzare il sommario del mio portafoglio:'
-      ],
+      title: t.investimentiInfoTitle,
+      lead: t.investimentiInfoLead,
+      body: t.investimentiInfoBody,
       x: 20, y: 30, a: 720, b: 272,
       shape: 'pill',
     },
   ];
 
-  const iaZones: HobbyZone[] = [
+  const getIaZones = (): HobbyZone[] => [
     {
-      id: 'ia-info',
-      title: 'IA',
-      lead: 'Sommario',
-      body: [
-        "Questo web portfolio è l'esempio perfetto di quanto questo settore ora sia forte. Io non ho mai programmato ma con un corso base incluso nel mio percorso Web 3 Tech Manager, l'uso di ChatGPT e Replit, sono stato in grado di creare questo progetto in due settimane. Questo è solo il primo di tanti e sarà sempre più facile e veloce. Per il resto seguo questo settore da un anno e rimango costantemente aggiornato su come si evolve, conosco moltissimi altri progetti come Replit (Lovable, Bolt, Cursor, Visual Studio Code) e di molti altri settori.",
-        "In grande attesa della AGI, sempre se saremo in grado di arrivarci (c'è un grosso problema di coscienza e di allineamento - caso di blackmail in Anthropic maggio 2025)"
-      ],
+      id: 'Ia-info',
+      title: t.iaInfoTitle,
+      lead: t.iaInfoLead,
+      body: t.iaInfoBody,
       x: 540, y: 120, a: 300, b: 762,
       shape: 'pill',
     },
   ];
-  const hobbyZones: HobbyZone[] = [
+  const getHobbyZones = (): HobbyZone[] => [
     {
       id: 'cultura',
-      title: 'Cultura Orientale',
-      lead: 'Giappone • Cina • Corea del Sud',
-      body: ['Grande appassionato della loro cultura, usi e tradizioni. Conoscenza minima della scrittura cinese in cui sto migliorando. Studio continuo della filosofia orientale e delle pratiche meditative.'],
+      title: t.culturaTitle,
+      lead: t.culturaLead,
+      body: t.culturaBody,
       x: 20, y: 180, a: 250, b: 202, shape: 'pill',
     },
     {
       id: 'fisica',
-      title: 'Fisica Quantistica',
-      lead: 'Ricerca e approfondimento',
-      body: ['Esplorazione dei principi della meccanica quantistica e computazione quantistica. Studio degli algoritmi quantistici e delle implicazioni per l\'IA.'],
+      title: t.fisicaTitle,
+      lead: t.fisicaLead,
+      body: t.fisicaBody,
       x: 1030, y: 80, a: 160, b: 350, shape: 'rounded',
     },
     {
       id: 'geopolitica',
-      title: 'Geopolitica & Storia',
-      lead: 'Analisi contemporanea',
-      body: ['Studio delle dinamiche geopolitiche globali e analisi storica per comprendere i trend economici e sociali. Relazioni internazionali e meccanismi delle decisioni politiche.'],
+      title: t.geopoliticaTitle,
+      lead: t.geopoliticaLead,
+      body: t.geopoliticaBody,
       x: 1200, y: 440, a: 170, b: 184, shape: 'hexagon',
     },
   ];
@@ -270,8 +261,8 @@ export default function Home() {
             className="z-30"
             passthrough={false}
             expanded={expandedCard?.zoneId}
-            onExpand={(zoneId) => handleCardExpand(zoneId, tutorialZones)}
-            zones={tutorialZones}
+            onExpand={(zoneId) => handleCardExpand(zoneId, getTutorialZones())}
+            zones={getTutorialZones()}
           />
         </>
       )}
@@ -294,8 +285,8 @@ export default function Home() {
             className="z-20"
             passthrough={false}
             expanded={expandedCard?.zoneId}          
-            onExpand={(zoneId) => handleCardExpand(zoneId, blockchainZones)}
-            zones={blockchainZones}
+            onExpand={(zoneId) => handleCardExpand(zoneId, getBlockchainZones())}
+            zones={getBlockchainZones()}
           />
         </>
       )}
@@ -317,8 +308,8 @@ export default function Home() {
             className="z-20"
             passthrough={false}
             expanded={expandedCard?.zoneId}          
-            onExpand={(zoneId) => handleCardExpand(zoneId, ferrariZones)}
-            zones={ferrariZones}
+            onExpand={(zoneId) => handleCardExpand(zoneId, getFerrariZones())}
+            zones={getFerrariZones()}
           />
         </>
       )}
@@ -339,8 +330,8 @@ export default function Home() {
             viewBox="0 0 1536 1024"  
             className="z-20"
             passthrough={false}
-            onExpand={(zoneId) => handleCardExpand(zoneId, investimentiZones)}
-            zones={investimentiZones}
+            onExpand={(zoneId) => handleCardExpand(zoneId, getInvestimentiZones())}
+            zones={getInvestimentiZones()}
           />
         </>
       )}
@@ -361,8 +352,8 @@ export default function Home() {
             viewBox="0 0 1536 1024"  
             className="z-20"
             passthrough={false}
-            onExpand={(zoneId) => handleCardExpand(zoneId, iaZones)}
-            zones={iaZones}
+            onExpand={(zoneId) => handleCardExpand(zoneId, getIaZones())}
+            zones={getIaZones()}
           />
         </>
       )}
@@ -467,8 +458,8 @@ export default function Home() {
               src={getCurrentBackgroundImageSrc()}
               viewBox="0 0 1536 1024"
               expanded={expandedCard?.zoneId}
-              onExpand={(zoneId) => handleCardExpand(zoneId, hobbyZones)}
-              zones={hobbyZones}
+              onExpand={(zoneId) => handleCardExpand(zoneId, getHobbyZones())}
+              zones={getHobbyZones()}
             />
           )}
         </SectionContainer> 

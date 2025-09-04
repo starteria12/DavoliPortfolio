@@ -5,7 +5,7 @@ export interface Translation {
   welcomeTitle: string;
   welcomeHeadline: string;
   welcomeBody: string;
-
+  
   // Navigation
   homeButton: string;
   contactButton: string;
@@ -21,6 +21,37 @@ export interface Translation {
   blockchainSubtitle: string;
   contactTitle: string;
   contactSubtitle: string;
+
+  // Blockchain zone
+  blockchainInfoTitle: string;
+  blockchainInfoLead: string;
+  blockchainInfoBody: string[];
+
+  // Ferrari zone
+  ferrariInfoTitle: string;
+  ferrariInfoLead: string;
+  ferrariInfoBody: string[];
+
+  // Investimenti zone
+  investimentiInfoTitle: string;
+  investimentiInfoLead: string;
+  investimentiInfoBody: string[];
+
+  // IA zone
+  iaInfoTitle: string;
+  iaInfoLead: string;
+  iaInfoBody: string[];
+
+  // Hobby zones
+  culturaTitle: string;
+  culturaLead: string;
+  culturaBody: string[];
+  fisicaTitle: string;
+  fisicaLead: string;
+  fisicaBody: string[];
+  geopoliticaTitle: string;
+  geopoliticaLead: string;
+  geopoliticaBody: string[];
 
   // Loading
   loadingPortfolio: string;
@@ -64,6 +95,55 @@ export const translations: Record<Language, Translation> = {
     welcomeTitle: 'Benvenuto!',
     welcomeHeadline: 'Grazie per aver visitato il mio portfolio',
     welcomeBody: 'Qui trovi una panoramica dei miei progetti, investimenti e interessi. Usa i riquadri interattivi per esplorare. Per capire inizia col cliccare sulla lampada.',
+
+    // Tutorial zone
+    tutorialTitle: 'Tutorial',
+    tutorialLead: 'Come funziona?',
+    tutorialBody: 'Per navigare dentro questo sito web devi interagire con i giusti oggetti, esattamente come hai appena fatto con questa lampada.',
+
+    // Blockchain zone
+    blockchainInfoTitle: 'Blockchain & Crypto',
+    blockchainInfoLead: 'Sommario',
+    blockchainInfoBody: [
+      "Credo che la blockchain sarà il futuro della tecnologia soprattutto per l'immagazzinamento dei dati e la loro sicurezza",
+      'Certificato MasterZ: https://www.xnft.one/x/616025021',
+      'Account X: https://x.com/darkwol61228989',
+    ],
+
+    // Ferrari zone
+    ferrariInfoTitle: 'Ferrari',
+    ferrariInfoLead: 'Sommario',
+    ferrariInfoBody: ["Attualmente ricopro la posizione di operaio specializzato in trattamenti termici all'interno dell'azienda Ferrari s.p.a a Maranello. Ricopro questa posizione a partire dal 4/9/2023. Qui ho avuto modo di interfacciarmi con una grande moltitudine di persone e situazioni. Ho migliorato ulteriormente il mio management poiché, facendo anche il turno notturno, sono da solo per tutta la notte. Insieme a me ho un team di un paio di persone che, quando necessario, bisogna organizzarsi per portare a termine il compito e queste responsabilità, quando sono di turno, ricadono spesso su di me."],
+
+    // Investimenti zone
+    investimentiInfoTitle: 'Finanza & Investimenti',
+    investimentiInfoLead: 'Parte',
+    investimentiInfoBody: [
+      'La base della nostra attuale società, impossibile da ignorare.',
+      'Link per visualizzare il sommario del mio portafoglio:'
+    ],
+
+    // IA zone
+    iaInfoTitle: 'IA',
+    iaInfoLead: 'Sommario',
+    iaInfoBody: [
+      "Questo web portfolio è l'esempio perfetto di quanto questo settore ora sia forte. Io non ho mai programmato ma con un corso base incluso nel mio percorso Web 3 Tech Manager, l'uso di ChatGPT e Replit, sono stato in grado di creare questo progetto in due settimane. Questo è solo il primo di tanti e sarà sempre più facile e veloce. Per il resto seguo questo settore da un anno e rimango costantemente aggiornato su come si evolve, conosco moltissimi altri progetti come Replit (Lovable, Bolt, Cursor, Visual Studio Code) e di molti altri settori.",
+      "In grande attesa della AGI, sempre se saremo in grado di arrivarci (c'è un grosso problema di coscienza e di allineamento - caso di blackmail in Anthropic maggio 2025)"
+    ],
+
+    // Hobby zones
+    culturaTitle: 'Cultura Orientale',
+    culturaLead: 'Giappone • Cina • Corea del Sud',
+    culturaBody: ['Grande appassionato della loro cultura, usi e tradizioni. Conoscenza minima della scrittura cinese in cui sto migliorando. Studio continuo della filosofia orientale e delle pratiche meditative.'],
+
+    fisicaTitle: 'Fisica Quantistica',
+    fisicaLead: 'Ricerca e approfondimento',
+    fisicaBody: ['Esplorazione dei principi della meccanica quantistica e computazione quantistica. Studio degli algoritmi quantistici e delle implicazioni per l\'IA.'],
+
+    geopoliticaTitle: 'Geopolitica & Storia',
+    geopoliticaLead: 'Analisi contemporanea',
+    geopoliticaBody: ['Studio delle dinamiche geopolitiche globali e analisi storica per comprendere i trend economici e sociali. Relazioni internazionali e meccanismi delle decisioni politiche.'],
+
 
     // Navigation
     homeButton: 'Home',
@@ -123,6 +203,54 @@ export const translations: Record<Language, Translation> = {
     welcomeHeadline: 'Thanks for visiting my portfolio',
     welcomeBody: 'Here you can find an overview of my projects, investments and interests. Use the interactive boxes to explore. To understand, start by clicking on the lamp.',
 
+    // Tutorial zone
+      tutorialTitle: 'Tutorial',
+      tutorialLead: 'How does it work?',
+      tutorialBody: 'To navigate this website you need to interact with the right objects, exactly as you just did with this lamp.',
+
+    // Blockchain zone
+      blockchainInfoTitle: 'Blockchain & Crypto',
+      blockchainInfoLead: 'Summary',
+      blockchainInfoBody: [
+        "I believe blockchain will be the future of technology, especially for data storage and security",
+        'MasterZ Certificate: https://www.xnft.one/x/616025021',
+        'X Account: https://x.com/darkwol61228989',
+      ],
+
+      // Ferrari zone
+      ferrariInfoTitle: 'Ferrari',
+      ferrariInfoLead: 'Summary',
+      ferrariInfoBody: ["Currently working as a specialized heat treatment operator at Ferrari S.p.A in Maranello. I've held this position since September 4, 2023. Here I've had the opportunity to interface with a wide variety of people and situations. I've further improved my management skills, as working night shifts means I'm alone all night. With me, I have a small team that, when necessary, needs to organize to complete tasks, and these responsibilities often fall on me when I'm on shift."],
+
+      // Investimenti zone
+      investimentiInfoTitle: 'Finance & Investments',
+      investimentiInfoLead: 'Part',
+      investimentiInfoBody: [
+        'The foundation of our current society, impossible to ignore.',
+        'Link to view my portfolio summary:'
+      ],
+
+      // IA zone
+      iaInfoTitle: 'AI',
+      iaInfoLead: 'Summary',
+      iaInfoBody: [
+        "This web portfolio is the perfect example of how strong this sector is now. I've never programmed before, but with a basic course included in my Web 3 Tech Manager path, using ChatGPT and Replit, I was able to create this project in two weeks. This is just the first of many and it will become easier and faster. I've been following this sector for a year and stay constantly updated on how it evolves, I know many other projects like Replit (Lovable, Bolt, Cursor, Visual Studio Code) and from many other sectors.",
+        "Eagerly awaiting AGI, if we'll be able to achieve it (there's a big consciousness and alignment problem - Anthropic blackmail case May 2025)"
+      ],
+
+      // Hobby zones
+      culturaTitle: 'Eastern Culture',
+      culturaLead: 'Japan • China • South Korea',
+      culturaBody: ['Passionate about their culture, customs and traditions. Minimal knowledge of Chinese writing which I am improving. Continuous study of Eastern philosophy and meditative practices.'],
+
+      fisicaTitle: 'Quantum Physics',
+      fisicaLead: 'Research and exploration',
+      fisicaBody: ['Exploring the principles of quantum mechanics and quantum computing. Studying quantum algorithms and implications for AI.'],
+
+      geopoliticaTitle: 'Geopolitics & History',
+      geopoliticaLead: 'Contemporary analysis',
+      geopoliticaBody: ['Studying global geopolitical dynamics and historical analysis to understand economic and social trends. International relations and political decision-making mechanisms.'],
+    
     // Navigation
     homeButton: 'Home',
     contactButton: 'Contact',
@@ -174,4 +302,5 @@ export const translations: Record<Language, Translation> = {
     nfts: 'NFTs',
     smartContracts: 'Smart Contracts',
   },
+  
 };
