@@ -1,16 +1,16 @@
 // src/pages/Home.tsx
 import { useEffect, useState } from 'react';
 import { SectionContainer } from '@/components/section-container';
-import { ContactForm } from '@/components/contact-form';
-import { ThemeToggle } from '@/components/theme-toggle';
 import { LanguageToggle } from '@/components/language-toggle';
 import { Button } from '@/components/ui/button';
+import React from 'react';
 
 import { usePortfolioState } from '@/hooks/use-portfolio-state';
 import { WelcomePopup } from '@/components/welcome-popup';
 import HeroBackground from '@/components/HeroBackground';
 import SVGHotspots from '@/components/SVGHotspots';
 import HobbyHotspots, { HobbyZone } from '@/components/HobbyHotspots';
+import { HelpButton } from '@/components/help-button';
 
 import imagine_home from '@assets/home page_1756142821440.png';
 import imagine_blockchain from '@assets/imagine_blockchain_I_new.png';
@@ -45,7 +45,17 @@ function BodyContent({ body }: { body: string | string[] }) {
 }
 
 export default function Home() {
-  const { currentSection, currentBackground, t, navigateToSection, changeBackground, resetToHome } = usePortfolioState();
+  // Usa SOLO le variabili da usePortfolioState - non ridefinire
+  const { 
+    currentSection, 
+    currentBackground, 
+    t, 
+    navigateToSection, 
+    changeBackground, 
+    resetToHome,
+    showWelcome 
+  } = usePortfolioState();
+
   const [isLoading, setIsLoading] = useState(true);
   const [imageError, setImageError] = useState(false);
   const [expandedCard, setExpandedCard] = useState<{
@@ -390,21 +400,10 @@ export default function Home() {
         >
           🏠 1
         </Button>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => navigateToSection('contact')}
-          className="glass glass-hover text-neutral-wheat dark:text-white border-0 h-auto px-md py-sm"
-          aria-label="Contact"
-          data-testid="button-contact-quick"
-        >
-          📧 2
-        </Button>
       </div>
-
       <div className="fixed top-lg right-lg flex gap-sm z-[100]">
         <LanguageToggle />
-        <ThemeToggle />
+        <HelpButton onShowWelcome={showWelcome} />
       </div>
 
       {/* App Container */}
@@ -491,6 +490,7 @@ export default function Home() {
         </SectionContainer>
 
         {/* Blockchain Section */}
+        {/* Blockchain Section */}
         <SectionContainer id="blockchain" title={t.blockchainTitle} subtitle={t.blockchainSubtitle} isActive={currentSection === 'blockchain'}>
           <div className="space-y-lg">
             <div className="glass rounded-lg p-lg">
@@ -518,15 +518,10 @@ export default function Home() {
             </div>
           </div>
         </SectionContainer>
+        </div>
 
-        {/* Contact Section */}
-        <SectionContainer id="contact" title={t.contactTitle} subtitle={t.contactSubtitle} isActive={currentSection === 'contact'}>
-          <ContactForm />
-        </SectionContainer>
-      </div>
-
-      {/* Welcome Popup - Solo primo accesso */}
-      <WelcomePopup />
-    </>
-  );
-}
+        {/* Welcome Popup - Solo primo accesso */}
+        <WelcomePopup t={t} />
+        </>
+        );
+        }

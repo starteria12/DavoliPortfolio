@@ -1,125 +1,177 @@
+export type Language = 'it' | 'en';
+
 export interface Translation {
-  mainHeadline: string;
-  subHeadline: string;
-  robotTooltip: string;
-  ferrariTooltip: string;
-  investmentsTooltip: string;
-  blockchainTooltip: string;
-  chessTooltip: string;
-  contactTooltip: string;
-  contactText: string;
+  // Welcome popup
+  welcomeTitle: string;
+  welcomeHeadline: string;
+  welcomeBody: string;
+
+  // Navigation
+  homeButton: string;
+  contactButton: string;
+  helpButton: string;
   languageText: string;
-  aiProjectsTitle: string;
-  aiProjectsSubtitle: string;
+
+  // Section titles and subtitles
   ferrariTitle: string;
   ferrariSubtitle: string;
-  hobbiesTitle: string;
-  hobbiesSubtitle: string;
   investmentsTitle: string;
   investmentsSubtitle: string;
   blockchainTitle: string;
   blockchainSubtitle: string;
-  chineseProgressTitle: string;
-  otherInterestsTitle: string;
   contactTitle: string;
   contactSubtitle: string;
-  nameLabel: string;
-  emailLabel: string;
-  messageLabel: string;
-  submitText: string;
-  contactInfo: string;
-  themeText: string;
-  backToHome: string;
-  viewDetails: string;
-  sendingMessage: string;
-  messageSent: string;
-  required: string;
-  invalidEmail: string;
-  welcomeMessage: string;
-  okButton: string;
+
+  // Loading
+  loadingPortfolio: string;
+
+  // Actions
+  close: string;
+
+  // Content sections
+  heatTreatmentSpecialist: string;
+  materialsResearch: string;
+  investmentStrategy: string;
+  portfolioDiversified: string;
+  technologyAndAI: string;
+  blockchainMaster: string;
+  blockchainProjects: string;
+
+  // Skills and sectors
+  thermalTreatments: string;
+  metallurgy: string;
+  qualityControl: string;
+  innovation: string;
+  testing: string;
+  research: string;
+  globalETFs: string;
+  techStocks: string;
+  crypto: string;
+  greenEnergy: string;
+  healthcare: string;
+  realEstate: string;
+  ethereum: string;
+  solidity: string;
+  web3: string;
+  defi: string;
+  nfts: string;
+  smartContracts: string;
 }
 
-export const translations: Record<'it' | 'en', Translation> = {
+export const translations: Record<Language, Translation> = {
   it: {
-    mainHeadline: "Scopri Mattia Davoli",
-    subHeadline: "Imprenditore che costruisce AI ed esperienze interattive",
-    robotTooltip: "Progetti AI",
-    ferrariTooltip: "Ferrari",
-    investmentsTooltip: "Investimenti",
-    blockchainTooltip: "Blockchain",
-    chessTooltip: "Hobby",
-    contactTooltip: "Scrivimi",
-    contactText: "Contatti",
-    languageText: "🇮🇹 IT",
-    aiProjectsTitle: "Progetti AI & Blockchain",
-    aiProjectsSubtitle: "Innovazioni tecnologiche e soluzioni intelligenti",
-    ferrariTitle: "Esperienza in Ferrari",
-    ferrariSubtitle: "Specialista in trattamenti termici e innovazione materiali",
-    hobbiesTitle: "Passioni & Interessi",
-    hobbiesSubtitle: "Lingua cinese, fisica quantistica, geopolitica e storia",
-    investmentsTitle: "Investimenti & Trading",
-    investmentsSubtitle: "Analisi di mercato, strategie di investimento e portfolio management",
-    blockchainTitle: "Blockchain & Crypto",
-    blockchainSubtitle: "Tecnologie distribuite, smart contracts e certificazioni digitali",
-    chineseProgressTitle: "Progresso Cinese",
-    otherInterestsTitle: "Altri Interessi",
-    contactTitle: "Contatti",
-    contactSubtitle: "Collaboriamo insieme per creare qualcosa di straordinario",
-    nameLabel: "Nome",
-    emailLabel: "Email",
-    messageLabel: "Messaggio",
-    submitText: "Invia Messaggio",
-    contactInfo: "Oppure scrivimi direttamente a:",
-    themeText: "🌙",
-    backToHome: "Torna alla home",
-    viewDetails: "Vedi dettagli",
-    sendingMessage: "Invio in corso...",
-    messageSent: "Grazie per il messaggio! Ti risponderò presto.",
-    required: "Questo campo è richiesto",
-    invalidEmail: "Inserisci un'email valida",
-    welcomeMessage: "Welcome, find the button to interact with me, have fun.",
-    okButton: "OK"
-  },
-  en: {
-    mainHeadline: "Discover Mattia Davoli",
-    subHeadline: "Entrepreneur building AI & interactive experiences",
-    robotTooltip: "AI Projects",
-    ferrariTooltip: "Ferrari",
-    investmentsTooltip: "Investments",
-    blockchainTooltip: "Blockchain",
-    chessTooltip: "Hobbies",
-    contactTooltip: "Contact Me",
-    contactText: "Contact",
-    languageText: "🇬🇧 EN",
-    aiProjectsTitle: "AI & Blockchain Projects",
-    aiProjectsSubtitle: "Technological innovations and intelligent solutions",
-    ferrariTitle: "Ferrari Experience",
-    ferrariSubtitle: "Heat treatment specialist and materials innovation",
-    hobbiesTitle: "Passions & Interests",
-    hobbiesSubtitle: "Chinese language, quantum physics, geopolitics and history",
-    investmentsTitle: "Investments & Trading",
-    investmentsSubtitle: "Market analysis, investment strategies and portfolio management",
-    blockchainTitle: "Blockchain & Crypto",
-    blockchainSubtitle: "Distributed technologies, smart contracts and digital certifications",
-    chineseProgressTitle: "Chinese Progress",
-    otherInterestsTitle: "Other Interests",
-    contactTitle: "Contact",
-    contactSubtitle: "Let's collaborate to create something extraordinary",
-    nameLabel: "Name",
-    emailLabel: "Email",
-    messageLabel: "Message",
-    submitText: "Send Message",
-    contactInfo: "Or write me directly at:",
-    themeText: "🌙",
-    backToHome: "Back to Home",
-    viewDetails: "View Details",
-    sendingMessage: "Sending...",
-    messageSent: "Thank you for your message! I'll get back to you soon.",
-    required: "This field is required",
-    invalidEmail: "Please enter a valid email",
-    welcomeMessage: "Welcome, find the button to interact with me, have fun.",
-    okButton: "OK"
-  }
-};
+    // Welcome popup
+    welcomeTitle: 'Benvenuto!',
+    welcomeHeadline: 'Grazie per aver visitato il mio portfolio',
+    welcomeBody: 'Qui trovi una panoramica dei miei progetti, investimenti e interessi. Usa i riquadri interattivi per esplorare. Per capire inizia col cliccare sulla lampada.',
 
-export type Language = keyof typeof translations;
+    // Navigation
+    homeButton: 'Home',
+    contactButton: 'Contatti',
+    helpButton: 'Aiuto',
+    languageText: 'ITA',
+
+    // Section titles and subtitles
+    ferrariTitle: 'Ferrari',
+    ferrariSubtitle: 'Esperienza professionale',
+    investmentsTitle: 'Investimenti',
+    investmentsSubtitle: 'Strategia e portfolio',
+    blockchainTitle: 'Blockchain',
+    blockchainSubtitle: 'Tecnologie decentralizzate',
+    contactTitle: 'Contatti',
+    contactSubtitle: 'Parliamo insieme',
+
+    // Loading
+    loadingPortfolio: 'Caricamento Portfolio...',
+
+    // Actions
+    close: 'Chiudi',
+
+    // Content sections
+    heatTreatmentSpecialist: 'Specialista Trattamenti Termici',
+    materialsResearch: 'Ricerca sui Materiali',
+    investmentStrategy: 'Strategia di Investimento',
+    portfolioDiversified: 'Portfolio Diversificato',
+    technologyAndAI: 'Tecnologia & IA',
+    blockchainMaster: 'Master in Blockchain',
+    blockchainProjects: 'Progetti Blockchain',
+
+    // Skills and sectors
+    thermalTreatments: 'Trattamenti Termici',
+    metallurgy: 'Metallurgia',
+    qualityControl: 'Controllo Qualità',
+    innovation: 'Innovazione',
+    testing: 'Testing',
+    research: 'R&D',
+    globalETFs: 'ETF Globali',
+    techStocks: 'Tech Stocks',
+    crypto: 'Crypto',
+    greenEnergy: 'Green Energy',
+    healthcare: 'Healthcare',
+    realEstate: 'Real Estate',
+    ethereum: 'Ethereum',
+    solidity: 'Solidity',
+    web3: 'Web3.js',
+    defi: 'DeFi',
+    nfts: 'NFTs',
+    smartContracts: 'Smart Contracts',
+  },
+
+  en: {
+    // Welcome popup
+    welcomeTitle: 'Welcome!',
+    welcomeHeadline: 'Thanks for visiting my portfolio',
+    welcomeBody: 'Here you can find an overview of my projects, investments and interests. Use the interactive boxes to explore. To understand, start by clicking on the lamp.',
+
+    // Navigation
+    homeButton: 'Home',
+    contactButton: 'Contact',
+    helpButton: 'Help',
+    languageText: 'ENG',
+
+    // Section titles and subtitles
+    ferrariTitle: 'Ferrari',
+    ferrariSubtitle: 'Professional experience',
+    investmentsTitle: 'Investments',
+    investmentsSubtitle: 'Strategy and portfolio',
+    blockchainTitle: 'Blockchain',
+    blockchainSubtitle: 'Decentralized technologies',
+    contactTitle: 'Contact',
+    contactSubtitle: 'Let\'s talk',
+
+    // Loading
+    loadingPortfolio: 'Loading Portfolio...',
+
+    // Actions
+    close: 'Close',
+
+    // Content sections
+    heatTreatmentSpecialist: 'Heat Treatment Specialist',
+    materialsResearch: 'Materials Research',
+    investmentStrategy: 'Investment Strategy',
+    portfolioDiversified: 'Diversified Portfolio',
+    technologyAndAI: 'Technology & AI',
+    blockchainMaster: 'Blockchain Master',
+    blockchainProjects: 'Blockchain Projects',
+
+    // Skills and sectors
+    thermalTreatments: 'Thermal Treatments',
+    metallurgy: 'Metallurgy',
+    qualityControl: 'Quality Control',
+    innovation: 'Innovation',
+    testing: 'Testing',
+    research: 'R&D',
+    globalETFs: 'Global ETFs',
+    techStocks: 'Tech Stocks',
+    crypto: 'Crypto',
+    greenEnergy: 'Green Energy',
+    healthcare: 'Healthcare',
+    realEstate: 'Real Estate',
+    ethereum: 'Ethereum',
+    solidity: 'Solidity',
+    web3: 'Web3.js',
+    defi: 'DeFi',
+    nfts: 'NFTs',
+    smartContracts: 'Smart Contracts',
+  },
+};

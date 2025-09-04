@@ -1,8 +1,9 @@
+import React from 'react';
 import { Button } from '@/components/ui/button';
 import { usePortfolioState } from '@/hooks/use-portfolio-state';
 
 export function LanguageToggle() {
-  const { t, toggleLanguage } = usePortfolioState();
+  const { t, currentLanguage, toggleLanguage } = usePortfolioState();
 
   return (
     <Button
@@ -13,7 +14,7 @@ export function LanguageToggle() {
       aria-label="Toggle language"
       data-testid="button-language-toggle"
     >
-      <span>{t.languageText} 3</span>
+      {currentLanguage?.toUpperCase() || 'IT'}
     </Button>
   );
 }

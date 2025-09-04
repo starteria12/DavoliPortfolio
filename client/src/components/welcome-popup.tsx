@@ -4,9 +4,8 @@ import { usePortfolioState } from '@/hooks/use-portfolio-state';
 
 const WELCOME_SHOWN_KEY = 'mattia-portfolio-welcome-shown';
 
-export function WelcomePopup() {
+export function WelcomePopup({ t }: { t?: Translation }) {
   const [isVisible, setIsVisible] = useState(false);
-  const { t } = usePortfolioState();
 
   // Primo accesso: mostra se non ancora visto
   useEffect(() => {

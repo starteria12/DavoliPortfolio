@@ -1,7 +1,8 @@
-import { useState, useCallback, useEffect } from 'react';
-import { translations, type Language, type Translation } from '@/lib/translations';
+import { useState, useCallback, useEffect,useMemo } from 'react';
+import { translations, type Language } from '@/lib/translations';
 
-export type Section = 'home' | 'ai-projects' | 'ferrari-work' | 'investments' | 'blockchain' | 'hobbies' | 'contact';
+
+export type Section = 'home' | 'ai-projects' | 'ferrari-work' | 'investments' | 'blockchain' | 'hobby' | 'contact';
 export type Theme = 'light' | 'dark';
 export type BackgroundScene = 'home' | 'blockchain' | 'ferrari' | 'investimenti' | 'ia' | 'hobby';
 
@@ -22,14 +23,17 @@ export function usePortfolioState() {
     isTransitioning: false,
   });
 
-  const t: Translation = translations[state.currentLanguage];
+  const [showWelcomePopup, setShowWelcomePopup] = useState(false);
+
+  // Get current translations
+  const t = useMemo(() => translations[state.currentLanguage], [state.currentLanguage]);
 
   // Navigate to section
   const navigateToSection = useCallback((section: Section) => {
     if (section === state.currentSection || state.isTransitioning) return;
 
     setState(prev => ({ ...prev, isTransitioning: true }));
-    
+
     // Update URL
     if (section === 'home') {
       history.pushState({ section }, '', '/');
@@ -49,11 +53,17 @@ export function usePortfolioState() {
 
   // Toggle language
   const toggleLanguage = useCallback(() => {
+    console.log('Current language:', state.currentLanguage); // Debug
     setState(prev => ({
       ...prev,
       currentLanguage: prev.currentLanguage === 'it' ? 'en' : 'it'
     }));
-  }, []);
+
+    // Save preference to localStorage
+    const newLang = state.currentLanguage === 'it' ? 'en' : 'it';
+    console.log('New language:', newLang); // Debug
+    localStorage.setItem('preferred-language', newLang);
+  }, [state.currentLanguage]);
 
   // Toggle theme
   const toggleTheme = useCallback(() => {
@@ -81,6 +91,28 @@ export function usePortfolioState() {
       currentBackground: 'home',
       isTransitioning: false,
     });
+
+    // Update URL
+    history.pushState({ section: 'home' }, '', '/');
+  }, []);
+
+  // Show welcome popup
+  const showWelcome = useCallback(() => {
+    localStorage.removeItem('mattia-portfolio-welcome-shown');
+    window.dispatchEvent(new CustomEvent('open-welcome'));
+    setShowWelcomePopup(true);
+  }, []);
+
+  // Load saved language preference on mount
+  useEffect(() => {
+    try {
+      const savedLang = localStorage.getItem('preferred-language') as Language;
+      if (savedLang && (savedLang === 'it' || savedLang === 'en')) {
+        setState(prev => ({ ...prev, currentLanguage: savedLang }));
+      }
+    } catch (error) {
+      // Ignore localStorage errors
+    }
   }, []);
 
   // Apply theme to document
@@ -126,5 +158,6 @@ export function usePortfolioState() {
     toggleTheme,
     changeBackground,
     resetToHome,
+    showWelcome,
   };
 }
