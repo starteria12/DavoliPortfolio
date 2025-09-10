@@ -106,7 +106,9 @@ export const translations: Record<Language, Translation> = {
     blockchainInfoLead: 'Sommario',
     blockchainInfoBody: [
       "Credo che la blockchain sarà il futuro della tecnologia soprattutto per l'immagazzinamento dei dati e la loro sicurezza",
-      'Certificato MasterZ: https://www.xnft.one/x/616025021',
+      'Certificato MasterZ corso base: https://www.xnft.one/x/616025021',
+      "Certificato MasteraZ corso Web 3 Tech Manager: https://www.xnft.one/x/629167388 ",
+      
       'Account X: https://x.com/darkwol61228989',
       'Accout Linkedin: linkedin.com/in/mattia-davoli-9613201a4 ',
     ],
@@ -214,7 +216,8 @@ export const translations: Record<Language, Translation> = {
       blockchainInfoLead: 'Summary',
       blockchainInfoBody: [
         "I believe blockchain will be the future of technology, especially for data storage and security",
-        'MasterZ Certificate: https://www.xnft.one/x/616025021',
+        'MasterZ Certificate base: https://www.xnft.one/x/616025021',
+        "Certificate MasteraZ for Web 3 Tech Manager: https://www.xnft.one/x/629167388 ",
         'X Account: https://x.com/darkwol61228989',
          'Accout Linkedin: linkedin.com/in/mattia-davoli-9613201a4 ',
       ],
