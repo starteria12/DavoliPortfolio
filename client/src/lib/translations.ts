@@ -5,6 +5,11 @@ export interface Translation {
   welcomeTitle: string;
   welcomeHeadline: string;
   welcomeBody: string;
+
+  // Ferrari popup
+  ferrariPopupTitle: string;
+  ferrariPopupHeadline: string;
+  ferrariPopupBody: string;
   
   // Navigation
   homeButton: string;
@@ -94,12 +99,18 @@ export const translations: Record<Language, Translation> = {
     // Welcome popup
     welcomeTitle: 'Benvenuto!',
     welcomeHeadline: 'Grazie per aver visitato il mio portfolio',
-    welcomeBody: 'Qui trovi una panoramica dei miei progetti, investimenti e interessi. Usa i riquadri interattivi per esplorare. Per capire inizia col cliccare sulla lampada.',
+    welcomeBody: 'Qui trovi una panoramica dei miei progetti, investimenti e interessi. Usa i riquadri interattivi per esplorare. Per capire inizia col fare un doppio click sulla lampada.',
+
+    // Ferrari popup
+      ferrariPopupTitle: '🏎️ Ferrari',
+      ferrariPopupHeadline: 'Benvenuto nella sezione Ferrari',
+      ferrariPopupBody: 'Per nagivare nelle varie sezioni devi interagire con questi oggetti: modellino ferrari,un robot,una raffigurazione della blockchain,un grafico di borsa e dei libri. Saranno circa sempre gli stessi in ogni immagine e poi devi trovare i punti di informazione,che saranno nel punto piu iconico di ogni scena. Per esempio,scena ferrari,doppio click sulla ferrari. Se hai dubbi clicca sui pulsanti in lato ',
+    
 
     // Tutorial zone
     tutorialTitle: 'Tutorial',
     tutorialLead: 'Come funziona?',
-    tutorialBody: 'Per navigare dentro questo sito web devi interagire con i giusti oggetti, esattamente come hai appena fatto con questa lampada.',
+    tutorialBody: "Per navigare dentro questo sito web devi interagire con i giusti oggetti, esattamente come hai appena fatto con questa lampada. Come hai appena notato,per trovare le informazioni devi fare doppio click nel punto giusto mentre per cambiare pagina basta un semplice click sull'oggetto giusto,per ora prova a cliccare sulla  ferarri",
 
     // Blockchain zone
     blockchainInfoTitle: 'Blockchain & Crypto',
@@ -204,12 +215,19 @@ export const translations: Record<Language, Translation> = {
     // Welcome popup
     welcomeTitle: 'Welcome!',
     welcomeHeadline: 'Thanks for visiting my portfolio',
-    welcomeBody: 'Here you can find an overview of my projects, investments and interests. Use the interactive boxes to explore. To understand, start by clicking on the lamp.',
+    welcomeBody: 'Here you can find an overview of my projects, investments and interests. Use the interactive boxes to explore. To understand, start with a double click on the lamp.',
+
+    // Ferrari popup
+        ferrariPopupTitle: '🏎️ Ferrari',
+        ferrariPopupHeadline: 'Welcome to the Ferrari section',
+        ferrariPopupBody: 'To navigate through the various sections, you must interact with these objects: a Ferrari model, a robot, a representation of the blockchain, a stock market chart, and books. They will be roughly the same in every image, and then you must find the information points, which will be in the most iconic spot in each scene. For example, in the Ferrari scene, double-click on the Ferrari. If you have any doubts, click on the buttons on the side.',
+
+
 
     // Tutorial zone
       tutorialTitle: 'Tutorial',
       tutorialLead: 'How does it work?',
-      tutorialBody: 'To navigate this website you need to interact with the right objects, exactly as you just did with this lamp.',
+      tutorialBody: "To navigate this website, you need to interact with the right objects, just as you did with this lamp. As you have just noticed, to find information, you need to double-click in the right place, while to change pages, you just need to click on the right object. For now, try clicking on the Ferrari.",
 
     // Blockchain zone
       blockchainInfoTitle: 'Blockchain & Crypto',
@@ -306,6 +324,5 @@ export const translations: Record<Language, Translation> = {
     defi: 'DeFi',
     nfts: 'NFTs',
     smartContracts: 'Smart Contracts',
-  },
-  
+  }
 };

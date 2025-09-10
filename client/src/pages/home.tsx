@@ -7,6 +7,7 @@ import React from 'react';
 
 import { usePortfolioState } from '@/hooks/use-portfolio-state';
 import { WelcomePopup } from '@/components/welcome-popup';
+import { FerrariPopup } from '@/components/FerrariPopup';
 import HeroBackground from '@/components/HeroBackground';
 import SVGHotspots from '@/components/SVGHotspots';
 import HobbyHotspots, { HobbyZone } from '@/components/HobbyHotspots';
@@ -66,6 +67,16 @@ export default function Home() {
     zoneId: string;
     zone: HobbyZone;
   } | null>(null);
+
+  // Dopo gli altri useEffect, aggiungi questo:
+  useEffect(() => {
+    if (currentBackground === 'ferrari') {
+      // Attiva il popup Ferrari dopo un breve delay
+      setTimeout(() => {
+        window.dispatchEvent(new CustomEvent('open-ferrari-popup'));
+      }, 500);
+    }
+  }, [currentBackground]);
 
   // Definizione delle zone per ogni sezione
    const getTutorialZones = (): HobbyZone[] => [
@@ -526,6 +537,8 @@ export default function Home() {
 
         {/* Welcome Popup - Solo primo accesso */}
         <WelcomePopup t={t} />
+      {/* Ferrari Popup - Solo quando si entra in Ferrari per la prima volta */}
+      <FerrariPopup t={t} />
         </>
         );
         }
