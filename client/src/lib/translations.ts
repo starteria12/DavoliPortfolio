@@ -121,7 +121,8 @@ export const translations: Record<Language, Translation> = {
       "Certificato MasteraZ corso Web 3 Tech Manager: https://www.xnft.one/x/629167388 ",
       
       'Account X: https://x.com/darkwol61228989',
-      'Accout Linkedin: linkedin.com/in/mattia-davoli-9613201a4 ',
+      'Accout Linkedin: https://www.linkedin.com/public-profile/settings ',
+      "GitHub: https://github.com/starteria12"
     ],
 
     // Ferrari zone
@@ -238,7 +239,8 @@ export const translations: Record<Language, Translation> = {
         'MasterZ Certificate base: https://www.xnft.one/x/616025021',
         "Certificate MasteraZ for Web 3 Tech Manager: https://www.xnft.one/x/629167388 ",
         'X Account: https://x.com/darkwol61228989',
-         'Accout Linkedin: linkedin.com/in/mattia-davoli-9613201a4 ',
+         'Accout Linkedin: https://www.linkedin.com/public-profile/settings ',
+        'GitHub: https://github.com/starteria12 '
       ],
 
       // Ferrari zone
