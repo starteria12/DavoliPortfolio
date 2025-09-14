@@ -133,8 +133,9 @@ export const translations: Record<Language, Translation> = {
     investimentiInfoTitle: 'Finanza & Investimenti',
     investimentiInfoLead: 'Parte',
     investimentiInfoBody: [
-      'La base della nostra attuale società, impossibile da ignorare.',
-      'Link per visualizzare il sommario del mio portafoglio:'
+      'La base della nostra attuale società, impossibile da ignorare.Ho molta dimestichezza ed esperienza sia della finanza tradizionale sia di quella decentralizzata. Investo attivamente dal 2020 e mi piacerebbe avere piu possibilita di farmi valere.(il bilancio e nettamente positivo con qualche perdita calcolata)',
+      'Link per visualizzare il sommario del mio portafoglio:  https://drive.google.com/file/d/1DJZAJwWmrFHfJ2NcSH8c3rAde5gwDxBK/view?usp=sharing',
+      "Attività crypto principali: BTC=wasabi wallet,ETH=metamask,SOL/DOT/BNB=binance"
     ],
 
     // IA zone
@@ -147,8 +148,8 @@ export const translations: Record<Language, Translation> = {
 
     // Hobby zones
     culturaTitle: 'Cultura Orientale',
-    culturaLead: 'Giappone • Cina • Corea del Sud',
-    culturaBody: ['Grande appassionato della loro cultura, usi e tradizioni. Conoscenza minima della scrittura cinese in cui sto migliorando. Studio continuo della filosofia orientale e delle pratiche meditative.'],
+    culturaLead: 'Giappone • Cina • India',
+    culturaBody: ['Grande appassionato della loro cultura, usi e tradizioni. Conoscenza minima della scrittura cinese. Sono affascinato dalle nostre differenze ddi pensiero e di azione,studiandole sono convinto che si possano travare nuovi ed interessanti punti di vista per migliorare .'],
 
     fisicaTitle: 'Fisica Quantistica',
     fisicaLead: 'Ricerca e approfondimento',
@@ -249,8 +250,9 @@ export const translations: Record<Language, Translation> = {
       investimentiInfoTitle: 'Finance & Investments',
       investimentiInfoLead: 'Part',
       investimentiInfoBody: [
-        'The foundation of our current society, impossible to ignore.',
-        'Link to view my portfolio summary:'
+        'The foundation of our current society, impossible to ignore.I am very familiar with and experienced in both traditional and decentralised finance. I have been actively investing since 2020 and would like to have more opportunities to prove myself. (The balance sheet is clearly positive with some calculated losses.)',
+        'Link to view my portfolio summary : https://drive.google.com/file/d/1DJZAJwWmrFHfJ2NcSH8c3rAde5gwDxBK/view?usp=sharing',
+        "Main crypto activities : BTC=wasabi wallet,ETH=metamask,SOL/DOT/BNB=binance"
       ],
 
       // IA zone
@@ -263,8 +265,8 @@ export const translations: Record<Language, Translation> = {
 
       // Hobby zones
       culturaTitle: 'Eastern Culture',
-      culturaLead: 'Japan • China • South Korea',
-      culturaBody: ['Passionate about their culture, customs and traditions. Minimal knowledge of Chinese writing which I am improving. Continuous study of Eastern philosophy and meditative practices.'],
+      culturaLead: 'Japan • China • India',
+      culturaBody: ['Passionate about their culture, customs and traditions. Minimal knowledge of Chinese writing which I am improving. I am fascinated by our differences in thought and action. By studying them, I am convinced that we can find new and interesting points of view to improve ourselves..'],
 
       fisicaTitle: 'Quantum Physics',
       fisicaLead: 'Research and exploration',
