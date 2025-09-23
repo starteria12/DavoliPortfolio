@@ -116,7 +116,7 @@ export const translations: Record<Language, Translation> = {
     blockchainInfoTitle: 'Blockchain & Crypto',
     blockchainInfoLead: 'Sommario',
     blockchainInfoBody: [
-      "Credo che la blockchain sarà il futuro della tecnologia soprattutto per l'immagazzinamento dei dati e la loro sicurezza",
+      "Credo che la blockchain sarà il futuro della tecnologia soprattutto per l'immagazzinamento dei dati e la loro sicurezza : esempi",
       'Certificato MasterZ corso base: https://www.xnft.one/x/616025021',
       "Certificato MasteraZ corso Web 3 Tech Manager: https://www.xnft.one/x/629167388 ",
       
@@ -132,9 +132,9 @@ export const translations: Record<Language, Translation> = {
 
     // Investimenti zone
     investimentiInfoTitle: 'Finanza & Investimenti',
-    investimentiInfoLead: 'Parte',
+    investimentiInfoLead: 'Sommario',
     investimentiInfoBody: [
-      'La base della nostra attuale società, impossibile da ignorare.Ho molta dimestichezza ed esperienza sia della finanza tradizionale sia di quella decentralizzata. Investo attivamente dal 2020 e mi piacerebbe avere piu possibilita di farmi valere.(il bilancio e nettamente positivo con qualche perdita calcolata)',
+      "L'investimento è la  base della nostra attuale società che è impossibile da ignorare.Ho molta dimestichezza ed esperienza sia della finanza tradizionale sia di quella decentralizzata. Investo attivamente dal 2020 e mi piacerebbe avere piu possibilità di farmi valere.(Il bilancio è nettamente positivo con qualche perdita calcolata)",
       'Link per visualizzare il sommario del mio portafoglio:  https://drive.google.com/file/d/1DJZAJwWmrFHfJ2NcSH8c3rAde5gwDxBK/view?usp=sharing',
       "Attività crypto principali: BTC=wasabi wallet,ETH=metamask,SOL/DOT/BNB=binance"
     ],
@@ -143,14 +143,14 @@ export const translations: Record<Language, Translation> = {
     iaInfoTitle: 'IA',
     iaInfoLead: 'Sommario',
     iaInfoBody: [
-      "Questo web portfolio è l'esempio perfetto di quanto questo settore ora sia forte. Io non ho mai programmato ma con un corso base incluso nel mio percorso Web 3 Tech Manager, l'uso di ChatGPT e Replit, sono stato in grado di creare questo progetto in due settimane. Questo è solo il primo di tanti e sarà sempre più facile e veloce. Per il resto seguo questo settore da un anno e rimango costantemente aggiornato su come si evolve, conosco moltissimi altri progetti come Replit (Lovable, Bolt, Cursor, Visual Studio Code) e di molti altri settori.",
+      "Questo web portfolio è l'esempio perfetto di quanto questo settore ora sia forte. Io non ho mai programmato ma con un corso base incluso nel mio percorso Web 3 Tech Manager e l'uso di ChatGPT e Replit, sono stato in grado di creare questo progetto in due settimane. Questo è solo il primo di tanti e sarà sempre più facile e veloce. Per il resto seguo questo settore da un anno e rimango costantemente aggiornato su come si evolve, conosco moltissimi altri progetti come Replit (Lovable, Bolt, Cursor, Visual Studio Code) e di molti altri settori.",
       "In grande attesa della AGI, sempre se saremo in grado di arrivarci (c'è un grosso problema di coscienza e di allineamento - caso di blackmail in Anthropic maggio 2025)"
     ],
 
     // Hobby zones
     culturaTitle: 'Cultura Orientale',
     culturaLead: 'Giappone • Cina • India',
-    culturaBody: ['Grande appassionato della loro cultura, usi e tradizioni. Conoscenza minima della scrittura cinese. Sono affascinato dalle nostre differenze ddi pensiero e di azione,studiandole sono convinto che si possano travare nuovi ed interessanti punti di vista per migliorare .'],
+    culturaBody: ['Grande appassionato della loro cultura, usi e tradizioni. Conoscenza minima della scrittura cinese. Sono affascinato dalle nostre differenze di pensiero e di azione,studiandole sono convinto che si possano travare nuovi ed interessanti punti di vista per migliorare .'],
 
     fisicaTitle: 'Fisica Quantistica',
     fisicaLead: 'Ricerca e approfondimento',
